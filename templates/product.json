@@ -105,7 +105,16 @@
         },
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef": {
           "type": "product_price",
-          "settings": {}
+          "settings": {
+            "sale_price_size_desktop": 24,
+            "sale_price_size_mobile": 27,
+            "margin_top_desktop": 20,
+            "margin_bottom_desktop": 20,
+            "margin_top_mobile": 15,
+            "margin_bottom_mobile": 15,
+            "text_align_desktop": "left",
+            "text_align_mobile": "center"
+          }
         },
         "dbd063d5-9b87-45d4-9984-deb077fa0e85": {
           "type": "short_description",
