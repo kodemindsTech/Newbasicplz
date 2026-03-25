@@ -186,7 +186,7 @@
         "zoom_type": "inner-2",
         "hidden_zoom_mobile": false,
         "enable_video_looping": false,
-        "thumbnails_mobile": "1",
+        "thumbnails_mobile": "2",
         "use_variants_group": true,
         "swatch_size": "medium",
         "bought_together": true,
