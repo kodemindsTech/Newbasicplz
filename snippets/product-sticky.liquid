@@ -4,28 +4,28 @@
   class="bls__sticky-addcart{% if st.sticky_mode == '1' %} only-show-desktop d-none d-lg-block{% endif %} gradient color-default-color-scheme z-4 fixed inset-x-0 bottom-0 py-15 box-shadow-top"
 >
   <div class="sticky-addcart flex justify-content-center justify-content-between-lg align-items-center container">
-    <div class="sticky-addcart-product flex-nowrap d-none d-lg-flex align-items-center d-none d-lg-block">
-      <div class="sticky-addcart-img mr-15 width-60">
+    <div class="sticky-addcart-product flex flex-nowrap align-items-center">
+      <div class="sticky-addcart-img mr-10 width-40 d-none d-sm-block">
         {%- liquid
           assign image_product = current_variant.featured_image | default: product.featured_image
         -%}
         {%- render 'responsive-image' | image: image_product | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
       </div>
-      <div class="sticky-addcart-infos">
+      <div class="sticky-addcart-infos overflow-hidden">
         {%- if settings.show_vendors -%}
           <div class="bls__product-vendor fs-small mt-5 mb-5 d-none">
             {{ product.vendor | link_to_vendor }}
           </div>
         {%- endif -%}
-        <div class="bls__product-name">{{ product.title }}</div>
+        <div class="bls__product-name fs-12 white-space-nowrap overflow-hidden text-overflow-ellipsis">{{ product.title }}</div>
         {% if hidden_price == false %}
-          <div class="price heading-weight fs-small">
-            {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
+          <div class="price heading-weight fs-12">
+            {%- render 'price', product: product, use_variant: true, price_class: 'price--small' -%}
           </div>
         {% endif %}
       </div>
     </div>
-    <div class="sticky-addcart-product-form">
+    <div class="sticky-addcart-product-form flex-1 ml-10">
       {%- if product.metafields.custom.external_affiliate == blank -%}
         <product-form class="product-form flex flex-nowrap">
           {%- assign product_form_id = 'sticky-addcart-form-' | append: section.id -%}
@@ -37,7 +37,7 @@
             data-type: 'add-to-cart-form'
           -%}
             {%- if product.variants.size > 1 -%}
-              <select name="id" class="sticky-addcart-opstion mr-10 mr-lg-20 btn-radius">
+              <select name="id" class="sticky-addcart-opstion fs-11 mr-10 mr-lg-20 btn-radius">
                 {% for variant in product.variants %}
                   {% assign selected = false %}
                   {% assign quantity = variant.inventory_quantity %}
@@ -107,6 +107,7 @@
                 type="submit"
                 name="add"
                 class="product-form__submit animation relative btn-secondary"
+                style="padding: 0 15px; font-size: 13px;"
                 {% if product.selected_or_first_available_variant.available == false %}
                   disabled
                 {% endif %}

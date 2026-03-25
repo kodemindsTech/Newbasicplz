@@ -1621,7 +1621,7 @@
                                 </div>
                                 <div class="offer-info">
                                   <span class="offer-text">{{ bk_st[text_key] }}</span>
-                                  {% if bk_st.code_key != blank %}
+                                  {% if bk_st[code_key] != blank %}
                                     <div class="offer-code-wrapper" onclick="copyToClipboard('{{ bk_st[code_key] | upcase }}', this)" style="cursor: pointer;">
                                       <span class="offer-code">{{ bk_st[code_key] | upcase }}</span>
                                     </div>
