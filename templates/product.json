@@ -70,6 +70,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "image_bottom_text_tzbzmX": {
+          "type": "image_bottom_text",
+          "settings": {
+            "text": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>"
+          }
+        },
         "product_vendor_4g3CYC": {
           "type": "product_vendor",
           "settings": {
@@ -206,6 +212,7 @@
         }
       },
       "block_order": [
+        "image_bottom_text_tzbzmX",
         "product_vendor_4g3CYC",
         "4fb992c4-abd8-4a65-a790-09cd83721e45",
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76",
