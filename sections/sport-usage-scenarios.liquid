@@ -1,0 +1,201 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+  assign bg_color = st.bg_color
+  assign text_color = st.text_color
+  assign columns_desktop = st.columns_desktop
+-%}
+
+<style>
+  .sport-usage-{{ section.id }} {
+    background-color: {{ bg_color }};
+    color: {{ text_color }};
+    padding: 60px 0;
+  }
+  .sport-usage-{{ section.id }} .su-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .sport-usage-{{ section.id }} .su-heading {
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: {{ text_color }};
+  }
+  .sport-usage-{{ section.id }} .su-subheading {
+    font-size: 16px;
+    opacity: 0.8;
+  }
+  .sport-usage-{{ section.id }} .su-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat({{ columns_desktop }}, 1fr);
+  }
+  .sport-usage-{{ section.id }} .su-item {
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+  }
+  .sport-usage-{{ section.id }} .su-item:hover {
+    transform: translateY(-5px);
+  }
+  .sport-usage-{{ section.id }} .su-icon-box {
+    width: 80px;
+    height: 80px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ text_color }};
+  }
+  .sport-usage-{{ section.id }} .su-icon-box svg {
+    width: 40px;
+    height: 40px;
+  }
+  .sport-usage-{{ section.id }} .su-item-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .sport-usage-{{ section.id }} .su-item-desc {
+    font-size: 14px;
+    opacity: 0.7;
+    line-height: 1.4;
+  }
+  @media (max-width: 991px) {
+    .sport-usage-{{ section.id }} .su-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 575px) {
+    .sport-usage-{{ section.id }} .su-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="sport-usage-{{ section.id }}">
+  <div class="{{ container }}">
+    {%- if st.heading != blank -%}
+      <div class="su-header">
+        <h2 class="su-heading">{{ st.heading }}</h2>
+        {%- if st.subheading != blank -%}
+          <p class="su-subheading">{{ st.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="su-grid">
+      {%- for block in section.blocks -%}
+        <div class="su-item" {{ block.shopify_attributes }}>
+          <div class="su-icon-box">
+            {%- if block.settings.icon_svg != blank -%}
+              {{ block.settings.icon_svg }}
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="su-item-title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <p class="su-item-desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sport Usage Scenarios",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Default" },
+        { "value": "container-fluid", "label": "Fluid container" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Engineered For"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Versatile performance for every workout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columns on Desktop",
+      "default": 3
+    }
+  ],
+  "blocks": [
+    {
+      "type": "scenario",
+      "name": "Scenario",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG (HTML)",
+          "info": "Paste your SVG code here."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "GYM & TRAINING"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Short Description",
+          "default": "Engineered for maximum stability and sweat wicking."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sport Usage Scenarios",
+      "blocks": [
+        { "type": "scenario", "settings": { "title": "Gym & Training" } },
+        { "type": "scenario", "settings": { "title": "Outdoor Running" } },
+        { "type": "scenario", "settings": { "title": "Yoga & Flow" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
