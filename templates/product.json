@@ -76,21 +76,16 @@
             "text": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>"
           }
         },
-        "product_vendor_4g3CYC": {
-          "type": "product_vendor",
-          "settings": {
-            "image_vendor_width": 115
-          }
-        },
-        "4fb992c4-abd8-4a65-a790-09cd83721e45": {
-          "type": "product_label",
-          "disabled": true,
-          "settings": {}
-        },
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76": {
           "type": "product_title",
           "settings": {
-            "font_size": 30
+            "font_size": 26
+          }
+        },
+        "custom_text_8MBBKb": {
+          "type": "custom_text",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>"
           }
         },
         "836d9723-358d-4023-88a8-2d3b5907093e": {
@@ -130,9 +125,9 @@
             "type_size_chart": "1",
             "page": "size-guide",
             "text": "",
-            "show_compare_color": true,
-            "show_ask": true,
-            "show_share": true
+            "show_compare_color": false,
+            "show_ask": false,
+            "show_share": false
           }
         },
         "4c574cf3-57bd-46ba-866c-1c9ffa41769f": {
@@ -213,9 +208,8 @@
       },
       "block_order": [
         "image_bottom_text_tzbzmX",
-        "product_vendor_4g3CYC",
-        "4fb992c4-abd8-4a65-a790-09cd83721e45",
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76",
+        "custom_text_8MBBKb",
         "836d9723-358d-4023-88a8-2d3b5907093e",
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
         "dbd063d5-9b87-45d4-9984-deb077fa0e85",
@@ -286,9 +280,9 @@
       "settings": {
         "container": "container-fluid",
         "color_scheme": "",
-        "design": "tab",
-        "position": "1",
-        "open_first_tab": true,
+        "design": "accordition",
+        "position": "2",
+        "open_first_tab": false,
         "show_two_column": false,
         "custom_class": "",
         "reset_spacing": false
