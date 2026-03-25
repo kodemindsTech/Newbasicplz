@@ -76,18 +76,6 @@
             "text": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>"
           }
         },
-        "product_vendor_4g3CYC": {
-          "type": "product_vendor",
-          "disabled": true,
-          "settings": {
-            "image_vendor_width": 115
-          }
-        },
-        "4fb992c4-abd8-4a65-a790-09cd83721e45": {
-          "type": "product_label",
-          "disabled": true,
-          "settings": {}
-        },
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76": {
           "type": "product_title",
           "settings": {
@@ -220,8 +208,6 @@
       },
       "block_order": [
         "image_bottom_text_tzbzmX",
-        "product_vendor_4g3CYC",
-        "4fb992c4-abd8-4a65-a790-09cd83721e45",
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76",
         "custom_text_8MBBKb",
         "836d9723-358d-4023-88a8-2d3b5907093e",
