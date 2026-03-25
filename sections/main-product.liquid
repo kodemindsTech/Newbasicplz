@@ -285,12 +285,12 @@
                   {%- when 'product_title' -%}
                     <style>
                       .bls__product-title-{{ block.id }} {
-                        --bls__product-title-size: {{ bk_st.font_size }}px;
+                        font-size: {{ bk_st.font_size }}px !important;
                       }
                       @media (max-width: 767px) {
                         .bls__product-title-{{ block.id }} {
-                          --bls__product-title-size: {{ bk_st.font_size_mobile | default: 24 }}px;
-                          text-align: {{ bk_st.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'left' }};
+                          font-size: {{ bk_st.font_size_mobile | default: 24 }}px !important;
+                          text-align: {{ bk_st.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'left' }} !important;
                         }
                       }
                     </style>
