@@ -1555,6 +1555,7 @@
                           {{ bk_st.count_text | replace: '[count_number]', '<span class="bls__visitor-count"></span>' }}
                         </span>
                       </div>
+                    </div>
                   {%- when 'prepaid_offer' -%}
                     <div class="bls__prepaid-offer mb-20 text-center" style="font-size: 14px; color: #666; padding: 10px 0; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0;" {{ block.shopify_attributes }}>
                       {{ bk_st.text | default: 'Prepaid orders get ₹50 off — applied at checkout' }}
@@ -1581,7 +1582,6 @@
                       <p style="font-size: 15px; color: #111; margin: 0;">
                         {{ bk_st.text | default: 'Built for: morning walks · gym sessions · WFH days' }}
                       </p>
-                    </div>
                     </div>
                   {% when 'product_group' %}
                     {%- render 'product-group' -%}
