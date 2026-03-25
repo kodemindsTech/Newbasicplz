@@ -1499,10 +1499,10 @@
                             function loadCSV(callback) {
                               if (deliveryDataCache) { callback(deliveryDataCache); return; }
                               fetch(csvUrl).then(response => response.text()).then(data => {
-                                const rows = data.split(/\r?\n/).filter(line => line.trim() !== "").slice(1);
+                                const rows = data.split('\n').slice(1);
                                 deliveryDataCache = rows.map(row => {
                                   const parts = row.split(',');
-                                  return parts.length >= 4 ? { pincode: parts[0].replace(/^\uFEFF/, '').trim(), estimatedTime: parts[3].trim() } : null;
+                                  return parts.length >= 4 ? { pincode: parts[0].trim(), estimatedTime: parts[3].trim() } : null;
                                 }).filter(Boolean);
                                 callback(deliveryDataCache);
                               }).catch(e => console.error(e));
@@ -1512,13 +1512,11 @@
                                 const pin = pincodeInput.value.trim();
                                 if (pin) {
                                   appliedText.style.display = 'inline';
-                                loadCSV(deliveryData => {
-                                  console.log("Pincode Check for:", pin, "CSV Rows:", deliveryData.length);
-                                  const res = deliveryData.find(item => item.pincode === pin);
-                                  deliveryResult.style.display = 'flex';
-                                  if (res) {
-                                    console.log("Found Match:", res);
-                                    const d = new Date(); d.setDate(d.getDate() + parseInt(res.estimatedTime));
+                                  loadCSV(deliveryData => {
+                                    const res = deliveryData.find(item => item.pincode === pin);
+                                    deliveryResult.style.display = 'flex';
+                                    if (res) {
+                                      const d = new Date(); d.setDate(d.getDate() + parseInt(res.estimatedTime));
                                       const fmt = d.toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
                                       deliveryResult.style.color = '#2e7d32';
                                       deliveryResult.innerHTML = `<span class='delivery-icon-{{ block.id }}'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg></span> Delivery by ${fmt}`;
@@ -1621,7 +1619,7 @@
                                 </div>
                                 <div class="offer-info">
                                   <span class="offer-text">{{ bk_st[text_key] }}</span>
-                                  {% if bk_st[code_key] != blank %}
+                                  {% if bk_st.code_key != blank %}
                                     <div class="offer-code-wrapper" onclick="copyToClipboard('{{ bk_st[code_key] | upcase }}', this)" style="cursor: pointer;">
                                       <span class="offer-code">{{ bk_st[code_key] | upcase }}</span>
                                     </div>
