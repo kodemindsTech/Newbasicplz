@@ -1,0 +1,42 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+-%}
+<div class="bls__section bls__apps {{ container }}">
+  <div class="bls__section-content">
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Apps",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout Content",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Default" },
+        { "value": "container-fluid", "label": "Fluid container" },
+        { "value": "strecth-width", "label": "Stretch width" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}
