@@ -44,10 +44,18 @@
     .bls__collection-link-grid .row {
         --bs-gutter-x: 1rem !important;
         display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
         gap: 12px;
         margin: 10px 0 !important;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .bls__collection-link-grid .row::-webkit-scrollbar {
+        display: none;
     }
 
     .bls__collection-link-grid .bls__collection-links {
