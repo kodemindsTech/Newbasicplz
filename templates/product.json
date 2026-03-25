@@ -116,32 +116,46 @@
             "text_align_mobile": "center"
           }
         },
-        "feature_item_KnPfhX": {
-          "type": "feature_item",
-          "settings": {
-            "text": "Ultra soft",
-            "svg": "<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
-          }
-        },
-        "feature_item_f6nyMq": {
-          "type": "feature_item",
-          "settings": {
-            "text": "Ultra soft",
-            "svg": "<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
-          }
-        },
-        "feature_item_A9X8ww": {
-          "type": "feature_item",
-          "settings": {
-            "text": "Ultra soft",
-            "svg": "<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
-          }
-        },
         "feature_item_wnMqGc": {
           "type": "feature_item",
           "settings": {
             "text": "Ultra soft",
             "svg": "<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
+          }
+        },
+        "feature_item_ecRNAQ": {
+          "type": "feature_item",
+          "settings": {
+            "text": "HYROX",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 21h18M5 21V9l4 4 4-4 4 4v8\"></path></svg>"
+          }
+        },
+        "feature_item_UGJR8t": {
+          "type": "feature_item",
+          "settings": {
+            "text": "STRETCHABLE",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 3l-6 6M21 3v6M21 3h-6M3 21l6-6M3 21v-6M3 21h6M21 21l-6-6M21 21v-6M21 21h-6M3 3l6 6M3 3v6M3 3h6\"></path></svg>"
+          }
+        },
+        "feature_item_79yK4r": {
+          "type": "feature_item",
+          "settings": {
+            "text": "BREATHABLE",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0M5 16c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0M5 8c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0\"></path></svg>"
+          }
+        },
+        "feature_item_47FiV8": {
+          "type": "feature_item",
+          "settings": {
+            "text": "WICKS MOISTURE AWAY",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22a5 5 0 0 0 5-5c0-2.5-5-8-5-8s-5 5.5-5 8a5 5 0 0 0 5 5z\"></path><path d=\"M7 19c-1.5 0-3-1.5-3-3s3-5 3-5 3 3.5 3 5-1.5 3-3 3z\"></path><path d=\"M17 17c-1 0-2-1-2-2s2-3 2-3 2 2 2 3-1 2-2 2z\"></path></svg>"
+          }
+        },
+        "feature_item_H7nKTd": {
+          "type": "feature_item",
+          "settings": {
+            "text": "LIGHTWEIGHT",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
           }
         },
         "dbd063d5-9b87-45d4-9984-deb077fa0e85": {
@@ -161,17 +175,9 @@
           "type": "product_swatch",
           "settings": {}
         },
-        "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6": {
-          "type": "product_addons",
-          "settings": {
-            "size_chart": "3",
-            "type_size_chart": "1",
-            "page": "size-guide",
-            "text": "",
-            "show_compare_color": false,
-            "show_ask": false,
-            "show_share": false
-          }
+        "bf_size_charts_block_Q9Grcf": {
+          "type": "shopify://apps/bf-size-charts/blocks/block/47ee4f2e-eb5e-41af-9beb-e2786646bf2a",
+          "settings": {}
         },
         "4c574cf3-57bd-46ba-866c-1c9ffa41769f": {
           "type": "custom_text",
@@ -208,9 +214,21 @@
           "type": "product_form",
           "settings": {
             "button_animation": "flash-move",
-            "show_buy_now": true,
-            "show_gift_card_recipient": true,
+            "show_buy_now": false,
+            "show_gift_card_recipient": false,
             "label_quantity_product_information": false
+          }
+        },
+        "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6": {
+          "type": "product_addons",
+          "settings": {
+            "size_chart": "1",
+            "type_size_chart": "1",
+            "page": "size-guide",
+            "text": "",
+            "show_compare_color": false,
+            "show_ask": false,
+            "show_share": true
           }
         },
         "product_group_DebTpa": {
@@ -256,19 +274,22 @@
         "custom_text_8MBBKb",
         "836d9723-358d-4023-88a8-2d3b5907093e",
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
-        "feature_item_KnPfhX",
-        "feature_item_f6nyMq",
-        "feature_item_A9X8ww",
         "feature_item_wnMqGc",
+        "feature_item_ecRNAQ",
+        "feature_item_UGJR8t",
+        "feature_item_79yK4r",
+        "feature_item_47FiV8",
+        "feature_item_H7nKTd",
         "dbd063d5-9b87-45d4-9984-deb077fa0e85",
         "39f14f5e-3cc5-4645-a921-f071b109d244",
         "3870a5bb-fec0-4b82-9405-e324077ed947",
-        "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
+        "bf_size_charts_block_Q9Grcf",
         "4c574cf3-57bd-46ba-866c-1c9ffa41769f",
         "e5cf937e-e30a-4b9a-93c1-f48c229054f3",
         "b328bd75-b508-4fed-84c2-6727ff481d16",
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
         "37f20969-8bae-47ff-89e1-b0be3169e19a",
+        "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
         "product_group_DebTpa",
         "fb4d791a-e332-4dc8-b188-114a9e802869",
         "c772ce81-4aa5-415d-8939-631c6d4897ff",
