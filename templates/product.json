@@ -269,14 +269,17 @@
         },
         "product_group_DebTpa": {
           "type": "product_group",
+          "disabled": true,
           "settings": {}
         },
         "fb4d791a-e332-4dc8-b188-114a9e802869": {
           "type": "pickup_availability",
+          "disabled": true,
           "settings": {}
         },
         "c772ce81-4aa5-415d-8939-631c6d4897ff": {
           "type": "delivery_return",
+          "disabled": true,
           "settings": {
             "show_delivery": true,
             "delivery_text": "<p>Estimate delivery times: <strong>12-26 days</strong> (International), <strong>3-6 days</strong> (United States).</p>",
@@ -286,6 +289,7 @@
         },
         "84ae25d8-caaa-414c-b983-91812f8c5046": {
           "type": "product_meta",
+          "disabled": true,
           "settings": {
             "show_vendors": true,
             "show_available": true,
