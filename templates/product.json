@@ -137,9 +137,9 @@
             "type_size_chart": "1",
             "page": "size-guide",
             "text": "",
-            "show_compare_color": true,
-            "show_ask": true,
-            "show_share": true
+            "show_compare_color": false,
+            "show_ask": false,
+            "show_share": false
           }
         },
         "4c574cf3-57bd-46ba-866c-1c9ffa41769f": {
@@ -294,9 +294,9 @@
       "settings": {
         "container": "container-fluid",
         "color_scheme": "",
-        "design": "tab",
-        "position": "1",
-        "open_first_tab": true,
+        "design": "accordition",
+        "position": "2",
+        "open_first_tab": false,
         "show_two_column": false,
         "custom_class": "",
         "reset_spacing": false
