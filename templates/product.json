@@ -15,55 +15,47 @@
         "link_item_fLCtLw": {
           "type": "link_item",
           "settings": {
-            "title_collection": "",
-            "collection": ""
+            "title_collection": "Topwear",
+            "collection": "womens-topwear-athleisure"
           }
         },
         "link_item_JFqAkC": {
           "type": "link_item",
           "settings": {
-            "title_collection": "",
-            "collection": ""
+            "title_collection": "Sport's Bra",
+            "collection": "sports-bras-for-women"
           }
         },
         "link_item_EeqUCD": {
           "type": "link_item",
           "settings": {
-            "title_collection": "",
-            "collection": ""
-          }
-        },
-        "link_item_PHD6t8": {
-          "type": "link_item",
-          "settings": {
-            "title_collection": "",
-            "collection": ""
+            "title_collection": "BottomWear",
+            "collection": "womens-bottomwear-for-gym"
           }
         }
       },
       "block_order": [
         "link_item_fLCtLw",
         "link_item_JFqAkC",
-        "link_item_EeqUCD",
-        "link_item_PHD6t8"
+        "link_item_EeqUCD"
       ],
       "name": "t:sections.collection-link.name",
       "settings": {
         "heading": "",
         "heading_border": false,
-        "description": "<p></p>",
+        "description": "",
         "text_alignment": "text-center",
-        "container": "container",
-        "color_scheme": "",
+        "container": "strecth-width",
+        "color_scheme": "scheme-d127e173-a562-42f4-a41e-3483b672d918",
         "show_count_product": false,
         "content_width_box_link": 100,
-        "link_font_size": 16,
-        "link_font_weight": 400,
-        "collection_type": "primary",
-        "column_gap": 30,
-        "padding_top": 0,
+        "link_font_size": 12,
+        "link_font_weight": 300,
+        "collection_type": "secondary",
+        "column_gap": 15,
+        "padding_top": 12,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "breadcrumb": {
