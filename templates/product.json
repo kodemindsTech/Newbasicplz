@@ -73,19 +73,24 @@
         "image_bottom_text_tzbzmX": {
           "type": "image_bottom_text",
           "settings": {
-            "text": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>"
+            "text": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>",
+            "text_align_mobile": "text-center",
+            "margin_bottom_mobile": -15
           }
         },
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76": {
           "type": "product_title",
           "settings": {
-            "font_size": 26
+            "font_size": 26,
+            "font_size_mobile": 24,
+            "text_align_mobile": "text-center"
           }
         },
         "custom_text_8MBBKb": {
           "type": "custom_text",
           "settings": {
-            "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>"
+            "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>",
+            "text_align_mobile": "text-center"
           }
         },
         "836d9723-358d-4023-88a8-2d3b5907093e": {
@@ -94,7 +99,8 @@
             "show_review": true,
             "show_sold_product": false,
             "sold": "8,10,12,15,17,22",
-            "hours": "10,12,15,16,17,18,20,24"
+            "hours": "10,12,15,16,17,18,20,24",
+            "text_align_mobile": "text-center"
           }
         },
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef": {
@@ -134,7 +140,8 @@
           "type": "custom_text",
           "disabled": true,
           "settings": {
-            "content": "<p><strong>Add your personalization</strong></p><p>Add your name, note or upload your customized idea image to personalise your item. Custom items cannot be returned or exchanged.</p><p></p><p></p>"
+            "content": "<p><strong>Add your personalization</strong></p><p>Add your name, note or upload your customized idea image to personalise your item. Custom items cannot be returned or exchanged.</p><p></p><p></p>",
+            "text_align_mobile": "text-left"
           }
         },
         "e5cf937e-e30a-4b9a-93c1-f48c229054f3": {
