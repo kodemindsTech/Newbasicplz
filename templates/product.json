@@ -212,15 +212,6 @@
             "title": "Description"
           }
         },
-        "judge_me_reviews_review_widget_Rdacqi": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        },
         "de7d437d-d088-49b0-9426-0e78b2a44fd7": {
           "type": "custom_tab",
           "settings": {
@@ -242,7 +233,6 @@
       },
       "block_order": [
         "5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5",
-        "judge_me_reviews_review_widget_Rdacqi",
         "de7d437d-d088-49b0-9426-0e78b2a44fd7",
         "cc1f49b6-1977-4f1f-9ab8-719556bd5832"
       ],
