@@ -57,15 +57,6 @@
             "length": 31
           }
         },
-        "66e6994c-2a75-4723-a6a4-d69ac368f716": {
-          "type": "visitors",
-          "settings": {
-            "count_text": "[count_number] people are viewing this right now",
-            "count_range_max": 30,
-            "count_range_min": 10,
-            "view_duration": 10
-          }
-        },
         "39f14f5e-3cc5-4645-a921-f071b109d244": {
           "type": "countdown_timer",
           "settings": {
@@ -172,7 +163,6 @@
         "836d9723-358d-4023-88a8-2d3b5907093e",
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
         "dbd063d5-9b87-45d4-9984-deb077fa0e85",
-        "66e6994c-2a75-4723-a6a4-d69ac368f716",
         "39f14f5e-3cc5-4645-a921-f071b109d244",
         "3870a5bb-fec0-4b82-9405-e324077ed947",
         "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
