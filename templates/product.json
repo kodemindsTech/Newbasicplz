@@ -360,7 +360,7 @@
         "e3c98e10-4e94-4a55-bf4e-364e68cbe829"
       ],
       "settings": {
-        "container": "container-fluid",
+        "container": "full-width",
         "design": "thumbnails-left",
         "product_loading_effect": false,
         "sticky_product_information": true,
@@ -487,7 +487,9 @@
       "block_order": [
         "judge_me_reviews_review_widget_tkTHKK"
       ],
-      "settings": {}
+      "settings": {
+        "container": "strecth-width"
+      }
     },
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6": {
       "type": "products-recently-viewed",
