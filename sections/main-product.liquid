@@ -354,7 +354,31 @@
                     {%- endif -%}
                   {%- when 'product_price' -%}
                     {% if hidden_price == false %}
-                      <div id="price-{{ section.id }}" class="bls__product-price biger-price py-20">
+                      <style>
+                        .bls__product-price-{{ block.id }} {
+                          margin-top: {{ bk_st.margin_top_desktop }}px;
+                          margin-bottom: {{ bk_st.margin_bottom_desktop }}px;
+                        }
+                        .bls__product-price-{{ block.id }} .bls__product-price {
+                          justify-content: {{ bk_st.text_align_desktop | replace: 'left', 'flex-start' | replace: 'center', 'center' | replace: 'right', 'flex-end' }};
+                        }
+                        .bls__product-price-{{ block.id }} .price__regular {
+                          font-size: {{ bk_st.sale_price_size_desktop }}px !important;
+                        }
+                        @media (max-width: 767px) {
+                          .bls__product-price-{{ block.id }} {
+                            margin-top: {{ bk_st.margin_top_mobile }}px !important;
+                            margin-bottom: {{ bk_st.margin_bottom_mobile }}px !important;
+                          }
+                          .bls__product-price-{{ block.id }} .bls__product-price {
+                            justify-content: {{ bk_st.text_align_mobile | replace: 'left', 'flex-start' | replace: 'center', 'center' | replace: 'right', 'flex-end' }} !important;
+                          }
+                          .bls__product-price-{{ block.id }} .price__regular {
+                            font-size: {{ bk_st.sale_price_size_mobile }}px !important;
+                          }
+                        }
+                      </style>
+                      <div id="price-{{ section.id }}" class="bls__product-price biger-price bls__product-price-{{ block.id }}" {{ block.shopify_attributes }}>
                         {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
                       </div>
                     {% endif %}
@@ -1951,7 +1975,90 @@
       "type": "product_price",
       "name": "t:sections.main-product.blocks.product_price.name",
       "limit": 1,
-      "settings": []
+      "settings": [
+        {
+          "type": "range",
+          "id": "sale_price_size_desktop",
+          "label": "Sale Price Size (Desktop)",
+          "min": 12,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "sale_price_size_mobile",
+          "label": "Sale Price Size (Mobile)",
+          "min": 12,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin Top (Desktop)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin Bottom (Desktop)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin Top (Mobile)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin Bottom (Mobile)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "select",
+          "id": "text_align_desktop",
+          "label": "Text alignment (Desktop)",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_align_mobile",
+          "label": "Text alignment (Mobile)",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        }
+      ]
     },
     {
       "type": "countdown_timer",
