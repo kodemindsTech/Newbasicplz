@@ -176,10 +176,10 @@
               %}
               {%- for block in section.blocks -%}
                 {%- if block.type == 'image_bottom_text' -%}
-                  <div class="bls__image-bottom-text text-center px-15" style="font-size: 11px; margin-top: 15px; margin-bottom: 5px; color: #888;" {{ block.shopify_attributes }}>
+                  <div class="bls__image-bottom-text text-center px-15" style="width: 100%; grid-column: 1 / -1; flex: 0 0 100%; clear: both; font-size: 12px; margin-top: 20px; margin-bottom: 10px; color: #777;" {{ block.shopify_attributes }}>
                     <style>
                       .bls__image-bottom-text p { margin-bottom: 0; }
-                      .bls__image-bottom-text strong { font-weight: 600; color: #333; }
+                      .bls__image-bottom-text strong { font-weight: 600; color: #111; }
                     </style>
                     {{ block.settings.text }}
                   </div>
