@@ -25,17 +25,13 @@
 >
   <div class="bls__product-price flex flex-wrap align-items-center mt-3">
       <span class="price__regular price{%- if compare_at_price > price %} special-price {% endif -%}">
-        {{ money_price }}
+        &#8377;{{ money_price | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
       </span>
     {%- if compare_at_price > price %}
       {%- unless product.price_varies == false and product.compare_at_price_varies %}
         <div class="price__sale grey-color" style="display: flex; align-items: center;">
               <s class="price-item compare-price" style="margin-right: 12px; color: #777;">
-                {% if settings.currency_code_enabled %}
-                  {{ compare_at_price | money_with_currency }}
-                {% else %}
-                  {{ compare_at_price | money }}
-                {% endif %}
+                MRP. &#8377;{{ compare_at_price | money | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
               </s>
               {%- assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
               <span class="price-save-badge" style="background-color: #C49A6C; color: white; padding: 4px 10px; border-radius: 6px; font-size: 14px; font-weight: 500;">Save {{ savings }}%</span>
