@@ -1583,6 +1583,54 @@
                         {{ bk_st.text | default: 'Built for: morning walks · gym sessions · WFH days' }}
                       </p>
                     </div>
+                  {%- when 'offers_slider' -%}
+                    <div class="bls__offers-slider mb-25" {{ block.shopify_attributes }}>
+                      <style>
+                        .bls__offers-slider-{{ block.id }} .offers-title { font-size: 14px; font-weight: 800; color: #000; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1.5px; display: block; text-align: left; position: relative; padding-left: 12px; }
+                        .bls__offers-slider-{{ block.id }} .offers-title::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #e41e26; }
+                        .bls__offers-slider-{{ block.id }} .offers-track { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 5px 0 15px; margin-right: -15px; -webkit-overflow-scrolling: touch; }
+                        .bls__offers-slider-{{ block.id }} .offers-track::-webkit-scrollbar { height: 4px; }
+                        .bls__offers-slider-{{ block.id }} .offers-track::-webkit-scrollbar-thumb { background: #000; border-radius: 4px; }
+                        .bls__offers-slider-{{ block.id }} .offer-card { flex: 0 0 260px; border: 2px solid #f0f0f0; border-radius: 0; padding: 18px; display: flex; align-items: flex-start; gap: 15px; background: #fff; scroll-snap-align: start; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 4px 4px 0 #f0f0f0; }
+                        .bls__offers-slider-{{ block.id }} .offer-card:hover { border-color: #000; box-shadow: 6px 6px 0 #e41e26; transform: translate(-2px, -2px); }
+                        .bls__offers-slider-{{ block.id }} .offer-icon { width: 40px; height: 40px; flex-shrink: 0; background: #000; color: #fff; border-radius: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-3deg); }
+                        .bls__offers-slider-{{ block.id }} .offer-info { flex: 1; text-align: left; }
+                        .bls__offers-slider-{{ block.id }} .offer-text { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 8px; line-height: 1.2; display: block; text-transform: uppercase; }
+                        .bls__offers-slider-{{ block.id }} .offer-code-wrapper { display: inline-flex; align-items: center; background: #f5f5f5; padding: 4px 8px; border: 1px dashed #999; }
+                        .bls__offers-slider-{{ block.id }} .offer-code { font-size: 11px; font-weight: 800; color: #000; letter-spacing: 1px; }
+                      </style>
+                      <div class="bls__offers-slider-{{ block.id }}">
+                        {% if bk_st.title != blank %}
+                          <span class="offers-title">{{ bk_st.title }}</span>
+                        {% endif %}
+                        <div class="offers-track">
+                          {% for i in (1..5) %}
+                            {% assign text_key = 'offer_text_' | append: i %}
+                            {% assign code_key = 'offer_code_' | append: i %}
+                            {% assign icon_key = 'offer_icon_' | append: i %}
+                            {% if bk_st[text_key] != blank %}
+                              <div class="offer-card">
+                                <div class="offer-icon">
+                                  {% if bk_st[icon_key] != blank %}
+                                    {{ bk_st[icon_key] }}
+                                  {% else %}
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                  {% endif %}
+                                </div>
+                                <div class="offer-info">
+                                  <span class="offer-text">{{ bk_st[text_key] }}</span>
+                                  {% if bk_st[code_key] != blank %}
+                                    <div class="offer-code-wrapper">
+                                      <span class="offer-code">{{ bk_st[code_key] | upcase }}</span>
+                                    </div>
+                                  {% endif %}
+                                </div>
+                              </div>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
                   {% when 'product_group' %}
                     {%- render 'product-group' -%}
                   {%- when 'stock_countdown' %}
@@ -2899,6 +2947,38 @@
         { "type": "header", "content": "Icon 4" },
         { "type": "html", "id": "icon_4", "label": "SVG 4", "default": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 18a2 2 0 0 0 2-2V7l-4-4-4 4-4-4-4 4v9a2 2 0 0 0 2 2h12Z\"></path><path d=\"M7 14h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M17 14h.01\"></path><path d=\"M7 18h10\"></path></svg>" },
         { "type": "text", "id": "label_4", "label": "Label 4", "default": "Made in India" }
+      ]
+    },
+    {
+      "type": "offers_slider",
+      "name": "Offers Slider",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Section Title",
+          "default": "BEST OFFERS FOR YOU!"
+        },
+        { "type": "header", "content": "Offer 1" },
+        { "type": "text", "id": "offer_text_1", "label": "Offer Text 1", "default": "Free Shipping on 2+ Items" },
+        { "type": "text", "id": "offer_code_1", "label": "Coupon Code 1", "default": "FREESHIP" },
+        { "type": "html", "id": "offer_icon_1", "label": "Icon SVG 1" },
+        { "type": "header", "content": "Offer 2" },
+        { "type": "text", "id": "offer_text_2", "label": "Offer Text 2", "default": "Flat 10% Off on first order" },
+        { "type": "text", "id": "offer_code_2", "label": "Coupon Code 2", "default": "WELCOME10" },
+        { "type": "html", "id": "offer_icon_2", "label": "Icon SVG 2" },
+        { "type": "header", "content": "Offer 3" },
+        { "type": "text", "id": "offer_text_3", "label": "Offer Text 3", "default": "Buy 2 Get 1 Free on Bottoms" },
+        { "type": "text", "id": "offer_code_3", "label": "Coupon Code 3", "default": "B2G1" },
+        { "type": "html", "id": "offer_icon_3", "label": "Icon SVG 3" },
+        { "type": "header", "content": "Offer 4" },
+        { "type": "text", "id": "offer_text_4", "label": "Offer Text 4" },
+        { "type": "text", "id": "offer_code_4", "label": "Coupon Code 4" },
+        { "type": "html", "id": "offer_icon_4", "label": "Icon SVG 4" },
+        { "type": "header", "content": "Offer 5" },
+        { "type": "text", "id": "offer_text_5", "label": "Offer Text 5" },
+        { "type": "text", "id": "offer_code_5", "label": "Coupon Code 5" },
+        { "type": "html", "id": "offer_icon_5", "label": "Icon SVG 5" }
       ]
     }
   ]
