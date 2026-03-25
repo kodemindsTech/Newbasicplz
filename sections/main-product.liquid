@@ -1555,6 +1555,33 @@
                           {{ bk_st.count_text | replace: '[count_number]', '<span class="bls__visitor-count"></span>' }}
                         </span>
                       </div>
+                  {%- when 'prepaid_offer' -%}
+                    <div class="bls__prepaid-offer mb-20 text-center" style="font-size: 14px; color: #666; padding: 10px 0; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0;" {{ block.shopify_attributes }}>
+                      {{ bk_st.text | default: 'Prepaid orders get ₹50 off — applied at checkout' }}
+                    </div>
+                  {%- when 'icon_row' -%}
+                    <div class="bls__icon-row mb-25 mt-10" {{ block.shopify_attributes }}>
+                      <div class="row row-cols-4 g-10 text-center flex-nowrap overflow-x-auto" style="margin: 0 -5px;">
+                        {% for i in (1..4) %}
+                          {% assign icon_key = 'icon_' | append: i %}
+                          {% assign label_key = 'label_' | append: i %}
+                          <div class="col" style="flex: 1; min-width: 80px; padding: 0 5px;">
+                            <div class="icon-item flex flex-column align-items-center">
+                              <div class="icon-svg mb-5" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: #111;">
+                                {{ bk_st[icon_key] }}
+                              </div>
+                              <span style="font-size: 11px; line-height: 1.2; color: #666; display: block; height: 2.4em; overflow: hidden;">{{ bk_st[label_key] }}</span>
+                            </div>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {%- when 'built_for' -%}
+                    <div class="bls__built-for mb-20 text-center" {{ block.shopify_attributes }}>
+                      <p style="font-size: 15px; color: #111; margin: 0;">
+                        {{ bk_st.text | default: 'Built for: morning walks · gym sessions · WFH days' }}
+                      </p>
+                    </div>
                     </div>
                   {% when 'product_group' %}
                     {%- render 'product-group' -%}
@@ -2830,6 +2857,48 @@
           "unit": "px",
           "default": 0
         }
+      ]
+    },
+    {
+      "type": "prepaid_offer",
+      "name": "Prepaid Offer Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Offer Text",
+          "default": "Prepaid orders get ₹50 off — applied at checkout"
+        }
+      ]
+    },
+    {
+      "type": "built_for",
+      "name": "Built For Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Built For Text",
+          "default": "Built for: morning walks · gym sessions · WFH days"
+        }
+      ]
+    },
+    {
+      "type": "icon_row",
+      "name": "Icon Row (4 Icons)",
+      "settings": [
+        { "type": "header", "content": "Icon 1" },
+        { "type": "html", "id": "icon_1", "label": "SVG 1", "default": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 2v6h6\"></path><path d=\"M3 13a9 9 0 1 0 3-7.7L3 8\"></path></svg>" },
+        { "type": "text", "id": "label_1", "label": "Label 1", "default": "15-day returns" },
+        { "type": "header", "content": "Icon 2" },
+        { "type": "html", "id": "icon_2", "label": "SVG 2", "default": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"M3.3 7l8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>" },
+        { "type": "text", "id": "label_2", "label": "Label 2", "default": "Free delivery" },
+        { "type": "header", "content": "Icon 3" },
+        { "type": "html", "id": "icon_3", "label": "SVG 3", "default": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>" },
+        { "type": "text", "id": "label_3", "label": "Label 3", "default": "Secure checkout" },
+        { "type": "header", "content": "Icon 4" },
+        { "type": "html", "id": "icon_4", "label": "SVG 4", "default": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 18a2 2 0 0 0 2-2V7l-4-4-4 4-4-4-4 4v9a2 2 0 0 0 2 2h12Z\"></path><path d=\"M7 14h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M17 14h.01\"></path><path d=\"M7 18h10\"></path></svg>" },
+        { "type": "text", "id": "label_4", "label": "Label 4", "default": "Made in India" }
       ]
     }
   ]
