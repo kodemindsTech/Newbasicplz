@@ -196,6 +196,27 @@
             "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
           }
         },
+        "offers_slider_LhUAV6": {
+          "type": "offers_slider",
+          "settings": {
+            "title": "BEST OFFERS FOR YOU!",
+            "offer_text_1": "Free Shipping on 2+ Items",
+            "offer_code_1": "FREESHIP",
+            "offer_icon_1": "",
+            "offer_text_2": "Flat 10% Off on first order",
+            "offer_code_2": "WELCOME10",
+            "offer_icon_2": "",
+            "offer_text_3": "Buy 2 Get 1 Free on Bottoms",
+            "offer_code_3": "B2G1",
+            "offer_icon_3": "",
+            "offer_text_4": "",
+            "offer_code_4": "",
+            "offer_icon_4": "",
+            "offer_text_5": "",
+            "offer_code_5": "",
+            "offer_icon_5": ""
+          }
+        },
         "37f20969-8bae-47ff-89e1-b0be3169e19a": {
           "type": "product_form",
           "settings": {
@@ -326,6 +347,7 @@
         "bf_size_charts_block_Q9Grcf",
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
         "estimate_delivery_NwBjzN",
+        "offers_slider_LhUAV6",
         "37f20969-8bae-47ff-89e1-b0be3169e19a",
         "prepaid_offer_NX8PNX",
         "icon_row_XBfNJV",
