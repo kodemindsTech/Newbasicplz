@@ -43,10 +43,27 @@
 
     .bls__collection-link-grid .row {
         --bs-gutter-x: 1rem !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px;
+        margin: 10px 0 !important;
+    }
+
+    .bls__collection-link-grid .bls__collection-links {
+        width: auto !important;
+        flex: 0 0 auto;
+        margin: 0 !important;
+    }
+
+    .bls__collection-links a {
+        width: auto !important;
+        display: inline-flex !important;
     }
 
     .bls__collection-links a:not(.btn-link) {
-        padding: 3.5px 20px;
+        padding: 6px 20px;
+        border-radius: 30px; /* to ensure pill finish like first image if it's not already */
     }
 
     .bls__collection-links a.btn-link {
@@ -55,6 +72,13 @@
 
     .bls__collection-link-grid .link__collection-count {
         top: -6px;
+    }
+}
+
+/* Hide on desktop as per user request */
+@media only screen and (min-width: 768px) {
+    .bls__collection-link {
+        display: none !important;
     }
 }
 
