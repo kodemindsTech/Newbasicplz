@@ -73,7 +73,7 @@
               >
             {%- endif -%}
             <div class="product-form__buttons flex flex-nowrap">
-              <div class="product-form__input product-form__quantity" {{ block.shopify_attributes }}>
+              <div class="product-form__input product-form__quantity d-none" {{ block.shopify_attributes }}>
                 <label class="form__label visually-hidden" for="Quantity-Sticky-{{ section.id }}">
                   {{ 'products.product.quantity.label' | t }}
                 </label>
