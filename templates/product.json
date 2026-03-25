@@ -49,13 +49,13 @@
         "color_scheme": "scheme-d127e173-a562-42f4-a41e-3483b672d918",
         "show_count_product": false,
         "content_width_box_link": 100,
-        "link_font_size": 16,
-        "link_font_weight": 400,
-        "collection_type": "primary",
-        "column_gap": 30,
-        "padding_top": 0,
+        "link_font_size": 12,
+        "link_font_weight": 300,
+        "collection_type": "secondary",
+        "column_gap": 15,
+        "padding_top": 12,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "breadcrumb": {

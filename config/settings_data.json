@@ -777,10 +777,10 @@
           "button_primary_hover_background_color": "#f2fbff",
           "button_primary_hover_border_color": "#177983",
           "button_secondary_color": "#111111",
-          "button_secondary_border_color": "#000000",
-          "button_secondary_background_color": "#5188a6",
+          "button_secondary_border_color": "#177983",
+          "button_secondary_background_color": "#f2fbff",
           "button_secondary_hover_color": "#ffffff",
-          "button_secondary_hover_background_color": "#111111",
+          "button_secondary_hover_background_color": "#177983",
           "button_link_color": "#5188a6",
           "button_link_hover_color": "#555555"
         }
