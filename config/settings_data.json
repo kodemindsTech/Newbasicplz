@@ -89,7 +89,7 @@
       "dress-with-long-sleeves"
     ],
     "show_message_add_to_wishlist": true,
-    "show_compare": true,
+    "show_compare": false,
     "show_review": true,
     "show_product_type": true,
     "content_center": false,
