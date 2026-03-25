@@ -176,11 +176,17 @@
               %}
               {%- for block in section.blocks -%}
                 {%- if block.type == 'image_bottom_text' -%}
-                  <div class="bls__image-bottom-text text-center px-15" style="width: 100%; grid-column: 1 / -1; flex: 0 0 100%; clear: both; font-size: 12px; margin-top: 20px; margin-bottom: 10px; color: #777;" {{ block.shopify_attributes }}>
-                    <style>
-                      .bls__image-bottom-text p { margin-bottom: 0; }
-                      .bls__image-bottom-text strong { font-weight: 600; color: #111; }
-                    </style>
+                  <style>
+                    .bls__image-bottom-text-{{ block.id }} p { margin-bottom: 0; }
+                    .bls__image-bottom-text-{{ block.id }} strong { font-weight: 600; color: #111; }
+                    @media (max-width: 767px) {
+                      .bls__image-bottom-text-{{ block.id }} {
+                        margin-bottom: {{ block.settings.margin_bottom_mobile | default: -15 }}px !important;
+                        text-align: {{ block.settings.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'center' }} !important;
+                      }
+                    }
+                  </style>
+                  <div class="bls__image-bottom-text-{{ block.id }} px-15" style="width: 100%; grid-column: 1 / -1; flex: 0 0 100%; clear: both; font-size: 12px; margin-top: 15px; margin-bottom: 5px; color: #777; text-align: center;" {{ block.shopify_attributes }}>
                     {{ block.settings.text }}
                   </div>
                 {%- endif -%}
@@ -277,7 +283,18 @@
                       </div>
                     {% endif %}
                   {%- when 'product_title' -%}
-                    <h1 class="bls__product-title mb-5" style="--bls__product-title-size:{{ bk_st.font_size }}px;">
+                    <style>
+                      .bls__product-title-{{ block.id }} {
+                        --bls__product-title-size: {{ bk_st.font_size }}px;
+                      }
+                      @media (max-width: 767px) {
+                        .bls__product-title-{{ block.id }} {
+                          --bls__product-title-size: {{ bk_st.font_size_mobile | default: 24 }}px;
+                          text-align: {{ bk_st.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'left' }};
+                        }
+                      }
+                    </style>
+                    <h1 class="bls__product-title mb-5 bls__product-title-{{ block.id }}">
                       {{ product.title }}
                     </h1>
                   {%- when 'review_sold' -%}
@@ -1510,7 +1527,14 @@
                     {% endif -%}
                   {%- when 'custom_text' %}
                     {% if bk_st.content != blank and product.gift_card? == false %}
-                      <div class="bls__custom-text">
+                      <style>
+                        @media (max-width: 767px) {
+                          .bls__custom-text-{{ block.id }} {
+                            text-align: {{ bk_st.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'left' }};
+                          }
+                        }
+                      </style>
+                      <div class="bls__custom-text bls__custom-text-{{ block.id }}">
                         {{ bk_st.content }}
                       </div>
                     {% endif -%}
@@ -1801,6 +1825,27 @@
           "step": 1,
           "unit": "px",
           "default": 30
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "label": "Mobile font size",
+          "max": 48,
+          "min": 10,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "select",
+          "id": "text_align_mobile",
+          "label": "Text alignment (Mobile)",
+          "default": "text-center",
+          "options": [
+            { "value": "text-left", "label": "Left" },
+            { "value": "text-center", "label": "Center" },
+            { "value": "text-right", "label": "Right" }
+          ]
         }
       ]
     },
@@ -2311,6 +2356,27 @@
           "id": "text",
           "label": "Text",
           "default": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>"
+        },
+        {
+          "type": "select",
+          "id": "text_align_mobile",
+          "label": "Text alignment (Mobile)",
+          "default": "text-center",
+          "options": [
+            { "value": "text-left", "label": "Left" },
+            { "value": "text-center", "label": "Center" },
+            { "value": "text-right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Mobile spacing to title",
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": -15
         }
       ]
     },
@@ -2333,6 +2399,17 @@
           "type": "richtext",
           "id": "content",
           "label": "t:sections.main-product.blocks.custom_text.settings.content.label"
+        },
+        {
+          "type": "select",
+          "id": "text_align_mobile",
+          "label": "Text alignment (Mobile)",
+          "default": "text-left",
+          "options": [
+            { "value": "text-left", "label": "Left" },
+            { "value": "text-center", "label": "Center" },
+            { "value": "text-right", "label": "Right" }
+          ]
         }
       ]
     },
