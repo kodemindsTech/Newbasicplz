@@ -205,8 +205,39 @@
             "label_quantity_product_information": false
           }
         },
+        "shoppable_reels_wKdwDd": {
+          "type": "shoppable_reels",
+          "settings": {
+            "heading": "Watch our Reels",
+            "video_1": "shopify://files/videos/SaveGram.App_AQPDdzvLHrRSLqs1TDG9yy-WgJevqToFQHag0qvc6_IcE7-iTqhixA79Ek26uuVqEhoN8mjARCOtHRmFQjkXQYNRlkBOL6r5mdWB4WQ.mp4",
+            "title_1": "",
+            "link_1": "",
+            "video_2": "shopify://files/videos/SaveGram.App_AQMGGE1kiRyfMaIUVuxdSbSObzp9yynKD1z55G_R3exdkQk8Ht8r-ZbkxUtjXFyvNhalfztjEWeQxXSG13Hv8Yklr6RDqZiKEpXCtEw (2).mp4",
+            "title_2": "",
+            "link_2": "",
+            "video_3": "shopify://files/videos/SaveGram.App_AQNKg4tausKRL9KN8B_sR7jN1mGRyS0G0dEcE_xTiKX7rnxqZQpHA7LlNRzWbp-FQoEVFCVedG9_y2sTz0zpi8mw.mp4",
+            "title_3": "",
+            "link_3": "",
+            "video_4": "shopify://files/videos/You weren’t ready.You almost didn’t go.The day felt heavy. Your body felt slow.But you showed up_7a35cbb8-6363-4ad1-bd05-d4e805d2d538.mp4",
+            "title_4": "",
+            "link_4": "",
+            "title_5": "",
+            "link_5": "",
+            "title_6": "",
+            "link_6": "",
+            "title_7": "",
+            "link_7": "",
+            "title_8": "",
+            "link_8": "",
+            "title_9": "",
+            "link_9": "",
+            "title_10": "",
+            "link_10": ""
+          }
+        },
         "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6": {
           "type": "product_addons",
+          "disabled": true,
           "settings": {
             "size_chart": "1",
             "type_size_chart": "1",
@@ -273,6 +304,7 @@
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
         "estimate_delivery_NwBjzN",
         "37f20969-8bae-47ff-89e1-b0be3169e19a",
+        "shoppable_reels_wKdwDd",
         "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
         "product_group_DebTpa",
         "fb4d791a-e332-4dc8-b188-114a9e802869",
