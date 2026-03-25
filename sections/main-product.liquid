@@ -298,7 +298,14 @@
                       {{ product.title }}
                     </h1>
                   {%- when 'review_sold' -%}
-                    <div class="bls__product-review-sold flex flex-wrap align-items-center fs-large">
+                    <style>
+                      @media (max-width: 767px) {
+                        .bls__product-review-sold-{{ block.id }} {
+                          justify-content: {{ bk_st.text_align_mobile | replace: 'text-left', 'flex-start' | replace: 'text-center', 'center' | replace: 'text-right', 'flex-end' | default: 'flex-start' }} !important;
+                        }
+                      }
+                    </style>
+                    <div class="bls__product-review-sold bls__product-review-sold-{{ block.id }} flex flex-wrap align-items-center fs-large mb-10">
                       {%- if bk_st.show_review -%}
                         {%- if product.metafields.judgeme.badge -%}
                           <review-scroll class="bls__pro-reviews pointer">
@@ -1525,6 +1532,19 @@
                         {{ bk_st.content }}
                       </div>
                     {% endif -%}
+                  {%- when 'feature_item' -%}
+                    <div class="bls__feature-item bls__feature-item-{{ block.id }}" style="display: inline-flex; align-items: center; margin-right: 20px; margin-bottom: 20px;" {{ block.shopify_attributes }}>
+                      {% if bk_st.svg != blank %}
+                        <span class="feature-icon" style="margin-right: 8px; display: flex; width: 22px; height: 22px; align-items: center; justify-content: center;">
+                          {{ bk_st.svg }}
+                        </span>
+                      {% endif %}
+                      {% if bk_st.text != blank %}
+                        <span class="feature-text" style="font-size: 16px; font-weight: 500; color: #111;">
+                          {{ bk_st.text }}
+                        </span>
+                      {% endif %}
+                    </div>
                   {%- when 'custom_text' %}
                     {% if bk_st.content != blank and product.gift_card? == false %}
                       <style>
@@ -1913,6 +1933,17 @@
           "label": "t:sections.main-product.blocks.review_sold.settings.hours.label",
           "default": "10,12,15,16,17,18,20,24",
           "info": "t:sections.main-product.blocks.review_sold.settings.hours.info"
+        },
+        {
+          "type": "select",
+          "id": "text_align_mobile",
+          "label": "Text alignment (Mobile)",
+          "default": "text-left",
+          "options": [
+            { "value": "text-left", "label": "Left" },
+            { "value": "text-center", "label": "Center" },
+            { "value": "text-right", "label": "Right" }
+          ]
         }
       ]
     },
@@ -2377,6 +2408,26 @@
           "step": 1,
           "unit": "px",
           "default": -15
+        }
+      ]
+    },
+    {
+      "type": "feature_item",
+      "name": "Feature Item (Inline)",
+      "limit": 15,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Ultra soft"
+        },
+        {
+          "type": "html",
+          "id": "svg",
+          "label": "SVG Icon Code",
+          "info": "Paste SVG code here",
+          "default": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
         }
       ]
     },
