@@ -90,6 +90,9 @@
           "type": "custom_text",
           "settings": {
             "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>",
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
             "text_align_mobile": "text-center"
           }
         },
@@ -179,35 +182,18 @@
           "type": "shopify://apps/bf-size-charts/blocks/block/47ee4f2e-eb5e-41af-9beb-e2786646bf2a",
           "settings": {}
         },
-        "4c574cf3-57bd-46ba-866c-1c9ffa41769f": {
-          "type": "custom_text",
-          "disabled": true,
-          "settings": {
-            "content": "<p><strong>Add your personalization</strong></p><p>Add your name, note or upload your customized idea image to personalise your item. Custom items cannot be returned or exchanged.</p><p></p><p></p>",
-            "text_align_mobile": "text-left"
-          }
-        },
-        "e5cf937e-e30a-4b9a-93c1-f48c229054f3": {
-          "type": "product_custom_field",
-          "disabled": true,
-          "settings": {
-            "field_type": "text",
-            "field_name": "Customize note"
-          }
-        },
-        "b328bd75-b508-4fed-84c2-6727ff481d16": {
-          "type": "product_custom_field",
-          "disabled": true,
-          "settings": {
-            "field_type": "image",
-            "field_name": "Upload image"
-          }
-        },
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4": {
           "type": "stock_countdown",
+          "disabled": true,
           "settings": {
             "message": "Hurry Up! Only [count] left in stock!",
-            "qty": 100
+            "qty": 13
+          }
+        },
+        "estimate_delivery_NwBjzN": {
+          "type": "estimate_delivery",
+          "settings": {
+            "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
           }
         },
         "37f20969-8bae-47ff-89e1-b0be3169e19a": {
@@ -284,10 +270,8 @@
         "39f14f5e-3cc5-4645-a921-f071b109d244",
         "3870a5bb-fec0-4b82-9405-e324077ed947",
         "bf_size_charts_block_Q9Grcf",
-        "4c574cf3-57bd-46ba-866c-1c9ffa41769f",
-        "e5cf937e-e30a-4b9a-93c1-f48c229054f3",
-        "b328bd75-b508-4fed-84c2-6727ff481d16",
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
+        "estimate_delivery_NwBjzN",
         "37f20969-8bae-47ff-89e1-b0be3169e19a",
         "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
         "product_group_DebTpa",
