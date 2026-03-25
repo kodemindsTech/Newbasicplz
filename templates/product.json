@@ -360,7 +360,7 @@
         "e3c98e10-4e94-4a55-bf4e-364e68cbe829"
       ],
       "settings": {
-        "container": "container-fluid",
+        "container": "full-width",
         "design": "thumbnails-left",
         "product_loading_effect": false,
         "sticky_product_information": true,
