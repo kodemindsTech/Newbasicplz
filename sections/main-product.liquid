@@ -1557,14 +1557,14 @@
                       </div>
                     {% endif -%}
                   {%- when 'feature_item' -%}
-                    <div class="bls__feature-item bls__feature-item-{{ block.id }}" style="display: inline-flex; align-items: center; margin-right: 20px; margin-bottom: 20px;" {{ block.shopify_attributes }}>
+                    <div class="bls__feature-item bls__feature-item-{{ block.id }}" style="display: inline-flex; align-items: center; margin-right: 12px; margin-bottom: 12px;" {{ block.shopify_attributes }}>
                       {% if bk_st.svg != blank %}
-                        <span class="feature-icon" style="margin-right: 8px; display: flex; width: 22px; height: 22px; align-items: center; justify-content: center;">
+                        <span class="feature-icon" style="margin-right: 6px; display: flex; width: 16px; height: 16px; align-items: center; justify-content: center;">
                           {{ bk_st.svg }}
                         </span>
                       {% endif %}
                       {% if bk_st.text != blank %}
-                        <span class="feature-text" style="font-size: 16px; font-weight: 500; color: #111;">
+                        <span class="feature-text" style="font-size: 13px; font-weight: 500; color: #111;">
                           {{ bk_st.text }}
                         </span>
                       {% endif %}
@@ -1572,13 +1572,22 @@
                   {%- when 'custom_text' %}
                     {% if bk_st.content != blank and product.gift_card? == false %}
                       <style>
+                        .bls__custom-text-{{ block.id }} {
+                          color: {{ bk_st.text_color | default: '#111' }};
+                          font-size: {{ bk_st.font_size_desktop | default: 16 }}px;
+                        }
+                        .bls__custom-text-{{ block.id }} p {
+                          color: {{ bk_st.text_color | default: '#111' }} !important;
+                          font-size: {{ bk_st.font_size_desktop | default: 16 }}px !important;
+                        }
                         @media (max-width: 767px) {
-                          .bls__custom-text-{{ block.id }} {
-                            text-align: {{ bk_st.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'left' }};
+                          .bls__custom-text-{{ block.id }}, .bls__custom-text-{{ block.id }} p {
+                            text-align: {{ bk_st.text_align_mobile | replace: 'text-left', 'left' | replace: 'text-center', 'center' | replace: 'text-right', 'right' | default: 'left' }} !important;
+                            font-size: {{ bk_st.font_size_mobile | default: 14 }}px !important;
                           }
                         }
                       </style>
-                      <div class="bls__custom-text bls__custom-text-{{ block.id }}">
+                      <div class="bls__custom-text bls__custom-text-{{ block.id }}" {{ block.shopify_attributes }}>
                         {{ bk_st.content }}
                       </div>
                     {% endif -%}
@@ -2557,6 +2566,32 @@
           "type": "richtext",
           "id": "content",
           "label": "t:sections.main-product.blocks.custom_text.settings.content.label"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#111111"
+        },
+        {
+          "type": "range",
+          "id": "font_size_desktop",
+          "label": "Font Size (Desktop)",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "label": "Font Size (Mobile)",
+          "min": 10,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 14
         },
         {
           "type": "select",
