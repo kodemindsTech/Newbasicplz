@@ -9,6 +9,63 @@
  */
 {
   "sections": {
+    "collection_link_tWb6mj": {
+      "type": "collection-link",
+      "blocks": {
+        "link_item_fLCtLw": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "",
+            "collection": ""
+          }
+        },
+        "link_item_JFqAkC": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "",
+            "collection": ""
+          }
+        },
+        "link_item_EeqUCD": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "",
+            "collection": ""
+          }
+        },
+        "link_item_PHD6t8": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_item_fLCtLw",
+        "link_item_JFqAkC",
+        "link_item_EeqUCD",
+        "link_item_PHD6t8"
+      ],
+      "name": "t:sections.collection-link.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "<p></p>",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "show_count_product": false,
+        "content_width_box_link": 100,
+        "link_font_size": 16,
+        "link_font_weight": 400,
+        "collection_type": "primary",
+        "column_gap": 30,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
     "breadcrumb": {
       "type": "breadcrumb",
       "settings": {
@@ -373,6 +430,7 @@
     }
   },
   "order": [
+    "collection_link_tWb6mj",
     "breadcrumb",
     "main",
     "information-tabs",
