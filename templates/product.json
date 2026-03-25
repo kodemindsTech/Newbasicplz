@@ -78,6 +78,7 @@
         },
         "product_vendor_4g3CYC": {
           "type": "product_vendor",
+          "disabled": true,
           "settings": {
             "image_vendor_width": 115
           }
