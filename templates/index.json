@@ -310,32 +310,32 @@
     "collection_tab_Uxi4jp": {
       "type": "collection-tab",
       "blocks": {
-        "collection_wtUB9N": {
-          "type": "collection",
-          "settings": {
-            "title": "",
-            "collection": "dresses"
-          }
-        },
         "collection_ecGJaC": {
           "type": "collection",
           "settings": {
             "title": "",
-            "collection": "shirts"
+            "collection": "womens-topwear-athleisure"
           }
         },
         "collection_naTUzm": {
           "type": "collection",
           "settings": {
             "title": "",
-            "collection": "top-t-shirt"
+            "collection": "womens-bottomwear-for-gym"
+          }
+        },
+        "collection_wtUB9N": {
+          "type": "collection",
+          "settings": {
+            "title": "",
+            "collection": "women-jacket"
           }
         }
       },
       "block_order": [
-        "collection_wtUB9N",
         "collection_ecGJaC",
-        "collection_naTUzm"
+        "collection_naTUzm",
+        "collection_wtUB9N"
       ],
       "settings": {
         "heading": "New Arrvials",
