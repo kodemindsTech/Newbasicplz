@@ -122,12 +122,13 @@
         "feature_item_wnMqGc": {
           "type": "feature_item",
           "settings": {
-            "text": "Ultra soft",
+            "text": "ULTRA SOFT",
             "svg": "<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
           }
         },
         "feature_item_ecRNAQ": {
           "type": "feature_item",
+          "disabled": true,
           "settings": {
             "text": "HYROX",
             "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 21h18M5 21V9l4 4 4-4 4 4v8\"></path></svg>"
@@ -149,6 +150,7 @@
         },
         "feature_item_47FiV8": {
           "type": "feature_item",
+          "disabled": true,
           "settings": {
             "text": "WICKS MOISTURE AWAY",
             "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22a5 5 0 0 0 5-5c0-2.5-5-8-5-8s-5 5.5-5 8a5 5 0 0 0 5 5z\"></path><path d=\"M7 19c-1.5 0-3-1.5-3-3s3-5 3-5 3 3.5 3 5-1.5 3-3 3z\"></path><path d=\"M17 17c-1 0-2-1-2-2s2-3 2-3 2 2 2 3-1 2-2 2z\"></path></svg>"
