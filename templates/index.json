@@ -15,15 +15,17 @@
         "4d89f9ff-8153-4b4a-a089-ccb19f702450": {
           "type": "slider_item",
           "settings": {
+            "image": "shopify://shop_images/Denim_Jacket-8.png",
+            "image_mobile": "shopify://shop_images/New-8.png",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 50,
             "content_background_color": "",
             "content_opacity": 100,
-            "horizontal_position": "left_position",
+            "horizontal_position": "center_position",
             "vertical_position": "bottom_position",
             "slider_effect": "effect_fadeinup",
-            "text_alignment": "left",
+            "text_alignment": "center",
             "text_alignment_on_mobile": "center",
             "subheading": "EXCLUSIVE DESIGNS",
             "title": "Limited Edition",
@@ -36,15 +38,17 @@
         "template--16567751082231__0c521c75-5d82-4dd6-aecc-f519d8907411-1666406556d8612fa9-0": {
           "type": "slider_item",
           "settings": {
+            "image": "shopify://shop_images/Denim_Jacket-7.png",
+            "image_mobile": "shopify://shop_images/New-7.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
             "content_background_color": "",
             "content_opacity": 100,
-            "horizontal_position": "left_position",
+            "horizontal_position": "center_position",
             "vertical_position": "bottom_position",
             "slider_effect": "effect_fadeinleft",
-            "text_alignment": "left",
+            "text_alignment": "center",
             "text_alignment_on_mobile": "center",
             "subheading": "REFRESH YOUR WARDROBE",
             "title": "Weekly Bestsellers",
@@ -111,28 +115,28 @@
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "blackfriday-bottom"
+            "collection": "womens-bottomwear-for-gym"
           }
         },
         "collection_item_yegtQN": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "limitless"
+            "collection": "womens-topwear-athleisure"
           }
         },
         "collection_item_7mNpVT": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "new"
+            "collection": "sports-bras-for-women"
           }
         },
         "collection_item_KH7kGw": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "blackfird-top"
+            "collection": "women-jacket"
           }
         }
       },
@@ -161,8 +165,8 @@
         "image_ratio": "1/1",
         "custom_ratio": "21:9",
         "custom_column": 4,
-        "custom_column_mobile": 2,
-        "custom_column_small_mobile": 2,
+        "custom_column_mobile": 3,
+        "custom_column_small_mobile": 3,
         "column_gap": 30,
         "collection_font_size": 16,
         "collection_font_weight": 500,
