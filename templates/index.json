@@ -733,6 +733,7 @@
         "color_scheme": "",
         "image_behavior": "none",
         "banner_type": "image",
+        "image": "shopify://shop_images/1_e58945b0-0c2f-47f7-a5fa-29f109d6e3eb.jpg",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
@@ -822,6 +823,39 @@
         "ib_number_font_weight": "500",
         "number_spacing": 10,
         "ib_desc_font_size": 16,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "blog_posts_gEQLXT": {
+      "type": "blog-posts",
+      "disabled": true,
+      "name": "t:sections.blog-posts.name",
+      "settings": {
+        "heading": "Blog posts",
+        "heading_border": false,
+        "description": "",
+        "text_align": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "blog": "news",
+        "num_post_show": 4,
+        "post_item_desktop": 3,
+        "column_gap": 30,
+        "autoplay": false,
+        "loop": false,
+        "show_arrow": false,
+        "carousel_pagination": "carousel_none",
+        "aspect_ratio": "original",
+        "custom_ratio": "21:9",
+        "hover_effect": "zoom",
+        "post_show_author": false,
+        "post_show_category": false,
+        "post_show_date": false,
+        "post_show_excerpt": true,
+        "post_show_button": false,
+        "post_content_center": false,
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
@@ -983,6 +1017,7 @@
         "lookbook_VJBXfb",
         "lookbook_t3q4jB"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Shop by gram",
         "heading_border": false,
@@ -1002,6 +1037,47 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
+      }
+    },
+    "1775503173641a051d": {
+      "type": "apps",
+      "blocks": {
+        "vibe_grid_PYzPND": {
+          "type": "shopify://apps/vibe/blocks/grid/a89f8a1d-e2e4-49c3-8d2c-363211f74779",
+          "settings": {
+            "instagram_feed_id": "683e9889f5c239b470b4d2b3",
+            "post_click_action": "none",
+            "items_per_loading": 6,
+            "items_per_row_lg": "6",
+            "items_per_row_xs": "2",
+            "item_spacing_lg": 30,
+            "item_spacing_xs": 10,
+            "loading_mode": true,
+            "item_cta": "SEE MORE",
+            "item_product_cta": "SHOP THIS LOOK",
+            "item_ratio": "4/5",
+            "blocktitle": "",
+            "heading_lg": 36,
+            "heading_xs": 36,
+            "description": "",
+            "description_lg": 16,
+            "description_xs": 16,
+            "text_alignment": "center",
+            "spacing_text_vs_posts_lg": 24,
+            "spacing_text_vs_posts_xs": 24,
+            "top_padding_lg": 0,
+            "bottom_padding_lg": 0,
+            "top_padding_xs": 0,
+            "bottom_padding_xs": 0,
+            "custom_css": ""
+          }
+        }
+      },
+      "block_order": [
+        "vibe_grid_PYzPND"
+      ],
+      "settings": {
+        "container": "container"
       }
     },
     "divider_EtJJay": {
@@ -1156,7 +1232,9 @@
     "product_super_deal_rnkYFG",
     "banner_with_text_MHEfCt",
     "counter_ENzqVc",
+    "blog_posts_gEQLXT",
     "instagram_shop_jygw9E",
+    "1775503173641a051d",
     "divider_EtJJay",
     "icon_box_a94hU4",
     "gallery_RJywBH"
