@@ -221,7 +221,7 @@
         "image_banner_GazWU3": {
           "type": "image_banner",
           "settings": {
-            "banner_width": "4",
+            "banner_width": "6",
             "banner_type": "image",
             "image": "shopify://shop_images/use-backage-image-add-and-also-in-square.png",
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
@@ -238,7 +238,7 @@
         "image_banner_4zyTeb": {
           "type": "image_banner",
           "settings": {
-            "banner_width": "4",
+            "banner_width": "6",
             "banner_type": "image",
             "image": "shopify://shop_images/core-strength-workout.jpg",
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
@@ -251,28 +251,11 @@
             "btn_content": "Shop Now",
             "button_type": "secondary"
           }
-        },
-        "image_banner_JpLhhp": {
-          "type": "image_banner",
-          "settings": {
-            "banner_width": "4",
-            "banner_type": "image",
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "link": "shopify://collections/top-t-shirt",
-            "open_link": "_blank",
-            "content_banner_horizontal": "Bottom",
-            "subtext": "BEST SELLER",
-            "title": "Holiday Vibes",
-            "content": "",
-            "btn_content": "Shop now",
-            "button_type": "secondary"
-          }
         }
       },
       "block_order": [
         "image_banner_GazWU3",
-        "image_banner_4zyTeb",
-        "image_banner_JpLhhp"
+        "image_banner_4zyTeb"
       ],
       "settings": {
         "heading": "",
@@ -637,6 +620,7 @@
       "block_order": [
         "lookbook_WziExX"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
@@ -696,6 +680,148 @@
         "banner_position": "position-left",
         "banner_link": "",
         "banner_width": 30,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "banner_with_text_MHEfCt": {
+      "type": "banner-with-text",
+      "blocks": {
+        "heading_X8EWE7": {
+          "type": "heading",
+          "settings": {
+            "title": "Heading",
+            "heading_fs": 40,
+            "heading_fw": "default",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 10
+          }
+        },
+        "text_a8xn3n": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review</p>",
+            "txt_fs": 16,
+            "txt_fw": "default",
+            "txt_tf": "unset",
+            "txt_mt": 0,
+            "txt_mb": 25
+          }
+        },
+        "buttons_ArBi9Q": {
+          "type": "buttons",
+          "settings": {
+            "btn_content": "Button",
+            "button_type": "primary",
+            "button_link": "",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 15
+          }
+        }
+      },
+      "block_order": [
+        "heading_X8EWE7",
+        "text_a8xn3n",
+        "buttons_ArBi9Q"
+      ],
+      "name": "t:sections.banner-with-text.name",
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "banner_type": "image",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "link": "",
+        "open_link": "_blank",
+        "image_position": "left",
+        "bn_design": "text_column",
+        "text_align": "text-center",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_bg_color": "",
+        "background_gradient": "",
+        "content_width": 100,
+        "banner_height": "depend-image",
+        "height_dk": 800,
+        "height_tb": 600,
+        "height_mb": 360,
+        "height_full": false,
+        "content_box": "content_in_container",
+        "bg_opacity": 100,
+        "full_box": false,
+        "text_bellow_mobile": false,
+        "img_position": "left",
+        "banner_width": "col-md-6",
+        "column_gap": 30,
+        "hover_effect": "zoom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "counter_ENzqVc": {
+      "type": "counter",
+      "blocks": {
+        "counter_cAKKX4": {
+          "type": "counter",
+          "settings": {
+            "starting_number": "0",
+            "ending_number": "666",
+            "unit_number": "",
+            "heading": "Products for Sale",
+            "description": "<p>That's why we strive to offer a diverse range of products that cater to all styles.</p>"
+          }
+        },
+        "counter_7DDtwd": {
+          "type": "counter",
+          "settings": {
+            "starting_number": "0",
+            "ending_number": "777",
+            "unit_number": "",
+            "heading": "Happy Customer",
+            "description": "<p>We pride ourselves on creating great products and experiences with our valued customers.</p>"
+          }
+        },
+        "counter_xrdegB": {
+          "type": "counter",
+          "settings": {
+            "starting_number": "0",
+            "ending_number": "888",
+            "unit_number": "",
+            "heading": "Partner Brand",
+            "description": "<p>Partner with brands that share our values, striving to protect our environment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "counter_cAKKX4",
+        "counter_7DDtwd",
+        "counter_xrdegB"
+      ],
+      "name": "t:sections.counter.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "custom_column": 3,
+        "column_gap": 30,
+        "icon_width": 42,
+        "icon_spacing": 20,
+        "img_position": "position-top",
+        "content_text_alignment": "text-center",
+        "ib_h_font_size": 18,
+        "ib_h_font_weight": "600",
+        "ib_spacing": 10,
+        "ib_number_font_size": 36,
+        "ib_number_font_weight": "500",
+        "number_spacing": 10,
+        "ib_desc_font_size": 16,
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
@@ -878,6 +1004,17 @@
         "reset_spacing": false
       }
     },
+    "divider_EtJJay": {
+      "type": "divider",
+      "settings": {
+        "container": "container-fluid",
+        "border_height": 1,
+        "border_color": "#ebebeb",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": true
+      }
+    },
     "icon_box_a94hU4": {
       "type": "icon-box",
       "blocks": {
@@ -932,17 +1069,6 @@
         "reset_spacing": false
       }
     },
-    "divider_EtJJay": {
-      "type": "divider",
-      "settings": {
-        "container": "container-fluid",
-        "border_height": 1,
-        "border_color": "#ebebeb",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": true
-      }
-    },
     "gallery_RJywBH": {
       "type": "gallery",
       "blocks": {
@@ -991,6 +1117,7 @@
         "image_JcWnzp",
         "image_wBimNC"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
@@ -1027,9 +1154,11 @@
     "shopable_video_4yVjtz",
     "lookbook_REhNwB",
     "product_super_deal_rnkYFG",
+    "banner_with_text_MHEfCt",
+    "counter_ENzqVc",
     "instagram_shop_jygw9E",
-    "icon_box_a94hU4",
     "divider_EtJJay",
+    "icon_box_a94hU4",
     "gallery_RJywBH"
   ]
 }
