@@ -14,6 +14,7 @@
       "blocks": {
         "4d89f9ff-8153-4b4a-a089-ccb19f702450": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Denim_Jacket-8.png",
             "image_mobile": "shopify://shop_images/New-8.png",
@@ -50,10 +51,10 @@
             "slider_effect": "effect_fadeinleft",
             "text_alignment": "center",
             "text_alignment_on_mobile": "center",
-            "subheading": "REFRESH YOUR WARDROBE",
-            "title": "Weekly Bestsellers",
+            "subheading": "",
+            "title": "",
             "description": "",
-            "image_link": "shopify://collections/top-t-shirt",
+            "image_link": "shopify://collections/all",
             "button_text": "Shop Now",
             "button_type": "primary"
           }
