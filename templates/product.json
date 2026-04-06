@@ -504,10 +504,10 @@
             "text_font_size_mobile": 18,
             "text_font_weight": 400,
             "text_color": "#000000",
-            "step_1_text": "1) scoop 8g of Rainbow Dust",
-            "step_2_text": "2) mix with water or milk - hot or cold",
-            "step_3_text": "3) use your frother to blend to perfection",
-            "step_4_text": "4) drink & enjoy focus - energy - calm"
+            "step_1_text": "",
+            "step_2_text": "",
+            "step_3_text": "",
+            "step_4_text": ""
           },
           "blocks": {}
         }
