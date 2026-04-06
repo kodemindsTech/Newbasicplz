@@ -441,6 +441,7 @@
         "image_behavior": "fixed",
         "banner_type": "video",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_local": "shopify://files/videos/Untitled design (8).mp4",
         "link": "",
         "open_link": "_blank",
         "image_position": "left",
