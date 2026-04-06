@@ -473,6 +473,50 @@
         "sidebar_layout": "left"
       }
     },
+    "177545761579f33294": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c66e15e_qVWkNE": {
+          "type": "ai_gen_block_c66e15e",
+          "settings": {
+            "title": "",
+            "title_alignment": "left",
+            "max_width": 1360,
+            "padding_top": 50,
+            "padding_bottom": 50,
+            "desktop_width_percent": 100,
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": "2",
+            "grid_gap": 25,
+            "grid_gap_tablet": 20,
+            "title_font_size": 44,
+            "title_font_size_mobile": 32,
+            "title_font_weight": 400,
+            "title_color": "#000001",
+            "title_spacing": 48,
+            "title_spacing_mobile": 30,
+            "image_aspect_ratio": 100,
+            "image_border_radius": 0,
+            "image_spacing": 24,
+            "max_image_height_mobile": 400,
+            "text_font_size": 22,
+            "text_font_size_mobile": 18,
+            "text_font_weight": 400,
+            "text_color": "#000000",
+            "step_1_text": "1) scoop 8g of Rainbow Dust",
+            "step_2_text": "2) mix with water or milk - hot or cold",
+            "step_3_text": "3) use your frother to blend to perfection",
+            "step_4_text": "4) drink & enjoy focus - energy - calm"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c66e15e_qVWkNE"
+      ],
+      "settings": {}
+    },
     "banner_with_text_bDGj6d": {
       "type": "banner-with-text",
       "blocks": {
@@ -720,6 +764,7 @@
     "main",
     "information-tabs",
     "product-sidebar",
+    "177545761579f33294",
     "banner_with_text_bDGj6d",
     "banner_with_text_tyVFgm",
     "loox-product-reviews-app-section",
