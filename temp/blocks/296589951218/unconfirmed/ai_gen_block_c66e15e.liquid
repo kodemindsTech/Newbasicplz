@@ -1,6 +1,640 @@
+{% doc %}
+  @prompt
+    <div id="shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn" class="shopify-section">
+    
+    
+    <style>
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_holder {
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_holder_wrapper {
+            padding: 0 10px;
+            max-width: 1360px;
+            margin: auto;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_title {
+            align-self: stretch;
+            color: #000001;
+           
+            font-size: 44px;
+            font-weight: 400;
+            letter-spacing: -.02em;
+            line-height: 1;
+            max-width: 100%;
+            margin-left: 8px;
+            margin-bottom: 48px;
+            text-align: left;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_items {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-gap: 25px;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_item {
+            min-width: 1px;
+            width: 100%;
+            display: none;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .item_image {
+            padding-top: 500px;
+            position: relative;
+            margin-bottom: 24px;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .item_text {
+            align-self: stretch;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            
+            font-size: 22px;
+            font-weight: 400;
+            justify-content: flex-start;
+            letter-spacing: -.01em;
+            line-height: 1.5;
+            max-width: 100%;
+            position: relative;
+        }
+        #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .item_image img {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @media screen and (max-width: 1024px) {
+            #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_items {
+                grid-template-columns: 1fr 1fr;
+                grid-gap: 20px;
+            }
+            #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_holder_wrapper {
+                padding: 0 24px;
+            }
+            #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .section_title {
+                margin-left: 0;
+                margin-bottom: 30px; 
+            }
+            #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .item_image {
+                padding-top: 111.8%;
+                max-height: 400px;
+            }
+            #shopify-section-template--17389125894327__pdp_how_to_use_QnMRQn .item_text {
+                font-size: 18px;
+            }
+        }
+    </style>
+    
+    <div pdp_howtouse="" id="pdp_how_to_use_MRQn" class="section_holder">
+        <div class="section_holder_wrapper">
+            <div class="section_title">How to use -</div>
+            <div class="section_items">
+                
+                    <div class="section_item" data-flavor="Coffee" style="display: block;">
+                        <div class="item_image">
+                            <img src="//spacegoods.com/cdn/shop/files/2024-09-29_23-33-40_B_R8_S4_COFFEE_1x1_c4735316-d620-41d2-9038-b100a3faa3fa_1000x.jpg?v=1729943669" alt="Image">
+                        </div>
+                        
+                        <div class="item_text">1) scoop 8g of Rainbow Dust</div>
+                    </div>
+                
+                    <div class="section_item" data-flavor="Coffee" style="display: block;">
+                        <div class="item_image">
+                            <img src="//spacegoods.com/cdn/shop/files/2024-09-29_23-41-27_B_R8_S4_H_1x1_93c184ee-1e1b-486b-8707-9ec7ad2005b9_1000x.jpg?v=1729943681" alt="Image">
+                        </div>
+                        
+                        <div class="item_text">2) mix with water or milk - hot or cold</div>
+                    </div>
+                
+                    <div class="section_item" data-flavor="Coffee" style="display: block;">
+                        <div class="item_image">
+                            <img src="//spacegoods.com/cdn/shop/files/SCC00652_1x1_4df7434b-7dec-4d08-b6f2-6a3a81dc7957_1000x.jpg?v=1728026166" alt="Image">
+                        </div>
+                        
+                        <div class="item_text">3) use your frother to blend to perfection</div>
+                    </div>
+                
+                    <div class="section_item" data-flavor="Coffee" style="display: block;">
+                        <div class="item_image">
+                            <img src="//spacegoods.com/cdn/shop/files/SCC00911_1x1_1e333543-e0ff-4060-9e21-ee6cecd1bb47_1000x.jpg?v=1728025913" alt="Image">
+                        </div>
+                        
+                        <div class="item_text">4) drink &amp; enjoy focus - energy - calm</div>
+                    </div>
+                
+                    <div class="section_item" data-flavor="Chocolate" style="display: none;">
+                        <div class="item_image">
+                            <img
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-how-to-use-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding-top: {{ block.settings.padding_top }}px;
+    padding-bottom: {{ block.settings.padding_bottom }}px;
+  }
+
+  .ai-how-to-use-wrapper-{{ ai_gen_id }} {
+    padding: 0 10px;
+    max-width: {{ block.settings.max_width }}px;
+    margin: auto;
+  }
+
+  .ai-how-to-use-title-{{ ai_gen_id }} {
+    color: {{ block.settings.title_color }};
+    font-size: {{ block.settings.title_font_size }}px;
+    font-weight: {{ block.settings.title_font_weight }};
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-left: 8px;
+    margin-bottom: {{ block.settings.title_spacing }}px;
+    text-align: {{ block.settings.title_alignment }};
+  }
+
+  .ai-how-to-use-items-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.columns_desktop }}, 1fr);
+    grid-gap: {{ block.settings.grid_gap }}px;
+  }
+
+  .ai-how-to-use-item-{{ ai_gen_id }} {
+    min-width: 1px;
+    width: 100%;
+  }
+
+  .ai-how-to-use-image-{{ ai_gen_id }} {
+    padding-top: {{ block.settings.image_aspect_ratio }}%;
+    position: relative;
+    margin-bottom: {{ block.settings.image_spacing }}px;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-how-to-use-image-{{ ai_gen_id }} img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-how-to-use-image-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-how-to-use-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-how-to-use-text-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.text_font_size }}px;
+    font-weight: {{ block.settings.text_font_weight }};
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .ai-how-to-use-items-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_tablet }}, 1fr);
+      grid-gap: {{ block.settings.grid_gap_tablet }}px;
+    }
+
+    .ai-how-to-use-wrapper-{{ ai_gen_id }} {
+      padding: 0 24px;
+    }
+
+    .ai-how-to-use-title-{{ ai_gen_id }} {
+      margin-left: 0;
+      margin-bottom: {{ block.settings.title_spacing_mobile }}px;
+      font-size: {{ block.settings.title_font_size_mobile }}px;
+    }
+
+    .ai-how-to-use-text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_font_size_mobile }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-how-to-use-items-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+    }
+
+    .ai-how-to-use-image-{{ ai_gen_id }} {
+      max-height: {{ block.settings.max_image_height_mobile }}px;
+    }
+  }
+{% endstyle %}
+
+<how-to-use-{{ ai_gen_id }} class="ai-how-to-use-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-how-to-use-wrapper-{{ ai_gen_id }}">
+    {% if block.settings.title != blank %}
+      <h2 class="ai-how-to-use-title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+    {% endif %}
+
+    <div class="ai-how-to-use-items-{{ ai_gen_id }}">
+      {% for i in (1..4) %}
+        {% liquid
+          assign image_key = 'step_' | append: i | append: '_image'
+          assign text_key = 'step_' | append: i | append: '_text'
+          assign image = block.settings[image_key]
+          assign text = block.settings[text_key]
+        %}
+
+        <div class="ai-how-to-use-item-{{ ai_gen_id }}">
+          <div class="ai-how-to-use-image-{{ ai_gen_id }}">
+            {% if image %}
+              <img
+                src="{{ image | image_url: width: 800 }}"
+                alt="{{ text | escape }}"
+                loading="lazy"
+                width="{{ image.width }}"
+                height="{{ image.height }}"
+              >
+            {% else %}
+              <div class="ai-how-to-use-image-placeholder-{{ ai_gen_id }}">
+                {{ 'image' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if text != blank %}
+            <div class="ai-how-to-use-text-{{ ai_gen_id }}">{{ text }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</how-to-use-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class HowToUse{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.style.display = 'block';
+      }
+    }
+
+    customElements.define('how-to-use-{{ ai_gen_id }}', HowToUse{{ ai_gen_id }});
+  })();
+</script>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "How to use",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "How to use -"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1360
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns on tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_tablet",
+      "label": "Grid gap on tablet",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Title style"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Font size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Font size on mobile",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "title_font_weight",
+      "label": "Font weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Color",
+      "default": "#000001"
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "label": "Bottom spacing",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "title_spacing_mobile",
+      "label": "Bottom spacing on mobile",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Image style"
+    },
+    {
+      "type": "range",
+      "id": "image_aspect_ratio",
+      "label": "Aspect ratio",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_spacing",
+      "label": "Bottom spacing",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "max_image_height_mobile",
+      "label": "Max height on mobile",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Text style"
+    },
+    {
+      "type": "range",
+      "id": "text_font_size",
+      "label": "Font size",
+      "min": 14,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "text_font_size_mobile",
+      "label": "Font size on mobile",
+      "min": 12,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_font_weight",
+      "label": "Font weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Step 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step_1_text",
+      "label": "Text",
+      "default": "1) scoop 8g of Rainbow Dust"
+    },
+    {
+      "type": "header",
+      "content": "Step 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step_2_text",
+      "label": "Text",
+      "default": "2) mix with water or milk - hot or cold"
+    },
+    {
+      "type": "header",
+      "content": "Step 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step_3_text",
+      "label": "Text",
+      "default": "3) use your frother to blend to perfection"
+    },
+    {
+      "type": "header",
+      "content": "Step 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "step_4_text",
+      "label": "Text",
+      "default": "4) drink & enjoy focus - energy - calm"
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to use"
+    }
+  ],
+  "tag": null
+}
 {% endschema %}
