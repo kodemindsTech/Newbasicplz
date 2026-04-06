@@ -223,6 +223,7 @@
           "settings": {
             "banner_width": "4",
             "banner_type": "image",
+            "image": "shopify://shop_images/use-backage-image-add-and-also-in-square.png",
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "shopify://collections/dresses",
             "open_link": "_blank",
@@ -239,6 +240,7 @@
           "settings": {
             "banner_width": "4",
             "banner_type": "image",
+            "image": "shopify://shop_images/core-strength-workout.jpg",
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "shopify://collections/charms-dangles",
             "open_link": "_blank",
