@@ -1425,6 +1425,15 @@
         ]
       },
       {
+        "type": "range",
+        "id": "product_name_limit",
+        "label": "Product Name Character Limit",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "default": 40
+      },
+      {
         "type": "select",
         "id": "product_name_line",
         "label": "t:settings_schema.product.settings.product_name_line.label",

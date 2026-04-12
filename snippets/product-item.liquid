@@ -344,11 +344,16 @@
     {%- endif -%}
 
     <style>
+      .bls__product-item,
+      .bls__product-item > div,
       .bls__product-item .bls__product-img, 
       .bls__product-item .bls__product-main-img, 
       .bls__product-item .bls__img-url, 
       .bls__product-item .bls__product-img img {
         border-radius: 0 !important;
+        -webkit-border-radius: 0 !important;
+        --border-radius: 0px !important;
+        --rounded-radius: 0px !important;
       }
       @media (max-width: 1024px) {
         .bls__product-item .bls__product-addtocart:not(.bls__product-addtocart-alo) {
@@ -561,7 +566,8 @@
         style="--line-clamp: 2;"
         href="{{ product.url | within: collection }}"
       >
-        {{ product.title | truncate: 40 }}
+        {%- assign limit = settings.product_name_limit | default: 40 -%}
+        {{ product.title | truncate: limit }}
       </a>
     </div>
 
