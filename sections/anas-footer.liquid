@@ -1,0 +1,369 @@
+<footer class="anas-footer" style="background-color: var(--bg); color: var(--text);">
+  <div class="af-wrap">
+    <div class="af-top">
+      
+      <!-- Brand & Contacts -->
+      <div class="af-brand">
+        <a href="{{ routes.root_url }}" class="af-logo">
+          {%- if section.settings.logo != blank -%}
+             <img src="{{ section.settings.logo | img_url: '200x' }}" alt="{{ shop.name }}" width="60" style="background: #fff; border-radius: 50%; padding: 5px; margin-bottom: 15px;">
+          {%- endif -%}
+        </a>
+        <h2 class="af-brandname">{{ shop.name }}</h2>
+        <div class="af-about">
+          {{ section.settings.about_text }}
+        </div>
+        <div class="af-contact">
+          <p><strong>Email:</strong> <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>
+          <p><strong>Phone:</strong> <a href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a></p>
+        </div>
+        
+        <div class="af-newsletter">
+          {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="af-newsletter-form">
+              <input type="email" name="contact[email]" placeholder="Email address" required>
+              <button type="submit">Sign Up</button>
+            </div>
+          {%- endform -%}
+        </div>
+
+        <div class="af-socials">
+          {%- if section.settings.social_instagram != blank -%}
+             <a aria-label="Instagram" href="{{ section.settings.social_instagram }}" target="_blank">
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+             </a>
+          {%- endif -%}
+          {%- if section.settings.social_facebook != blank -%}
+             <a aria-label="Facebook" href="{{ section.settings.social_facebook }}" target="_blank">
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+             </a>
+          {%- endif -%}
+          {%- if section.settings.social_youtube != blank -%}
+             <a aria-label="Youtube" href="{{ section.settings.social_youtube }}" target="_blank">
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+             </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Menus Grid -->
+      <div class="af-menus">
+         {%- for block in section.blocks -%}
+           <div class="af-menu-col">
+              <h3>{{ block.settings.title }}</h3>
+              <ul>
+                {%- for link in linklists[block.settings.menu].links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+           </div>
+         {%- endfor -%}
+      </div>
+      
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="af-bottom">
+      <p>{{ section.settings.copyright | replace: '[year]', '2026' }}</p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .anas-footer {
+    --bg: #27282a;
+    --text: #f0faff;
+    --heading: #ffffff;
+    --link: #f0faff;
+    --muted: #a0a0a0;
+    --border: #3d3e40;
+    font-family: inherit;
+    display: block;
+    width: 100%;
+  }
+
+  .anas-footer .af-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px 20px;
+  }
+
+  .anas-footer .af-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .anas-footer .af-brand {
+    flex: 1;
+    min-width: 320px;
+    max-width: 420px;
+  }
+
+  .anas-footer .af-brandname {
+    color: var(--heading);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .anas-footer .af-about {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .anas-footer .af-contact {
+    font-size: 14px;
+    margin-bottom: 25px;
+    color: var(--text);
+  }
+
+  .anas-footer .af-contact p {
+    margin: 5px 0;
+  }
+
+  .anas-footer .af-contact a {
+    color: var(--link);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+
+  .anas-footer .af-contact a:hover {
+    text-decoration: underline;
+  }
+
+  .anas-footer .af-newsletter {
+    margin-bottom: 25px;
+  }
+
+  .anas-footer .af-newsletter-form {
+    display: flex;
+    gap: 0;
+  }
+
+  .anas-footer .af-newsletter input[type="email"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    color: #111;
+    font-size: 14px;
+  }
+
+  .anas-footer .af-newsletter button {
+    padding: 12px 25px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .anas-footer .af-newsletter button:hover {
+    background: #222;
+  }
+
+  .anas-footer .af-socials {
+    display: flex;
+    gap: 12px;
+  }
+
+  .anas-footer .af-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .anas-footer .af-socials a:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .anas-footer .af-socials svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .anas-footer .af-menus {
+    flex: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 40px;
+  }
+
+  .anas-footer .af-menu-col h3 {
+    color: var(--heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+  }
+
+  .anas-footer .af-menu-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .anas-footer .af-menu-col ul li {
+    margin-bottom: 12px;
+  }
+
+  .anas-footer .af-menu-col ul li a {
+    color: var(--link);
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .anas-footer .af-menu-col ul li a:hover {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  .anas-footer .af-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  .anas-footer .af-bottom p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Mobile Responsive Matching the Screenshot EXACTLY */
+  @media (max-width: 768px) {
+    .anas-footer .af-wrap {
+      padding: 50px 20px 30px;
+    }
+    .anas-footer .af-top {
+      flex-direction: column;
+      gap: 50px;
+    }
+    .anas-footer .af-brand {
+      width: 100%;
+      max-width: 100%;
+    }
+    .anas-footer .af-newsletter-form {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .anas-footer .af-newsletter input[type="email"] {
+      border-radius: 4px;
+      width: 100%;
+    }
+    .anas-footer .af-newsletter button {
+      border-radius: 4px;
+      width: 100%;
+    }
+    .anas-footer .af-menus {
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 15px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Custom Anas Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "About Text",
+      "default": "Premium quality activewear made for movement. Comfort-first, performance-ready."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email Address",
+      "default": "contact@basicplz.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone Number",
+      "default": "0120-3238338"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "textarea",
+      "id": "copyright",
+      "label": "Copyright Text",
+      "default": "© [year] BASICPLZ. BASICPLZ - Promoted by Dreamgazer Private Ltd, A-82, Block A, Sector 83 Noida- 201305 Uttar Pradesh India. All right reserved."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Footer Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu Heading",
+          "default": "Main Menu"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Anas Footer",
+      "blocks": [
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "menu" }
+      ]
+    }
+  ]
+}
+{% endschema %}
