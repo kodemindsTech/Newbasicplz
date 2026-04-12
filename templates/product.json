@@ -176,10 +176,6 @@
             "message": "Hurry Up! Sale ends in:"
           }
         },
-        "3870a5bb-fec0-4b82-9405-e324077ed947": {
-          "type": "product_swatch",
-          "settings": {}
-        },
         "bf_size_charts_block_Q9Grcf": {
           "type": "shopify://apps/bf-size-charts/blocks/block/47ee4f2e-eb5e-41af-9beb-e2786646bf2a",
           "settings": {}
@@ -189,6 +185,10 @@
           "settings": {
             "title": "Product Details"
           }
+        },
+        "3870a5bb-fec0-4b82-9405-e324077ed947": {
+          "type": "product_swatch",
+          "settings": {}
         },
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4": {
           "type": "stock_countdown",
@@ -351,9 +351,9 @@
         "feature_item_H7nKTd",
         "dbd063d5-9b87-45d4-9984-deb077fa0e85",
         "39f14f5e-3cc5-4645-a921-f071b109d244",
-        "3870a5bb-fec0-4b82-9405-e324077ed947",
         "bf_size_charts_block_Q9Grcf",
         "product_detail_jump_DCa3dH",
+        "3870a5bb-fec0-4b82-9405-e324077ed947",
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
         "estimate_delivery_NwBjzN",
         "offers_slider_LhUAV6",
