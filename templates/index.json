@@ -255,7 +255,7 @@
       ],
       "name": "Centered Banner Slider",
       "settings": {
-        "heading": "Featured Collections",
+        "heading": "New Trends",
         "color_scheme": "",
         "autoplay_delay": 3,
         "padding_top": 40,
@@ -404,6 +404,7 @@
       "blocks": {
         "subheading_FHrVat": {
           "type": "subheading",
+          "disabled": true,
           "settings": {
             "sub_title": "DEAL OF THE WEEK",
             "subheading_fs": 14,
@@ -415,6 +416,7 @@
         },
         "heading_BW9WEk": {
           "type": "heading",
+          "disabled": true,
           "settings": {
             "title": "One-Time Only",
             "heading_fs": 45,
@@ -426,6 +428,7 @@
         },
         "text_37wNd9": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "txt_content": "<p>Explore our latest considered collection for the new season.</p>",
             "txt_fs": 18,
@@ -437,6 +440,7 @@
         },
         "countdown_bn_wqeApM": {
           "type": "countdown_bn",
+          "disabled": true,
           "settings": {
             "countdown_design": "countdown_design_1",
             "bn_end_time": "12-24-2025",
@@ -450,6 +454,7 @@
         },
         "buttons_WJCgfp": {
           "type": "buttons",
+          "disabled": true,
           "settings": {
             "btn_content": "Get at Only $58.00",
             "button_type": "secondary",
