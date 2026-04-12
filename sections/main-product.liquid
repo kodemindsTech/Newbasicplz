@@ -789,17 +789,45 @@
                       .bls__product-details-infor > .bls__product-detail-jump {
                         display: inline-flex !important;
                         vertical-align: middle;
-                        margin-bottom: 10px !important;
+                        margin-bottom: 12px !important;
+                        position: relative;
+                        top: 2px;
                       }
                       .bls__product-detail-jump::before {
                         content: "|";
-                        margin: 0 10px;
+                        margin: 0 12px;
                         color: #ddd;
+                        opacity: 0.6;
+                        font-weight: 300;
+                      }
+                      .bls__product-detail-jump .jump-to-description {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        text-decoration: none !important;
+                        border-bottom: 1px solid #111;
+                        font-size: 11px !important;
+                        letter-spacing: 1px;
+                        font-weight: 700 !important;
+                        text-transform: uppercase;
+                        line-height: normal;
+                        color: #111;
+                        padding-bottom: 1px;
+                        transition: opacity 0.3s;
+                      }
+                      .bls__product-detail-jump .jump-to-description:hover {
+                        opacity: 0.7;
+                      }
+                      .bls__product-detail-jump .jump-to-description svg {
+                        width: 14px;
+                        height: 14px;
+                        stroke-width: 2px;
                       }
                     </style>
-                    <div class="bls__product-detail-jump mb-25">
-                      <a href="#product-description" class="btn-link jump-to-description" style="text-decoration: underline; cursor: pointer; font-weight: 500; font-size: 13px;">
-                        {{ block.settings.title }}
+                    <div class="bls__product-detail-jump">
+                      <a href="#product-description" class="jump-to-description" style="cursor: pointer;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        {{ block.settings.title | default: 'Product Details' | upcase }}
                       </a>
                     </div>
                   {%- when 'more_colors' -%}
