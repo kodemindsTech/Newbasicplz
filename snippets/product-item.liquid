@@ -208,32 +208,7 @@
     <div class="overflow-hidden">
   {%- endif -%}
   <div class="bls__product-img overflow-hidden relative{% if enable_sale_label != true %} sale-off{% endif %}{% if enable_sold_out != true %} sold-out-off{% endif %}{% if enable_preorder != true %} pre-order-off{% endif %}" style="border-radius: 0 !important;">
-    {%- if label -%}
-      <div class="bls__product-label fs-12 pointer-events-none absolute">
-        {% if product.selling_plan_groups.size > 0 %}
-          <div class="bls__selling_plan-label">
-            {{- 'products.product.label.subscription' | t -}}
-          </div>
-        {% endif %}
-        
-        {%- if enable_sold_out and sold_out -%}
-          <div class="bls__sold-out-label">
-            {{ 'products.product.sold_out' | t }}
-          </div>
-        {%- else -%}
-          {%- if enable_preorder and pre_order -%}
-            <div class="bls__pre-order-label">
-              {{ 'products.product.pre_order' | t }}
-            </div>
-          {%- endif -%}
-        {%- endif -%}
-        {% if product.metafields.bls.custom_product_badge %}
-          <div class="bls__custom-label">
-            {{ product.metafields.bls.custom_product_badge }}
-          </div>
-        {% endif %}
-      </div>
-    {%- endif -%}
+
     {%- if enable_text_sale_scrolling and compare_at_price > price and compare_at_price != blank -%}
       {% liquid
         assign percent_number = p | append: '%'
@@ -345,6 +320,8 @@
 
     <style>
       .bls__product-item,
+      .bls__product-item *,
+      .bls__product-item .overflow-hidden,
       .bls__product-item > div,
       .bls__product-item .bls__product-img, 
       .bls__product-item .bls__product-main-img, 
