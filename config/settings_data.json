@@ -19,7 +19,7 @@
     "first_notification": "👉 Come back!",
     "rtl": false,
     "image_style": true,
-    "base_radius": 20,
+    "base_radius": 5,
     "animations_enabled": true,
     "currency_code_enabled": false,
     "store_phone": "+222-1800-2628",
