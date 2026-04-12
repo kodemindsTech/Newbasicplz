@@ -90,11 +90,11 @@
 
 <style>
   .custom-coverflow-slide {
-    width: 65%; /* Width of the center slide */
-    max-width: 800px;
+    width: 60%; /* Width of the center slide */
+    max-width: 850px;
     transition: transform 0.4s ease, opacity 0.4s ease;
     transform: scale(0.85);
-    opacity: 0.7;
+    opacity: 0.85;
     border-radius: 20px;
   }
   .custom-coverflow-slide.swiper-slide-active {
@@ -104,7 +104,7 @@
   }
   @media (max-width: 768px) {
     .custom-coverflow-slide {
-      width: 85%;
+      width: 75%;
       transform: scale(0.9);
     }
   }
@@ -113,29 +113,34 @@
   .custom-coverflow-next {
     position: absolute;
     top: 50%;
-    width: 44px;
-    height: 44px;
-    margin-top: -22px;
+    width: 36px;
+    height: 36px;
+    margin-top: -18px;
     z-index: 10;
     cursor: pointer;
-    background: #fff;
+    background: transparent;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #ddd;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #777;
+    color: #444;
+    transition: all 0.3s ease;
+  }
+  .custom-coverflow-prev:hover,
+  .custom-coverflow-next:hover {
+    border-color: #111;
     color: #111;
   }
   .custom-coverflow-prev {
-    left: 10%;
+    left: 4%;
   }
   .custom-coverflow-next {
-    right: 10%;
+    right: 4%;
   }
   @media (max-width: 1024px) {
-    .custom-coverflow-prev { left: 20px; }
-    .custom-coverflow-next { right: 20px; }
+    .custom-coverflow-prev { left: 10px; }
+    .custom-coverflow-next { right: 10px; }
   }
   .custom-coverflow-pagination {
     position: absolute;
@@ -144,18 +149,19 @@
     z-index: 10;
   }
   .custom-coverflow-pagination .swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     display: inline-block;
     border-radius: 100%;
-    background: #dcdcdc;
+    background: #ccc;
     opacity: 1;
     margin: 0 6px !important;
   }
   .custom-coverflow-pagination .swiper-pagination-bullet-active {
     background: #111;
-    transform: scale(1.2);
-    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #111;
+    transform: scale(1);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #111;
   }
 </style>
 
@@ -169,7 +175,7 @@
           centeredSlides: true,
           slidesPerView: 'auto',
           loop: true,
-          spaceBetween: 20, /* Adds gap between slides like Jockey */
+          spaceBetween: -50, /* Negative space adds the overlap */
           pagination: {
             el: '.swiper-coverflow-{{ section.id }} .swiper-pagination',
             clickable: true,
@@ -180,7 +186,7 @@
           },
           breakpoints: {
             768: {
-               spaceBetween: 40,
+               spaceBetween: -120, /* Larger negative overlap on desktop */
             }
           }
         });
