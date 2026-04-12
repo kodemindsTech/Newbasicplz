@@ -405,7 +405,17 @@
                             -%}
                             <fieldset class="js product-form__input flex mb-25 flex-wrap {% if isColorOption %}color{% endif %}">
                               <legend class="form__label mb-8">
-                                <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
+                                {%- liquid
+                                  assign isSizeOption = false
+                                  for sizeItem in option_name_size
+                                    if option.name == sizeItem
+                                      assign isSizeOption = true
+                                    endif
+                                  endfor
+                                -%}
+                                {%- unless isSizeOption -%}
+                                  <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
+                                {%- endunless -%}
                                 <span class="swatch-selected-value">
                                   {{ option.selected_value }}
                                 </span>
