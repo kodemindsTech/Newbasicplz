@@ -1,4 +1,4 @@
-<footer class="anas-footer color-{{ section.settings.color_scheme }}" style="background-color: var(--color-background, var(--bg)); color: var(--color-foreground, var(--text)); border-top: 1px solid var(--color-foreground, transparent);">
+<footer class="anas-footer color-{{ section.settings.color_scheme }} gradient">
   <div class="af-wrap">
     <div class="af-top">
       
@@ -73,15 +73,9 @@
 
 <style>
   .anas-footer {
-    --bg: #27282a;
-    --text: #f0faff;
-    --heading: #ffffff;
-    --link: #f0faff;
-    --muted: #a0a0a0;
-    --border: #3d3e40;
-    font-family: inherit;
     display: block;
     width: 100%;
+    /* Theme color_scheme classes will naturally apply background and foreground colors here */
   }
 
   .anas-footer .af-wrap {
@@ -105,7 +99,6 @@
   }
 
   .anas-footer .af-brandname {
-    color: var(--color-foreground, var(--heading));
     font-size: 20px;
     font-weight: 800;
     margin: 0 0 10px 0;
@@ -114,7 +107,6 @@
   }
 
   .anas-footer .af-about {
-    color: var(--color-foreground, var(--text));
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -124,7 +116,6 @@
   .anas-footer .af-contact {
     font-size: 14px;
     margin-bottom: 25px;
-    color: var(--color-foreground, var(--text));
   }
 
   .anas-footer .af-contact p {
@@ -132,7 +123,7 @@
   }
 
   .anas-footer .af-contact a {
-    color: var(--color-foreground, var(--link));
+    color: currentColor;
     text-decoration: none;
     opacity: 0.9;
   }
@@ -153,27 +144,34 @@
   .anas-footer .af-newsletter input[type="email"] {
     flex: 1;
     padding: 12px 15px;
-    border: none;
+    border: 1px solid currentColor;
+    border-right: none;
+    background: transparent;
+    color: currentColor;
     border-radius: 4px 0 0 4px;
     outline: none;
-    color: #111;
     font-size: 14px;
+  }
+  
+  .anas-footer .af-newsletter input[type="email"]::placeholder {
+    color: currentColor;
+    opacity: 0.7;
   }
 
   .anas-footer .af-newsletter button {
     padding: 12px 25px;
-    background: #000;
-    color: #fff;
-    border: none;
+    background: currentColor;
+    color: var(--color-background, #fff); /* Text inverts to background color */
+    border: 1px solid currentColor;
     border-radius: 0 4px 4px 0;
     font-weight: 700;
     font-size: 13px;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: opacity 0.3s;
   }
 
   .anas-footer .af-newsletter button:hover {
-    background: #222;
+    opacity: 0.8;
   }
 
   .anas-footer .af-socials {
@@ -187,16 +185,16 @@
     justify-content: center;
     width: 38px;
     height: 38px;
-    border: 1px solid var(--color-foreground, rgba(255, 255, 255, 0.4));
+    border: 1px solid currentColor;
     border-radius: 50%;
-    color: var(--color-foreground, var(--text));
+    color: currentColor;
     transition: all 0.3s;
     opacity: 0.8;
   }
 
   .anas-footer .af-socials a:hover {
-    border-color: var(--color-foreground, #fff);
-    background: rgba(255, 255, 255, 0.1);
+    background: currentColor;
+    color: var(--color-background, #fff);
     opacity: 1;
   }
 
@@ -213,7 +211,6 @@
   }
 
   .anas-footer .af-menu-col h3 {
-    color: var(--color-foreground, var(--heading));
     font-size: 16px;
     font-weight: 700;
     margin: 0 0 20px 0;
@@ -230,7 +227,7 @@
   }
 
   .anas-footer .af-menu-col ul li a {
-    color: var(--color-foreground, var(--link));
+    color: currentColor;
     text-decoration: none;
     font-size: 14px;
     opacity: 0.8;
@@ -244,10 +241,9 @@
   }
 
   .anas-footer .af-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid currentColor;
     padding-top: 25px;
     font-size: 12px;
-    color: var(--color-foreground, var(--muted));
     opacity: 0.8;
   }
 
