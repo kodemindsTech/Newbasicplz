@@ -1922,77 +1922,7 @@
         ]
       }
 </script>
-<script>
-  (function() {
-    const initJump = () => {
-      const jumpLinks = document.querySelectorAll('.jump-to-description');
-      
-      jumpLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          
-          // Find all tab/accordion links
-          const tabLinks = document.querySelectorAll('.bls__product-tabs .is-nav-tabs, .bls__product-tabs .data.accordition');
-          let targetTab = null;
-          
-          // Identify the Description tab
-          tabLinks.forEach(tl => {
-            if (tl.textContent.trim().toLowerCase() === 'description' || tl.textContent.toLowerCase().includes('description')) {
-              targetTab = tl;
-            }
-          });
-          
-          if (targetTab) {
-            // Find parent containers
-            const tabItem = targetTab.closest('.tab-item');
-            const navItem = targetTab.closest('li.data.item');
-            
-            // If it's a mobile accordion or inactive desktop tab
-            if ((tabItem && !tabItem.classList.contains('active')) || (navItem && !navItem.classList.contains('active'))) {
-              // Programmatically click to trigger theme JS
-              targetTab.click(); 
-            }
-            
-            // Allow a short delay for the tab to fully expand/activate
-            setTimeout(() => {
-              const scrollTarget = tabItem || document.querySelector('.bls__product-tabs');
-              if (scrollTarget) {
-                // Calculate position with offset for sticky header
-                const rect = scrollTarget.getBoundingClientRect();
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                const offset = 100; // Header height
-                
-                window.scrollTo({
-                  top: rect.top + scrollTop - offset,
-                  behavior: 'smooth'
-                });
-              }
-            }, 300); // 300ms delay to let animations finish before scrolling
-          } else {
-            // Fallback if tab not found
-            const tabsContainer = document.querySelector('.bls__product-tabs');
-            if (tabsContainer) {
-              const rect = tabsContainer.getBoundingClientRect();
-              const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-              window.scrollTo({
-                top: rect.top + scrollTop - 100,
-                behavior: 'smooth'
-              });
-            }
-          }
-        });
-      });
-    };
-    
-    if (document.readyState === 'loading') { 
-      document.addEventListener('DOMContentLoaded', initJump); 
-    } else { 
-      initJump(); 
-    }
-    if (window.Shopify && Shopify.designMode) { 
-      document.addEventListener("shopify:section:load", initJump); 
-    }
-  })();
+  // Custom jump script removed to allow native browser anchor (#product-description) behavior as requested
 </script>
 {% schema %}
 {

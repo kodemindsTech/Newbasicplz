@@ -87,6 +87,9 @@
                   id="proTabs{{ block.id }}"
                   class="tab-item {% if design == 'accordition' %}tab-accordition{% endif %}{% if forloop.first and design == 'accordition' and st.open_first_tab %} active{% endif %}{% if forloop.first and design == 'tab' %} active{% endif %}"
                 >
+                  {%- if block.type == 'description' -%}
+                    <div id="product-description" style="position: absolute; margin-top: -120px;"></div>
+                  {%- endif -%}
                   <div class="data item title" id="tab-label-{{ bk_id }}">
                     <a
                       class="data accordition relative flex align-items-center"
