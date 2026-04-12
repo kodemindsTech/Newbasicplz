@@ -215,6 +215,40 @@
         "reset_spacing": false
       }
     },
+    "custom_coverflow_slider_dQQq9r": {
+      "type": "custom-coverflow-slider",
+      "blocks": {
+        "slide_mpzRaJ": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_xwhfDi": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_WVE44x": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_mpzRaJ",
+        "slide_xwhfDi",
+        "slide_WVE44x"
+      ],
+      "name": "Coverflow Slider",
+      "settings": {
+        "heading": "ON-TREND PICKS",
+        "subheading": "Explore Our Promising Line-up",
+        "bg_color": "#ffffff"
+      }
+    },
     "banner_image_fAp8ab": {
       "type": "banner-image",
       "blocks": {
@@ -1192,6 +1226,7 @@
     "spacing_7G3TUN",
     "collection_list_qrTzwR",
     "products_carousel_NyQg33",
+    "custom_coverflow_slider_dQQq9r",
     "banner_image_fAp8ab",
     "collection_tab_Uxi4jp",
     "banner_with_text_MFqmbz",
