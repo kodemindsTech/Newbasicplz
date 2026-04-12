@@ -21,8 +21,12 @@
       </div>
       
       <!-- Arrows -->
-      <div class="swiper-button-prev cava-prev"></div>
-      <div class="swiper-button-next cava-next"></div>
+      <div class="cava-prev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <div class="cava-next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
     </div>
     
     <!-- Dots -->
@@ -33,22 +37,22 @@
 
 <style>
   .cava-slider-section {
-    background-color: var(--color-background, #fff); /* Falls back safely */
+    background-color: var(--color-background, #fff);
   }
   .cava-centered-swiper {
     padding: 40px 0 60px 0 !important;
-    overflow: visible !important; /* Important for seeing the sides */
+    overflow: visible !important;
   }
   .cava-centered-swiper .swiper-slide {
     transition: all 0.5s ease-in-out;
     opacity: 0.6;
-    transform: scale(0.85); /* Smaller side slides */
+    transform: scale(0.85);
     border-radius: 20px;
     cursor: pointer;
   }
   .cava-centered-swiper .swiper-slide-active {
     opacity: 1;
-    transform: scale(1.08); /* Pop out center slide */
+    transform: scale(1.08);
     z-index: 2;
     box-shadow: 0 15px 35px rgba(0,0,0,0.1);
   }
@@ -70,6 +74,14 @@
   
   /* Navigation UI */
   .cava-prev, .cava-next {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: calc(50% - 10px);
+    margin-top: -20px;
+    z-index: 10;
+    cursor: pointer;
     width: 40px !important;
     height: 40px !important;
     background-color: #ffffff;
@@ -84,11 +96,9 @@
     transform: scale(1.05);
   }
   .cava-prev::after, .cava-next::after {
-    font-size: 14px !important;
-    font-weight: 800;
+    display: none !important; /* Hide Swiper default font icons */
   }
   
-  /* Position Arrows OUTSIDE of the slides like the screenshot */
   .cava-prev {
     left: -10px !important;
   }
@@ -122,21 +132,27 @@
       transform: scale(0.9);
     }
     .cava-centered-swiper .swiper-slide-active {
-      transform: scale(1.05); /* Less extreme pop on mobile */
+      transform: scale(1.05);
     }
     .cava-prev, .cava-next {
-      display: none !important; /* Usually hide arrows on mobile */
+      display: flex !important; /* Kept block style just smaller if needed, but flex guarantees SVG centers */
+      width: 32px !important;
+      height: 32px !important;
+      top: calc(50% - 5px);
     }
+    .cava-prev { left: 5px !important; }
+    .cava-next { right: 5px !important; }
   }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    // Wait for Swiper to be available
     var initCavaSwiper = setInterval(function() {
       if (typeof Swiper !== 'undefined') {
         clearInterval(initCavaSwiper);
-        new Swiper('.cava-centered-swiper', {
+        
+        var autoplayDelay = {{ section.settings.autoplay_delay | default: 0 }} * 1000;
+        var swiperParams = {
           slidesPerView: 1.25,
           centeredSlides: true,
           spaceBetween: 15,
@@ -164,7 +180,17 @@
               spaceBetween: 50,
             }
           }
-        });
+        };
+
+        // Enable autoplay if settings delay > 0
+        if (autoplayDelay > 0) {
+          swiperParams.autoplay = {
+            delay: autoplayDelay,
+            disableOnInteraction: false,
+          };
+        }
+
+        new Swiper('.cava-centered-swiper', swiperParams);
       }
     }, 100);
   });
@@ -185,6 +211,16 @@
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-4"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Timer (0 to disable)",
+      "default": 3
     },
     {
       "type": "range",
