@@ -505,24 +505,46 @@
       {%- endif -%}
     {%- endif -%}
   </div>
-  <div class="bls__product-details pt-15 relative">
+  <div class="bls__product-details pt-15 relative" style="text-align: left; padding: 12px 5px 0;">
+    {%- if color_type != 'radio' and color_type != 'dropdown' and th_st.enable_sw_only_product_detail == false -%}
+      <div style="margin-bottom: 8px;">
+        {%- render 'product-color-swatches' | product: product -%}
+      </div>
+    {%- endif -%}
+
     {%- if th_st.show_vendors -%}
-      <div class="bls__product-vendor fs-small mb-5">
+      <div class="bls__product-vendor fs-small mb-5" style="text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; opacity: 0.7;">
         {{ product.vendor | link_to_vendor }}
       </div>
     {%- endif -%}
+    
+    {%- if product.metafields.bls.custom_product_badge -%}
+      <div class="bls__custom-label-alo" style="font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid #ddd; display: inline-block; padding: 2px 6px; margin-bottom: 5px; color: #555;">
+        {{ product.metafields.bls.custom_product_badge }}
+      </div>
+    {%- endif -%}
+
     {%- if product_style == 'bls__product-style-4' %}
       <div class="flex flex-wrap align-items-center gap-10">
     {%- endif -%}
-    <div class="h3 bls__product-name regular mb-5  {% if product_style == 'bls__product-style-4' %}flex-1{% endif %}">
+    
+    <div class="h3 bls__product-name regular mb-5 {% if product_style == 'bls__product-style-4' %}flex-1{% endif %}" style="font-weight: 700; font-size: 14px; margin-bottom: 3px;">
       <a
         class="limited-line {{ product_name_t_transfrom }}"
-        style="--line-clamp: {{ product_name_line }}"
+        style="--line-clamp: 2;"
         href="{{ product.url | within: collection }}"
       >
         {{ product.title }}
       </a>
     </div>
+
+    {%- if product.options_by_name['Color'].values.size > 0 -%}
+      <div class="bls__product-color-name" style="font-size: 12px; color: #555; margin-bottom: 5px;">
+        {% assign color_values = product.options_by_name['Color'].values %}
+        {{ color_values | join: '/' | truncate: 40 }}
+      </div>
+    {%- endif -%}
+
     {%- if product_style == 'bls__product-style-4' %}
       {%- if show_wishlist or show_compare -%}
         <div class="bls__product-action-inner flex gap-5 mb-5">
@@ -562,14 +584,17 @@
       {%- endif -%}
       </div>
     {%- endif -%}
+    
     {%- if show_review -%}
       {% render 'product-review' | review_star: true | product: product %}
     {%- endif -%}
+    
     {% if hidden_price == false %}
-      <div class="bls__product-price mb-4">
+      <div class="bls__product-price mb-4" style="font-size: 13px; font-weight: 500;">
         {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
       </div>
     {% endif %}
+    
     {% if product_style == 'bls__product-style-4' %}
       <div class="bls__product-action d-flex  {% if enable_text_sale_scrolling and compare_at_price > price and compare_at_price != blank %}spacing-bottom{% endif %}">
         {%- if show_add_to_cart and sold_out == false and tpl == blank -%}
@@ -604,9 +629,7 @@
         {%- endif -%}
       </div>
     {%- endif -%}
-    {%- if color_type != 'radio' and color_type != 'dropdown' and th_st.enable_sw_only_product_detail == false -%}
-      {%- render 'product-color-swatches' | product: product -%}
-    {%- endif -%}
+    
     {% if product_style == 'bls__product-style-3' %}
       <div class="bls__product-action d-flex  {% if enable_text_sale_scrolling and compare_at_price > price and compare_at_price != blank %}spacing-bottom{% endif %}">
         {%- if show_add_to_cart and sold_out == false and tpl == blank -%}
