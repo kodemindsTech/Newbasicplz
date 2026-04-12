@@ -561,7 +561,7 @@
         style="--line-clamp: 2;"
         href="{{ product.url | within: collection }}"
       >
-        {{ product.title }}
+        {{ product.title | truncate: 40 }}
       </a>
     </div>
 
