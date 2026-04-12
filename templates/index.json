@@ -255,8 +255,9 @@
       ],
       "name": "Centered Banner Slider",
       "settings": {
-        "heading": "Featured Collections",
+        "heading": "New Trends",
         "color_scheme": "",
+        "autoplay_delay": 3,
         "padding_top": 40,
         "padding_bottom": 40
       }
@@ -403,6 +404,7 @@
       "blocks": {
         "subheading_FHrVat": {
           "type": "subheading",
+          "disabled": true,
           "settings": {
             "sub_title": "DEAL OF THE WEEK",
             "subheading_fs": 14,
@@ -414,6 +416,7 @@
         },
         "heading_BW9WEk": {
           "type": "heading",
+          "disabled": true,
           "settings": {
             "title": "One-Time Only",
             "heading_fs": 45,
@@ -425,6 +428,7 @@
         },
         "text_37wNd9": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "txt_content": "<p>Explore our latest considered collection for the new season.</p>",
             "txt_fs": 18,
@@ -436,6 +440,7 @@
         },
         "countdown_bn_wqeApM": {
           "type": "countdown_bn",
+          "disabled": true,
           "settings": {
             "countdown_design": "countdown_design_1",
             "bn_end_time": "12-24-2025",
@@ -449,6 +454,7 @@
         },
         "buttons_WJCgfp": {
           "type": "buttons",
+          "disabled": true,
           "settings": {
             "btn_content": "Get at Only $58.00",
             "button_type": "secondary",
@@ -560,42 +566,42 @@
           "type": "video",
           "settings": {
             "video_local": "shopify://files/videos/SaveGram.App_AQPDdzvLHrRSLqs1TDG9yy-WgJevqToFQHag0qvc6_IcE7-iTqhixA79Ek26uuVqEhoN8mjARCOtHRmFQjkXQYNRlkBOL6r5mdWB4WQ.mp4",
-            "product_item": ""
+            "product_item": "limitless-pant-brown-womens-winter-track-pants"
           }
         },
         "video_nTyyhP": {
           "type": "video",
           "settings": {
             "video_local": "shopify://files/videos/SaveGram.App_AQMGGE1kiRyfMaIUVuxdSbSObzp9yynKD1z55G_R3exdkQk8Ht8r-ZbkxUtjXFyvNhalfztjEWeQxXSG13Hv8Yklr6RDqZiKEpXCtEw (2).mp4",
-            "product_item": ""
+            "product_item": "cloud-tank-2"
           }
         },
         "video_aPJnxJ": {
           "type": "video",
           "settings": {
             "video_local": "shopify://files/videos/SaveGram.App_AQPXqUe5SGqNU4SHPyIkNwno5HnmqCEZNUqVlLECmUsZu82CQ5Nn6d_1RgN-RJwofyKAn2zQdh0xQQ3Cr5ucq01XUwT93QtbFwyIjDA.mp4",
-            "product_item": ""
+            "product_item": "cloud-sports-jacket-black"
           }
         },
         "video_YtTHWC": {
           "type": "video",
           "settings": {
             "video_local": "shopify://files/videos/SaveGram.App_AQNIqb7PPjZ_HD4aUVpRR5cTcj9q97iMJ-z5U0dykGSl6eaPNzO0s8sbv6NU_BI0c1wD9SvPxaBDzyVNHdYpoD_Bge3gjDonR6rKRy4 (1).mp4",
-            "product_item": ""
+            "product_item": "soft-focus-pant-black"
           }
         },
         "video_m6qGkC": {
           "type": "video",
           "settings": {
             "video_local": "shopify://files/videos/SaveGram.App_AQNpjInC8Fw1QtQHLJvpLAB9S1P3owsQBkC2z6Y_2RnQVOWEcU9lsUzNN7Q5OSTYbiNlGny5HXGOQwVvs_N5YwUOHZIyXngJBCDFwKw (1).mp4",
-            "product_item": ""
+            "product_item": "flow-fit-womens-sports-t-shirt"
           }
         },
         "video_cgyznp": {
           "type": "video",
           "settings": {
             "video_local": "shopify://files/videos/SaveGram.App_AQNKg4tausKRL9KN8B_sR7jN1mGRyS0G0dEcE_xTiKX7rnxqZQpHA7LlNRzWbp-FQoEVFCVedG9_y2sTz0zpi8mw.mp4",
-            "product_item": ""
+            "product_item": "cloud-sports-jacket-black"
           }
         }
       },
@@ -748,7 +754,7 @@
         "color_scheme": "",
         "image_behavior": "none",
         "banner_type": "image",
-        "image": "shopify://shop_images/1_e58945b0-0c2f-47f7-a5fa-29f109d6e3eb.jpg",
+        "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
