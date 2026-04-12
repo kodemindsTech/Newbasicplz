@@ -47,6 +47,25 @@
   <div
     class="collection-sidebar bls__canvas-mb bls__canvas-mb-left {{ sidebar_canvas }}"
   >
+    <style>
+      @media (max-width: 1024px) {
+        .collection-sidebar.bls__canvas-mb {
+          background-color: #ffffff !important;
+          color: #111111 !important;
+          z-index: 999999 !important;
+        }
+        .collection-sidebar.bls__canvas-mb * {
+          color: inherit;
+        }
+        .collection-sidebar.bls__canvas-mb .filter-item .filter-title, 
+        .collection-sidebar.bls__canvas-mb .sidebar-header h3 {
+          color: #111111 !important;
+        }
+        .bls-overlay {
+          background-color: rgba(0,0,0,0.5) !important;
+        }
+      }
+    </style>
     <div
       class="sidebar-header"
     >
