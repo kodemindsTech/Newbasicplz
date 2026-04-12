@@ -33,8 +33,6 @@
               <s class="price-item compare-price" style="margin-right: 12px; color: #777;">
                 MRP. &#8377;{{ compare_at_price | money | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
               </s>
-              {%- assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
-              <span class="price-save-badge" style="background-color: #C49A6C; color: white; padding: 4px 10px; border-radius: 6px; font-size: 14px; font-weight: 500;">Save {{ savings }}%</span>
         </div>
       {%- endunless -%}
     {%- endif -%}

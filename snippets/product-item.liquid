@@ -330,6 +330,42 @@
       {%- endif -%}
     </a>
 
+    {%- if show_add_to_cart and sold_out == false and tpl == blank and hidden_button_add_to_cart == false -%}
+      <quick-buy class="bls__product-addtocart-alo absolute d-md-none" style="bottom: 12px; right: 12px; z-index: 5;" data-product-variant-id="{{ product.selected_or_first_available_variant.id }}">
+        <button class="bls__js-addtocart" type="button" name="add" role="button" aria-label="{{ 'products.product.add_to_cart' | t }}" style="background: rgba(255, 255, 255, 0.95); border: 1px solid #eaeaea; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: all 0.2s ease;">
+          <svg style="width: 15px; height: 15px; stroke: #111; fill: none; stroke-width: 1.5;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bls__button-content hidden-loading" style="display: none;">Add</span>
+        </button>
+      </quick-buy>
+    {%- endif -%}
+
+    <style>
+      @media (max-width: 1024px) {
+        .bls__product-details .bls__product-addtocart {
+          display: none !important;
+        }
+        .bls__product-addtocart-alo {
+          display: block !important;
+        }
+      }
+      @media (min-width: 1025px) {
+        .bls__product-addtocart-alo {
+          display: none !important;
+        }
+      }
+      .bls__product-addtocart-alo button:active {
+        transform: scale(0.92);
+        background: #111 !important;
+      }
+      .bls__product-addtocart-alo button:active svg {
+        stroke: #fff !important;
+      }
+    </style>
+
     {%- if show_action or disable_action != true -%}
       {%- if product_style == 'bls__product-style-1'
         or product_style == 'bls__product-style-3'
