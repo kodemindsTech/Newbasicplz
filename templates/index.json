@@ -257,6 +257,7 @@
         "image_banner_GazWU3",
         "image_banner_4zyTeb"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
@@ -323,6 +324,7 @@
         "collection_naTUzm",
         "collection_wtUB9N"
       ],
+      "disabled": true,
       "settings": {
         "heading": "New Arrvials",
         "heading_border": false,
