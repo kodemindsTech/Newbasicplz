@@ -23,7 +23,7 @@
             <input type="hidden" name="contact[tags]" value="newsletter">
             <div class="af-newsletter-form">
               <input type="email" name="contact[email]" placeholder="Email address" required>
-              <button type="submit">Sign Up</button>
+              <button type="submit" class="bls__subcribe-button">Sign Up</button>
             </div>
           {%- endform -%}
         </div>
@@ -160,14 +160,11 @@
 
   .anas-footer .af-newsletter button {
     padding: 12px 25px;
-    background: var(--color-foreground);
-    color: var(--color-background);
-    border: 1px solid var(--color-foreground);
     border-radius: 0 4px 4px 0;
-    font-weight: 700;
-    font-size: 13px;
     cursor: pointer;
     transition: opacity 0.3s;
+    background: #000 !important;
+    color: #fff !important;
   }
 
   .anas-footer .af-newsletter button:hover {
