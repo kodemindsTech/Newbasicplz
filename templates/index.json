@@ -256,8 +256,13 @@
       "name": "Coverflow Slider",
       "settings": {
         "heading": "ON-TREND PICKS",
-        "subheading": "Explore Our Promising Line-up",
-        "bg_color": "#ffffff"
+        "heading_border": true,
+        "description": "<p>Explore Our Promising Line-up</p>",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "show_arrow": true,
+        "show_bullet": true
       }
     },
     "banner_image_fAp8ab": {
