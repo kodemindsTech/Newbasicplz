@@ -28,7 +28,7 @@
   if th_st.option_name_color != blank
     assign option_name = th_st.option_name_color | split: ','
   endif
-  assign option_name_size = 'Size'
+  assign option_name_size = 'Size' | split: ','
   if th_st.option_name_size != blank
     assign option_name_size = th_st.option_name_size | split: ','
   endif
@@ -403,35 +403,18 @@
                                 endif
                               endfor
                             -%}
-                            <fieldset class="js product-form__input flex mb-25 flex-wrap {% if isColorOption %}color{% endif %}">
-                              <legend class="form__label mb-8 flex justify-content-between align-items-center w-full">
-                              <div>
-                                {%- liquid
-                                  assign isSizeOption = false
-                                  for sizeItem in option_name_size
-                                    if option.name == sizeItem
-                                      assign isSizeOption = true
-                                    endif
-                                  endfor
-                                -%}
-                                {%- unless isSizeOption -%}
-                                  <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
-                                {%- endunless -%}
-                                <span class="swatch-selected-value heading-color heading-weight">
-                                  {{ option.selected_value }}
-                                </span>
-                              </div>
-                              {%- if isSizeOption -%}
-                                <div class="bls__size-extra-links flex align-items-center">
-                                  <a
-                                    href="#product-description"
-                                    class="bls__product-details-jump text-link heading-color fs-13 flex align-items-center"
-                                    style="text-decoration: underline; font-weight: 500;"
-                                  >
-                                    Product Details
-                                  </a>
-                                </div>
+                            {%- assign is_size = false -%}
+                            {%- for size_item in option_name_size -%}
+                              {%- if option.name == size_item -%}
+                                {%- assign is_size = true -%}
                               {%- endif -%}
+                            {%- endfor -%}
+                            <fieldset class="js product-form__input flex mb-25 flex-wrap {% if isColorOption %}color{% endif %} {% if is_size %}size-option{% endif %}">
+                              <legend class="form__label mb-8">
+                              <span class="swatch-attribute-label heading-color"{% if is_size %} style="display: none;"{% endif %}>{{ option.name }}:</span>
+                              <span class="swatch-selected-value"{% if is_size %} style="display: none;"{% endif %}>
+                                {{ option.selected_value }}
+                              </span>
                             </legend>
                               {% if isColorOption %}
                                 {% if color_type == 'radio' %}
@@ -799,6 +782,12 @@
                         </product-property>
                       {%- endif -%}
                     {% endif %}
+                  {%- when 'product_detail_jump' -%}
+                    <div class="bls__product-detail-jump mb-25">
+                      <a href="#product-description" class="btn-link jump-to-description" style="text-decoration: underline; cursor: pointer; font-weight: 500;">
+                        {{ block.settings.title }}
+                      </a>
+                    </div>
                   {%- when 'more_colors' -%}
                     {% render 'more-colors', product: product, sectionId: section.id, block: block.settings %}
                   {%- when 'product_form' -%}
@@ -1892,6 +1881,45 @@
         ]
       }
 </script>
+<script>
+  (function() {
+    const initJump = () => {
+      const jumpLinks = document.querySelectorAll('.jump-to-description');
+      jumpLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tabSection = document.querySelector('.bls__product-tabs');
+          if (tabSection) {
+            // Find description tab
+            const tabLinks = tabSection.querySelectorAll('.nav-tabs li a, .data.accordition');
+            let descTab = null;
+            tabLinks.forEach(tl => {
+              if (tl.textContent.toLowerCase().includes('description')) {
+                descTab = tl;
+              }
+            });
+            
+            if (descTab) {
+              descTab.click();
+              const offset = 100; // Adjust for sticky header
+              const elementPosition = tabSection.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - offset;
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+              });
+            } else {
+              // Fallback: just scroll to description if tabs not found or named differently
+              tabSection.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
+    };
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initJump); } else { initJump(); }
+    if(Shopify.designMode) { document.addEventListener("shopify:section:load", initJump); }
+  })();
+</script>
 {% schema %}
 {
   "name": "t:sections.main-product.name",
@@ -2771,6 +2799,19 @@
       ]
     },
     {
+      "type": "product_detail_jump",
+      "name": "Product Detail Jump",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Button Text",
+          "default": "Product Details"
+        }
+      ]
+    },
+    {
       "type": "feature_item",
       "name": "Feature Item (Inline)",
       "limit": 15,
@@ -3030,43 +3071,4 @@
     }
   ]
 }
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.addEventListener('click', function(e) {
-      if (e.target.closest('.bls__product-details-jump')) {
-        e.preventDefault();
-        const tabsSection = document.querySelector('.bls__product-tabs');
-        if (tabsSection) {
-          // Look for either a tab nav link or an accordion head that has "Description"
-          const triggers = tabsSection.querySelectorAll('.is-nav-tabs, .data.accordition');
-          let descriptionTrigger = null;
-          
-          for (let trigger of triggers) {
-            if (trigger.textContent.trim().toLowerCase().includes('description')) {
-              descriptionTrigger = trigger;
-              break;
-            }
-          }
-
-          if (!descriptionTrigger && triggers.length > 0) {
-            // Fallback to first tab if description not found by text
-            descriptionTrigger = triggers[0];
-          }
-
-          if (descriptionTrigger) {
-            descriptionTrigger.click();
-            // Smooth scroll to the tabs section
-            const targetOffset = tabsSection.getBoundingClientRect().top + window.pageYOffset - 100;
-            window.scrollTo({
-              top: targetOffset,
-              behavior: 'smooth'
-            });
-          } else {
-            tabsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      }
-    });
-  });
-</script>
 {% endschema %}

@@ -8,10 +8,6 @@
   if th_st.option_name_color != blank
     assign option_name = th_st.option_name_color | split: ','
   endif
-  assign option_name_size = 'Size'
-  if th_st.option_name_size != blank
-    assign option_name_size = th_st.option_name_size | split: ','
-  endif
   assign color_type = th_st.swatch_type
   assign selector_type = th_st.swatch_selector_type
   assign container = st.container
@@ -288,17 +284,7 @@
                         -%}
                         <fieldset class="js product-form__input flex mb-25 flex-wrap {% if isColorOption %}color{% endif %}">
                           <legend class="form__label mb-8">
-                            {%- liquid
-                              assign isSizeOption = false
-                              for sizeItem in option_name_size
-                                if option.name == sizeItem
-                                  assign isSizeOption = true
-                                endif
-                              endfor
-                            -%}
-                            {%- unless isSizeOption -%}
-                              <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
-                            {%- endunless -%}
+                            <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
                             <span class="swatch-selected-value">
                               {{ option.selected_value }}
                             </span>

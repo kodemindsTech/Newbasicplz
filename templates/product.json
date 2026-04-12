@@ -184,6 +184,12 @@
           "type": "shopify://apps/bf-size-charts/blocks/block/47ee4f2e-eb5e-41af-9beb-e2786646bf2a",
           "settings": {}
         },
+        "product_detail_jump_01": {
+          "type": "product_detail_jump",
+          "settings": {
+            "title": "Product Details"
+          }
+        },
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4": {
           "type": "stock_countdown",
           "disabled": true,
@@ -347,6 +353,7 @@
         "39f14f5e-3cc5-4645-a921-f071b109d244",
         "3870a5bb-fec0-4b82-9405-e324077ed947",
         "bf_size_charts_block_Q9Grcf",
+        "product_detail_jump_01",
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
         "estimate_delivery_NwBjzN",
         "offers_slider_LhUAV6",

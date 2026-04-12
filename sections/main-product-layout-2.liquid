@@ -342,34 +342,11 @@
                               endfor
                             -%}
                             <fieldset class="js product-form__input flex mb-25 flex-wrap {% if isColorOption %}color{% endif %}">
-                              <legend class="form__label mb-8 flex justify-content-between align-items-center w-full">
-                                <div>
-                                  {%- liquid
-                                    assign isSizeOption = false
-                                    for sizeItem in option_name_size
-                                      if option.name == sizeItem
-                                        assign isSizeOption = true
-                                      endif
-                                    endfor
-                                  -%}
-                                  {%- unless isSizeOption -%}
-                                    <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
-                                  {%- endunless -%}
-                                  <span class="swatch-selected-value heading-color heading-weight">
-                                    {{ option.selected_value }}
-                                  </span>
-                                </div>
-                                {%- if isSizeOption -%}
-                                  <div class="bls__size-extra-links flex align-items-center">
-                                    <a
-                                      href="#product-description"
-                                      class="bls__product-details-jump text-link heading-color fs-13 flex align-items-center"
-                                      style="text-decoration: underline; font-weight: 500;"
-                                    >
-                                      Product Details
-                                    </a>
-                                  </div>
-                                {%- endif -%}
+                              <legend class="form__label mb-8">
+                                <span class="swatch-attribute-label heading-color">{{ option.name }}:</span>
+                                <span class="swatch-selected-value">
+                                  {{ option.selected_value }}
+                                </span>
                               </legend>
                               {% if isColorOption %}
                                 {%- liquid
@@ -2446,40 +2423,4 @@
     }
   ]
 }
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.addEventListener('click', function(e) {
-      if (e.target.closest('.bls__product-details-jump')) {
-        e.preventDefault();
-        const tabsSection = document.querySelector('.bls__product-tabs');
-        if (tabsSection) {
-          const triggers = tabsSection.querySelectorAll('.is-nav-tabs, .data.accordition');
-          let descriptionTrigger = null;
-          
-          for (let trigger of triggers) {
-            if (trigger.textContent.trim().toLowerCase().includes('description')) {
-              descriptionTrigger = trigger;
-              break;
-            }
-          }
-
-          if (!descriptionTrigger && triggers.length > 0) {
-            descriptionTrigger = triggers[0];
-          }
-
-          if (descriptionTrigger) {
-            descriptionTrigger.click();
-            const targetOffset = tabsSection.getBoundingClientRect().top + window.pageYOffset - 100;
-            window.scrollTo({
-              top: targetOffset,
-              behavior: 'smooth'
-            });
-          } else {
-            tabsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      }
-    });
-  });
-</script>
 {% endschema %}
