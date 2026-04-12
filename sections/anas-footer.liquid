@@ -1,4 +1,4 @@
-<footer class="anas-footer" style="background-color: var(--bg); color: var(--text);">
+<footer class="anas-footer color-{{ section.settings.color_scheme }}" style="background-color: var(--color-background, var(--bg)); color: var(--color-foreground, var(--text)); border-top: 1px solid var(--color-foreground, transparent);">
   <div class="af-wrap">
     <div class="af-top">
       
@@ -105,7 +105,7 @@
   }
 
   .anas-footer .af-brandname {
-    color: var(--heading);
+    color: var(--color-foreground, var(--heading));
     font-size: 20px;
     font-weight: 800;
     margin: 0 0 10px 0;
@@ -114,7 +114,7 @@
   }
 
   .anas-footer .af-about {
-    color: var(--text);
+    color: var(--color-foreground, var(--text));
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -124,7 +124,7 @@
   .anas-footer .af-contact {
     font-size: 14px;
     margin-bottom: 25px;
-    color: var(--text);
+    color: var(--color-foreground, var(--text));
   }
 
   .anas-footer .af-contact p {
@@ -132,7 +132,7 @@
   }
 
   .anas-footer .af-contact a {
-    color: var(--link);
+    color: var(--color-foreground, var(--link));
     text-decoration: none;
     opacity: 0.9;
   }
@@ -187,15 +187,17 @@
     justify-content: center;
     width: 38px;
     height: 38px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--color-foreground, rgba(255, 255, 255, 0.4));
     border-radius: 50%;
-    color: var(--text);
+    color: var(--color-foreground, var(--text));
     transition: all 0.3s;
+    opacity: 0.8;
   }
 
   .anas-footer .af-socials a:hover {
-    border-color: #fff;
+    border-color: var(--color-foreground, #fff);
     background: rgba(255, 255, 255, 0.1);
+    opacity: 1;
   }
 
   .anas-footer .af-socials svg {
@@ -211,7 +213,7 @@
   }
 
   .anas-footer .af-menu-col h3 {
-    color: var(--heading);
+    color: var(--color-foreground, var(--heading));
     font-size: 16px;
     font-weight: 700;
     margin: 0 0 20px 0;
@@ -228,7 +230,7 @@
   }
 
   .anas-footer .af-menu-col ul li a {
-    color: var(--link);
+    color: var(--color-foreground, var(--link));
     text-decoration: none;
     font-size: 14px;
     opacity: 0.8;
@@ -242,10 +244,10 @@
   }
 
   .anas-footer .af-bottom {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgba(255,255,255,0.1);
     padding-top: 25px;
     font-size: 12px;
-    color: var(--muted);
+    color: var(--color-foreground, var(--muted));
     opacity: 0.8;
   }
 
@@ -254,7 +256,7 @@
     line-height: 1.5;
   }
 
-  /* Mobile Responsive Matching the Screenshot EXACTLY */
+  /* Mobile Responsive */
   @media (max-width: 768px) {
     .anas-footer .af-wrap {
       padding: 50px 20px 30px;
@@ -290,6 +292,12 @@
 {
   "name": "Custom Anas Footer",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    },
     {
       "type": "image_picker",
       "id": "logo",
