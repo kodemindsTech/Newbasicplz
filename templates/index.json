@@ -652,39 +652,6 @@
         "reset_spacing": false
       }
     },
-    "product_super_deal_rnkYFG": {
-      "type": "product-super-deal",
-      "name": "t:sections.products-deal.name",
-      "settings": {
-        "heading": "Bestseller Product",
-        "heading_border": false,
-        "description": "",
-        "text_alignment": "text-center",
-        "container": "container",
-        "color_scheme": "",
-        "super_deal_text": "<p>HOT DEAL! GET THE BEST PRICES</p>",
-        "text_as_title": false,
-        "super_deal_message": "<p>Hurry up! Offer ends in:</p>",
-        "end_time": "12-24-2025",
-        "collection": "all-activewear-for-women",
-        "limit_products": 8,
-        "item_desktop": 4,
-        "column_gap": 30,
-        "carousel_autoplay": false,
-        "carousel_loop": false,
-        "carousel_arrows": true,
-        "carousel_pagination": "carousel_none",
-        "enable_banner": false,
-        "banner_type": "image",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "banner_position": "position-left",
-        "banner_link": "",
-        "banner_width": 30,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": false
-      }
-    },
     "banner_with_text_MHEfCt": {
       "type": "banner-with-text",
       "blocks": {
@@ -1229,7 +1196,6 @@
     "scrolling_text_ippXrq",
     "shopable_video_4yVjtz",
     "lookbook_REhNwB",
-    "product_super_deal_rnkYFG",
     "banner_with_text_MHEfCt",
     "counter_ENzqVc",
     "blog_posts_gEQLXT",
