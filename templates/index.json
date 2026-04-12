@@ -257,6 +257,7 @@
       "settings": {
         "heading": "Featured Collections",
         "color_scheme": "",
+        "autoplay_delay": 3,
         "padding_top": 40,
         "padding_bottom": 40
       }
@@ -748,7 +749,7 @@
         "color_scheme": "",
         "image_behavior": "none",
         "banner_type": "image",
-        "image": "shopify://shop_images/1_e58945b0-0c2f-47f7-a5fa-29f109d6e3eb.jpg",
+        "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
