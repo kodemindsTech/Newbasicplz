@@ -40,24 +40,6 @@
     endfor
   endif
 -%}
-<style>
-  /* Remove the dark dimming overlay when sidebars (like Filter) open */
-  .bls__overlay {
-    background-color: transparent !important;
-    backdrop-filter: none !important;
-  }
-  
-  /* Guarantee the filter canvas can be scrolled vertically */
-  .collection-sidebar,
-  .bls__canvas,
-  #CollectionSidebar .bls__canvas-mb {
-    overflow-y: auto !important;
-    max-height: 100vh !important;
-    -webkit-overflow-scrolling: touch !important;
-    overscroll-behavior: contain;
-    pointer-events: auto !important;
-  }
-</style>
 <div
   id="CollectionSidebar"
   class="{{ sidebar_ps }}"
@@ -728,3 +710,20 @@
     {%- endfor -%}
   </div>
 </div>
+
+<style>
+  /* Removing the black popup overlay effect when interacting with mobile sidebar filters */
+  .bls__overlay {
+    display: none !important;
+    opacity: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+  }
+  body.show-filter .bls__overlay,
+  body.open-filter .bls__overlay,
+  body.filter-open .bls__overlay,
+  body.show-sidebar .bls__overlay {
+     display: none !important;
+  }
+</style>
