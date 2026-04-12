@@ -824,7 +824,7 @@
                       }
                     </style>
                     <div class="bls__product-detail-jump">
-                      <a href="#product-description" class="jump-to-description" style="cursor: pointer;">
+                      <a href="#product-description" class="jump-to-description" onclick="window.blsJumpToDescription(event)" style="cursor: pointer;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                         {{ block.settings.title | default: 'Product Details' | upcase }}
                       </a>
@@ -1923,48 +1923,43 @@
       }
 </script>
 <script>
-  (function() {
-    const initJump = () => {
-      const jumpLinks = document.querySelectorAll('.jump-to-description');
-      jumpLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const tabSection = document.querySelector('.bls__product-tabs');
-          if (tabSection) {
-            // Find description tab (handles both desktop tabs and mobile accordions)
-            const tabLinks = tabSection.querySelectorAll('.is-nav-tabs, .data.accordition');
-            let descTab = null;
-            tabLinks.forEach(tl => {
-              if (tl.textContent.toLowerCase().includes('description')) {
-                descTab = tl;
-              }
-            });
-            
-            if (descTab) {
-              descTab.click();
-              // Small delay to allow tab to open/accordion to expand
-              setTimeout(() => {
-                const offset = 120; // Room for sticky menu
-                const isAccordion = descTab.classList.contains('accordition');
-                // Target the header element for accordion or the whole section for tabs
-                const scrollTarget = isAccordion ? descTab : tabSection;
-                const elementPosition = scrollTarget.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - offset;
-                window.scrollTo({
-                  top: offsetPosition,
-                  behavior: 'smooth'
-                });
-              }, 200);
-            } else {
-              tabSection.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
-        });
+  window.blsJumpToDescription = function(e) {
+    if (e) e.preventDefault();
+    const tabSection = document.querySelector('.bls__product-tabs');
+    if (tabSection) {
+      // Find the tab or accordion link that contains "Description"
+      const tabLinks = tabSection.querySelectorAll('.is-nav-tabs, .data.accordition');
+      let descTab = null;
+      tabLinks.forEach(tl => {
+        if (tl.textContent.toLowerCase().includes('description')) {
+          descTab = tl;
+        }
       });
-    };
-    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initJump); } else { initJump(); }
-    if(Shopify.designMode) { document.addEventListener("shopify:section:load", initJump); }
-  })();
+      
+      if (descTab) {
+        // Trigger click on the tab link
+        descTab.click();
+        
+        // Wait for tab activation/accordion expansion
+        setTimeout(() => {
+          const offset = 140; // High offset to clear sticky header
+          const isAccordion = descTab.classList.contains('accordition');
+          // For accordion, scroll to the header; for tabs, scroll to the section
+          const scrollTarget = isAccordion ? descTab : tabSection;
+          const elementPosition = scrollTarget.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - offset;
+          
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }, 250);
+      } else {
+        // Fallback: just scroll to the section top
+        tabSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 </script>
 {% schema %}
 {
