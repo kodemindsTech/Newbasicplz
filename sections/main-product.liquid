@@ -783,8 +783,22 @@
                       {%- endif -%}
                     {% endif %}
                   {%- when 'product_detail_jump' -%}
+                    <style>
+                      .bls__product-details-infor > .shopify-block:has(.best-fit-size-chart-scr-label),
+                      .bls__product-details-infor > [id*="bf_size_charts_block"],
+                      .bls__product-details-infor > .bls__product-detail-jump {
+                        display: inline-flex !important;
+                        vertical-align: middle;
+                        margin-bottom: 10px !important;
+                      }
+                      .bls__product-detail-jump::before {
+                        content: "|";
+                        margin: 0 10px;
+                        color: #ddd;
+                      }
+                    </style>
                     <div class="bls__product-detail-jump mb-25">
-                      <a href="#product-description" class="btn-link jump-to-description" style="text-decoration: underline; cursor: pointer; font-weight: 500;">
+                      <a href="#product-description" class="btn-link jump-to-description" style="text-decoration: underline; cursor: pointer; font-weight: 500; font-size: 13px;">
                         {{ block.settings.title }}
                       </a>
                     </div>
