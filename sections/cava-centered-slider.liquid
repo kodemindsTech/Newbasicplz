@@ -1,9 +1,11 @@
 <div class="cava-slider-section color-{{ section.settings.color_scheme }}" style="padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0; overflow: hidden; position: relative;">
   <div class="bls__container" style="position: relative; max-width: 1600px; margin: 0 auto; padding: 0 20px;">
     
-    {% if section.settings.heading != blank %}
-      <h2 style="text-align: center; margin-bottom: 30px; font-weight: 700;">{{ section.settings.heading }}</h2>
-    {% endif %}
+    {%- if section.settings.heading != blank -%}
+      <div class="bls__section-header text-center">
+        <h2 class="bls__section-heading mb-5">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
 
     <div class="swiper cava-centered-swiper">
       <div class="swiper-wrapper">
