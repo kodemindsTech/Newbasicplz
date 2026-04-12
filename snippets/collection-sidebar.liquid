@@ -46,6 +46,17 @@
     background-color: transparent !important;
     backdrop-filter: none !important;
   }
+  
+  /* Guarantee the filter canvas can be scrolled vertically */
+  .collection-sidebar,
+  .bls__canvas,
+  #CollectionSidebar .bls__canvas-mb {
+    overflow-y: auto !important;
+    max-height: 100vh !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain;
+    pointer-events: auto !important;
+  }
 </style>
 <div
   id="CollectionSidebar"
