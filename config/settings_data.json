@@ -98,7 +98,7 @@
     "product_style": "bls__product-style-2",
     "show_product_action_on_mobile": true,
     "product_aspect_ratio": "3/4",
-    "product_name_limit": 27,
+    "product_name_limit": 20,
     "product_name_font_size": 16,
     "product_name_weight": 500,
     "price_font_size": 16,
