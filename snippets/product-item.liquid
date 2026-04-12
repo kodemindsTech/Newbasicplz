@@ -207,7 +207,7 @@
   {%- if product_style == 'bls__product-style-3' %}
     <div class="overflow-hidden">
   {%- endif -%}
-  <div class="bls__product-img overflow-hidden relative{% if enable_sale_label != true %} sale-off{% endif %}{% if enable_sold_out != true %} sold-out-off{% endif %}{% if enable_preorder != true %} pre-order-off{% endif %}">
+  <div class="bls__product-img overflow-hidden relative{% if enable_sale_label != true %} sale-off{% endif %}{% if enable_sold_out != true %} sold-out-off{% endif %}{% if enable_preorder != true %} pre-order-off{% endif %}" style="border-radius: 0 !important;">
     {%- if label -%}
       <div class="bls__product-label fs-12 pointer-events-none absolute">
         {% if product.selling_plan_groups.size > 0 %}
@@ -215,22 +215,7 @@
             {{- 'products.product.label.subscription' | t -}}
           </div>
         {% endif %}
-        {%- if enable_sale_label and compare_at_price > price and compare_at_price != blank -%}
-          <div class="bls__sale-label">
-            {%- if sale_type == 'text' -%}
-              {{- 'products.product.label.sale' | t -}}
-            {% elsif sale_type == 'percent' %}
-              {%- if p > 0 -%}
-                {%- assign p = p | times: 100.0 | divided_by: compare_at_price | round -%}
-              {%- endif -%}
-              -
-              {{- p -}}
-              %
-            {% elsif sale_type == 'price' %}
-              - {{ p | money }}
-            {% endif %}
-          </div>
-        {%- endif -%}
+        
         {%- if enable_sold_out and sold_out -%}
           <div class="bls__sold-out-label">
             {{ 'products.product.sold_out' | t }}
