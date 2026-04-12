@@ -1926,57 +1926,72 @@
   (function() {
     const initJump = () => {
       const jumpLinks = document.querySelectorAll('.jump-to-description');
+      
       jumpLinks.forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          const tabSection = document.querySelector('.bls__product-tabs');
-          if (tabSection) {
+          
+          // Find all tab/accordion links
+          const tabLinks = document.querySelectorAll('.bls__product-tabs .is-nav-tabs, .bls__product-tabs .data.accordition');
+          let targetTab = null;
+          
+          // Identify the Description tab
+          tabLinks.forEach(tl => {
+            if (tl.textContent.trim().toLowerCase() === 'description' || tl.textContent.toLowerCase().includes('description')) {
+              targetTab = tl;
+            }
+          });
+          
+          if (targetTab) {
+            // Find parent containers
+            const tabItem = targetTab.closest('.tab-item');
+            const navItem = targetTab.closest('li.data.item');
             
-            // Find ALL possible click targets for tabs and accordions
-            const tabLinks = tabSection.querySelectorAll('.is-nav-tabs, .data.accordition');
-            let descTab = null;
+            // If it's a mobile accordion or inactive desktop tab
+            if ((tabItem && !tabItem.classList.contains('active')) || (navItem && !navItem.classList.contains('active'))) {
+              // Programmatically click to trigger theme JS
+              targetTab.click(); 
+            }
             
-            // Look for the tab that has "Description" in its text
-            tabLinks.forEach(tl => {
-              if (tl.textContent.toLowerCase().includes('description')) {
-                descTab = tl;
-              }
-            });
-            
-            if (descTab) {
-              // Click the tab if it's not already active
-              const parentLi = descTab.closest('li.data.item');
-              const parentDiv = descTab.closest('.tab-item');
-              if ((parentLi && !parentLi.classList.contains('active')) || 
-                  (parentDiv && !parentDiv.classList.contains('active'))) {
-                descTab.click();
-              }
-              
-              // Scroll to the content
-              setTimeout(() => {
-                const offset = 120; // Account for sticky header
-                const scrollTarget = descTab.closest('.tab-item') || tabSection;
-                const elementPosition = scrollTarget.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - offset;
+            // Allow a short delay for the tab to fully expand/activate
+            setTimeout(() => {
+              const scrollTarget = tabItem || document.querySelector('.bls__product-tabs');
+              if (scrollTarget) {
+                // Calculate position with offset for sticky header
+                const rect = scrollTarget.getBoundingClientRect();
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const offset = 100; // Header height
                 
                 window.scrollTo({
-                  top: offsetPosition,
+                  top: rect.top + scrollTop - offset,
                   behavior: 'smooth'
                 });
-              }, 150); // Small delay to let UI update
-            } else {
-              // Fallback if "description" tab not found
-              const offset = 120;
-              const elementPosition = tabSection.getBoundingClientRect().top;
-              const offsetPosition = elementPosition + window.pageYOffset - offset;
-              window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+              }
+            }, 300); // 300ms delay to let animations finish before scrolling
+          } else {
+            // Fallback if tab not found
+            const tabsContainer = document.querySelector('.bls__product-tabs');
+            if (tabsContainer) {
+              const rect = tabsContainer.getBoundingClientRect();
+              const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+              window.scrollTo({
+                top: rect.top + scrollTop - 100,
+                behavior: 'smooth'
+              });
             }
           }
         });
       });
     };
-    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initJump); } else { initJump(); }
-    if(Shopify.designMode) { document.addEventListener("shopify:section:load", initJump); }
+    
+    if (document.readyState === 'loading') { 
+      document.addEventListener('DOMContentLoaded', initJump); 
+    } else { 
+      initJump(); 
+    }
+    if (window.Shopify && Shopify.designMode) { 
+      document.addEventListener("shopify:section:load", initJump); 
+    }
   })();
 </script>
 {% schema %}
