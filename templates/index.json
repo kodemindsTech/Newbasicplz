@@ -218,29 +218,40 @@
     "custom_coverflow_slider_dQQq9r": {
       "type": "custom-coverflow-slider",
       "blocks": {
-        "slide_mpzRaJ": {
-          "type": "slide",
-          "settings": {
-            "link": ""
-          }
-        },
-        "slide_xwhfDi": {
-          "type": "slide",
-          "settings": {
-            "link": ""
-          }
-        },
         "slide_WVE44x": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        },
+        "slide_AG7bYc": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        },
+        "slide_XG7TiG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        },
+        "slide_rH76qG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
             "link": ""
           }
         }
       },
       "block_order": [
-        "slide_mpzRaJ",
-        "slide_xwhfDi",
-        "slide_WVE44x"
+        "slide_WVE44x",
+        "slide_AG7bYc",
+        "slide_XG7TiG",
+        "slide_rH76qG"
       ],
       "name": "Coverflow Slider",
       "settings": {
