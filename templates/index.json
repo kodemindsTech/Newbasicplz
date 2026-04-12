@@ -215,6 +215,51 @@
         "reset_spacing": false
       }
     },
+    "custom_coverflow_slider_dQQq9r": {
+      "type": "custom-coverflow-slider",
+      "blocks": {
+        "slide_WVE44x": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        },
+        "slide_AG7bYc": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        },
+        "slide_XG7TiG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        },
+        "slide_rH76qG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_WVE44x",
+        "slide_AG7bYc",
+        "slide_XG7TiG",
+        "slide_rH76qG"
+      ],
+      "name": "Coverflow Slider",
+      "settings": {
+        "heading": "ON-TREND PICKS",
+        "subheading": "Explore Our Promising Line-up",
+        "bg_color": "#ffffff"
+      }
+    },
     "banner_image_fAp8ab": {
       "type": "banner-image",
       "blocks": {
@@ -1192,6 +1237,7 @@
     "spacing_7G3TUN",
     "collection_list_qrTzwR",
     "products_carousel_NyQg33",
+    "custom_coverflow_slider_dQQq9r",
     "banner_image_fAp8ab",
     "collection_tab_Uxi4jp",
     "banner_with_text_MFqmbz",
