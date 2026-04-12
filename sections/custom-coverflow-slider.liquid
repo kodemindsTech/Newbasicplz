@@ -90,14 +90,22 @@
 
 <style>
   .custom-coverflow-slide {
-    background-position: center;
-    background-size: cover;
-    width: 60%; /* controls the size of the active center slide */
+    width: 65%; /* Width of the center slide */
     max-width: 800px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    transform: scale(0.85);
+    opacity: 0.7;
+    border-radius: 20px;
+  }
+  .custom-coverflow-slide.swiper-slide-active {
+    transform: scale(1);
+    opacity: 1;
+    z-index: 2;
   }
   @media (max-width: 768px) {
     .custom-coverflow-slide {
-      width: 80%;
+      width: 85%;
+      transform: scale(0.9);
     }
   }
   
@@ -115,14 +123,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     color: #111;
   }
   .custom-coverflow-prev {
-    left: 20px;
+    left: 10%;
   }
   .custom-coverflow-next {
-    right: 20px;
+    right: 10%;
+  }
+  @media (max-width: 1024px) {
+    .custom-coverflow-prev { left: 20px; }
+    .custom-coverflow-next { right: 20px; }
   }
   .custom-coverflow-pagination {
     position: absolute;
@@ -137,32 +150,26 @@
     border-radius: 100%;
     background: #dcdcdc;
     opacity: 1;
-    margin: 0 4px;
+    margin: 0 6px !important;
   }
   .custom-coverflow-pagination .swiper-pagination-bullet-active {
     background: #111;
     transform: scale(1.2);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #111;
   }
 </style>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    // Check if Swiper is defined globally
     var initCoverflow = function() {
       if (typeof Swiper !== 'undefined') {
         new Swiper('.swiper-coverflow-{{ section.id }}', {
-          effect: 'coverflow',
+          effect: 'slide',
           grabCursor: true,
           centeredSlides: true,
           slidesPerView: 'auto',
           loop: true,
-          coverflowEffect: {
-            rotate: 0,
-            stretch: 50, /* Adjust this to move side panes closer or further */
-            depth: 100, /* Z-depth pushed back */
-            modifier: 1, /* Multiplier */
-            slideShadows: false,
-          },
+          spaceBetween: 20, /* Adds gap between slides like Jockey */
           pagination: {
             el: '.swiper-coverflow-{{ section.id }} .swiper-pagination',
             clickable: true,
@@ -172,20 +179,13 @@
             prevEl: '.swiper-coverflow-{{ section.id }} .swiper-button-prev',
           },
           breakpoints: {
-            320: {
-               coverflowEffect: {
-                  stretch: 20, /* Less stretch on mobile */
-               }
-            },
             768: {
-               coverflowEffect: {
-                  stretch: 50,
-               }
+               spaceBetween: 40,
             }
           }
         });
       } else {
-        setTimeout(initCoverflow, 500); // Retry if Swiper is loading async
+        setTimeout(initCoverflow, 500); 
       }
     };
     initCoverflow();
