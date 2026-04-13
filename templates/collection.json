@@ -132,7 +132,7 @@
           "type": "categories",
           "settings": {
             "title": "Collections",
-            "menu": ""
+            "menu": "collection"
           }
         },
         "filter_by_dynamic_3hijwq": {
@@ -143,7 +143,7 @@
           "type": "popular_product",
           "settings": {
             "title": "Featured Product",
-            "collection": "dresses",
+            "collection": "all-activewear-for-women",
             "type_product": "list",
             "maximum": 3
           }
@@ -151,6 +151,7 @@
         "image_banner_gchgVp": {
           "type": "image_banner",
           "settings": {
+            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
             "url": "shopify://products/long-sleeve-sweater",
             "open_link": false
           }
