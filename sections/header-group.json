@@ -91,12 +91,12 @@
             "text": "Shop",
             "open-link-newtab": true,
             "item_label": "unset",
-            "collection_menu_column": 2,
-            "mega_custom_width": 1030,
-            "full_width": false,
+            "collection_menu_column": 3,
+            "mega_custom_width": 1180,
+            "full_width": true,
             "collection_width": 50,
-            "collection_1": "dresses",
-            "collection_2": "shirts",
+            "collection_1": "new-arrivals",
+            "collection_2": "sport-leggings-for-women",
             "collection_3": ""
           }
         },
