@@ -345,6 +345,48 @@
       "custom-colors": {
         "type": "custom-colors",
         "blocks": {
+          "color_eiadnm": {
+            "type": "color",
+            "settings": {
+              "color_name": "Peach",
+              "color_code": "#c54f57"
+            }
+          },
+          "color_J47tbb": {
+            "type": "color",
+            "settings": {
+              "color_name": "Dark Green",
+              "color_code": "#21393a"
+            }
+          },
+          "color_N8kBHc": {
+            "type": "color",
+            "settings": {
+              "color_name": "Sky Blue",
+              "color_code": "#68a9e5"
+            }
+          },
+          "color_wfNQxp": {
+            "type": "color",
+            "settings": {
+              "color_name": "Pitch Blue",
+              "color_code": "#b7cde6"
+            }
+          },
+          "color_DrcyKd": {
+            "type": "color",
+            "settings": {
+              "color_name": "Mulled Wine",
+              "color_code": "#7a3443"
+            }
+          },
+          "color_bRp4Uj": {
+            "type": "color",
+            "settings": {
+              "color_name": "Airforce",
+              "color_code": "#29445f"
+            }
+          },
           "39c002c6-a311-4d27-9a1c-18ee73bf8fb2": {
             "type": "color",
             "settings": {
@@ -459,6 +501,12 @@
           }
         },
         "block_order": [
+          "color_eiadnm",
+          "color_J47tbb",
+          "color_N8kBHc",
+          "color_wfNQxp",
+          "color_DrcyKd",
+          "color_bRp4Uj",
           "39c002c6-a311-4d27-9a1c-18ee73bf8fb2",
           "8c942bd5-d81f-45a8-8f3a-52476724911b",
           "d0549bcc-1ca2-4876-a6a2-44990ff960ae",
