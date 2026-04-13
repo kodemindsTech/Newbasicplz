@@ -35,14 +35,27 @@
             aria-describedby="a11y-refresh-page-message"
           >
             {%- for option in collection.sort_options -%}
-              <li
-                value="{{ option.value | escape }}"
-                {% if option.value == sort_by %}
-                  class="selected"
-                {% endif %}
-              >
-                {{ option.name | escape }}
-              </li>
+              {%- if option.value == 'created-descending' or option.value == 'best-selling' or option.value == 'price-ascending' or option.value == 'price-descending' -%}
+                {%- assign option_name = option.name -%}
+                {%- case option.value -%}
+                  {%- when 'created-descending' -%}
+                    {%- assign option_name = 'New arrivals' -%}
+                  {%- when 'best-selling' -%}
+                    {%- assign option_name = 'Top rated' -%}
+                  {%- when 'price-ascending' -%}
+                    {%- assign option_name = 'Price low to high' -%}
+                  {%- when 'price-descending' -%}
+                    {%- assign option_name = 'Price high to low' -%}
+                {%- endcase -%}
+                <li
+                  value="{{ option.value | escape }}"
+                  {% if option.value == sort_by %}
+                    class="selected"
+                  {% endif %}
+                >
+                  {{ option_name }}
+                </li>
+              {%- endif -%}
             {%- endfor -%}
           </ul>
         </div>
@@ -72,9 +85,25 @@
         {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
         <div class="select-selected">
           <span>
-            {%- for option in collection.sort_options -%}
-              {% if option.value == sort_by %}{{ option.name | escape }}{% endif %}
-            {%- endfor -%}</span
+            {%- liquid
+                assign current_sort_name = 'Featured'
+                for option in collection.sort_options
+                  if option.value == sort_by
+                    assign current_sort_name = option.name
+                    case option.value
+                      when 'created-descending'
+                        assign current_sort_name = 'New arrivals'
+                      when 'best-selling'
+                        assign current_sort_name = 'Top rated'
+                      when 'price-ascending'
+                        assign current_sort_name = 'Price low to high'
+                      when 'price-descending'
+                        assign current_sort_name = 'Price high to low'
+                    endcase
+                  endif
+                endfor
+                echo current_sort_name
+            -%}</span
           ><span class="lnr lnr-chevron-down"></span>
         </div>
         <ul
@@ -83,14 +112,27 @@
           aria-describedby="a11y-refresh-page-message"
         >
           {%- for option in collection.sort_options -%}
-            <li
-              value="{{ option.value | escape }}"
-              {% if option.value == sort_by %}
-                selected="selected"
-              {% endif %}
-            >
-              {{ option.name | escape }}
-            </li>
+            {%- if option.value == 'created-descending' or option.value == 'best-selling' or option.value == 'price-ascending' or option.value == 'price-descending' -%}
+              {%- assign option_name = option.name -%}
+              {%- case option.value -%}
+                {%- when 'created-descending' -%}
+                  {%- assign option_name = 'New arrivals' -%}
+                {%- when 'best-selling' -%}
+                  {%- assign option_name = 'Top rated' -%}
+                {%- when 'price-ascending' -%}
+                  {%- assign option_name = 'Price low to high' -%}
+                {%- when 'price-descending' -%}
+                  {%- assign option_name = 'Price high to low' -%}
+              {%- endcase -%}
+              <li
+                value="{{ option.value | escape }}"
+                {% if option.value == sort_by %}
+                  selected="selected"
+                {% endif %}
+              >
+                {{ option_name }}
+              </li>
+            {%- endif -%}
           {%- endfor -%}
         </ul>
       </div>
