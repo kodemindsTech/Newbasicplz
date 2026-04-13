@@ -99,6 +99,7 @@
       "block_order": [
         "image_banner_FUJFCz"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
