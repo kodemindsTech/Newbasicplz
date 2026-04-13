@@ -19,6 +19,12 @@
   margin-left: var(--icon-spacing);
 }
 
+.bls__icon-svg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .bls__section_shipping-content h3 {
   font-size: var(--ib-heading-font-size);
   font-weight: var(--ib-heading-font-weight, var(--bls__section-heading-weight));
