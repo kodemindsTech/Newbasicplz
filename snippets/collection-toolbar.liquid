@@ -6,6 +6,15 @@
   assign progress_bar = st.progress_bar
   assign products_column = products_column
 -%}
+<script>
+  (function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (!urlParams.has('sort_by') && !window.location.pathname.includes('/search')) {
+      urlParams.set('sort_by', 'created-descending');
+      window.location.replace(window.location.pathname + '?' + urlParams.toString());
+    }
+  })();
+</script>
 <div class="toolbar toolbar-products">
   {%- if enable_sidebar -%}
     <div class="collection-filter {{ sidebar_ps }}">
@@ -15,7 +24,7 @@
     </div>
   {%- endif -%}
   {%- if sort_options -%}
-    {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+    {%- assign sort_by = collection.sort_by | default: 'created-descending' -%}
     <div class="toolbar-sorter-mb sorter ml-10">
       <h4 class="facet-filters__label caption-large text-body m-0-important">
         <label>{{ 'products.facets.sort_by_label_mb' | t }}</label>
@@ -82,7 +91,7 @@
         <label>{{ 'products.facets.sort_by_label' | t }}</label>
       </h4>
       <div class="select-custom">
-        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- assign sort_by = collection.sort_by | default: 'created-descending' -%}
         <div class="select-selected">
           <span>
             {%- liquid
