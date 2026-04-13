@@ -169,7 +169,7 @@
         "products_column": 3,
         "number_products_grid": 12,
         "number_products_list": 4,
-        "pagination": "default",
+        "pagination": "infinit_scrolling",
         "product_page_count": true,
         "product_sort_options": true,
         "progress_bar": true,
