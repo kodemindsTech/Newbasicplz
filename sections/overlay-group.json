@@ -13,10 +13,10 @@
   "sections": {
     "before_you_leave_6BKbPJ": {
       "type": "before-you-leave",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
         "bf_show_time": 1,
-        "bf_banner": "shopify://shop_images/leave-popup.jpg",
         "bf_collection": "dresses",
         "bf_limit_product": 3,
         "bf_heading": "Before you leave...",
@@ -30,6 +30,7 @@
     },
     "fake_order_nmqXKL": {
       "type": "fake-order",
+      "disabled": true,
       "settings": {
         "hidden_mobile_fake_order": false,
         "fake_product": [
@@ -49,7 +50,6 @@
       "type": "newsletter-popup",
       "disabled": true,
       "settings": {
-        "popup_image": "shopify://shop_images/bn_newletter.jpg",
         "show_newsletter": "show_newsletter_homepage",
         "newsletter_mailchimp": "",
         "newsletter_width": 760,
