@@ -106,10 +106,18 @@
               class="bls__section_shipping-image bls_img-ratio"
               style="--icon-width: {{ icon_width }}px;--icon-spacing: {{ icon_spacing }}px;"
             >
-              {%- if block.settings.icon != blank -%}
-                {%- render 'responsive-image', image: block.settings.icon -%}
+              {%- if block.settings.icon_type == 'image' -%}
+                {%- if block.settings.icon != blank -%}
+                  {%- render 'responsive-image', image: block.settings.icon -%}
+                {%- else -%}
+                  {%- render 'responsive-image' -%}
+                {%- endif -%}
               {%- else -%}
-                {%- render 'responsive-image' -%}
+                {%- if block.settings.icon_svg != blank -%}
+                  <div class="bls__icon-svg">{{ block.settings.icon_svg }}</div>
+                {%- else -%}
+                  {%- render 'responsive-image' -%}
+                {%- endif -%}
               {%- endif -%}
             </div>
             <div class="bls__section_shipping-content flex-1 {{ content_text_alignment }}">
@@ -156,10 +164,18 @@
                   class="bls__section_shipping-image bls_img-ratio"
                   style="--icon-width: {{ icon_width }}px;--icon-spacing: {{ icon_spacing }}px;"
                 >
-                  {%- if block.settings.icon != blank -%}
-                    {%- render 'responsive-image', image: block.settings.icon -%}
+                  {%- if block.settings.icon_type == 'image' -%}
+                    {%- if block.settings.icon != blank -%}
+                      {%- render 'responsive-image', image: block.settings.icon -%}
+                    {%- else -%}
+                      {%- render 'responsive-image' -%}
+                    {%- endif -%}
                   {%- else -%}
-                    {%- render 'responsive-image' -%}
+                    {%- if block.settings.icon_svg != blank -%}
+                      <div class="bls__icon-svg">{{ block.settings.icon_svg }}</div>
+                    {%- else -%}
+                      {%- render 'responsive-image' -%}
+                    {%- endif -%}
                   {%- endif -%}
                 </div>
                 <div class="bls__section_shipping-content flex-1 {{ content_text_alignment }}">
@@ -493,10 +509,31 @@
       "name": "t:sections.image-box.blocks.iconbox.name",
       "settings": [
         {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Icon Type",
+          "default": "image",
+          "options": [
+            {
+              "value": "image",
+              "label": "Image"
+            },
+            {
+              "value": "svg",
+              "label": "SVG/HTML"
+            }
+          ]
+        },
+        {
           "type": "image_picker",
           "id": "icon",
           "label": "t:sections.all.upload_image.image_dk",
           "info": "t:sections.image-box.blocks.iconbox.settings.image_info.info"
+        },
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "SVG/HTML Code"
         },
         {
           "type": "text",
