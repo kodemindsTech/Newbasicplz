@@ -20,12 +20,12 @@
         "sub_heading_LixxMF": {
           "type": "sub_heading",
           "settings": {
-            "sub_heading": "<p>Hi, friends!<\/p>",
-            "sub_fs": 20,
-            "sub_fw": "400",
-            "sub_tf": "unset",
+            "sub_heading": "<p>WE’RE HERE TO HELP<\/p>",
+            "sub_fs": 14,
+            "sub_fw": "600",
+            "sub_tf": "uppercase",
             "sub_mt": 0,
-            "sub_mb": 0
+            "sub_mb": 10
           }
         },
         "heading_fhNDa4": {
@@ -36,13 +36,13 @@
             "heading_fw": "500",
             "heading_tf": "unset",
             "heading_mt": 0,
-            "heading_mb": 30
+            "heading_mb": 20
           }
         },
         "desc_LnCFtx": {
           "type": "desc",
           "settings": {
-            "desc": "<p>Welcome to Rokan! We're delighted to hear from you. Whether you have a query about an order, want to collaborate, or simply wish to share your thoughts, we're here to assist you every step of the way.<\/p>",
+            "desc": "<p>Welcome to Basicplz! We're dedicated to helping you achieve your goals with our premium gear. Whether you have a query about an order, want to collaborate, or simply wish to share your journey with us, our team is here to assist you every step of the way.<\/p>",
             "desc_fs": 16,
             "desc_fw": "default",
             "content_width": 66,
