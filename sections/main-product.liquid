@@ -1922,6 +1922,39 @@
         ]
       }
 </script>
+<script>
+  (function() {
+    const moveSizeChart = () => {
+      const sizeOption = document.querySelector('.product-form__input.size-option');
+      const jumpLinks = document.querySelector('.bls__product-detail-jump');
+      const appSizeChart = document.querySelector('.shopify-block:has(.best-fit-size-chart-scr-label)') || 
+                           document.querySelector('[id*="bf_size_charts_block"]') ||
+                           document.querySelector('.best-fit-size-chart-scr-label')?.closest('.shopify-block');
+      
+      if (sizeOption && (jumpLinks || appSizeChart)) {
+        let wrapper = document.querySelector('.bls__size-chart-wrapper-moved');
+        if (!wrapper) {
+          wrapper = document.createElement('div');
+          wrapper.className = 'bls__size-chart-wrapper-moved flex align-items-center mb-10';
+        }
+        sizeOption.parentNode.insertBefore(wrapper, sizeOption);
+        
+        if (appSizeChart && appSizeChart.parentNode !== wrapper) wrapper.appendChild(appSizeChart);
+        if (jumpLinks && jumpLinks.parentNode !== wrapper) wrapper.appendChild(jumpLinks);
+      }
+    };
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', moveSizeChart);
+    } else {
+      moveSizeChart();
+    }
+    if (window.Shopify && Shopify.designMode) {
+      document.addEventListener('shopify:section:load', moveSizeChart);
+      document.addEventListener('shopify:block:select', moveSizeChart);
+    }
+  })();
+</script>
 
 {% schema %}
 {
@@ -3074,38 +3107,4 @@
     }
   ]
 }
-</script>
-<script>
-  (function() {
-    const moveSizeChart = () => {
-      const sizeOption = document.querySelector('.product-form__input.size-option');
-      const jumpLinks = document.querySelector('.bls__product-detail-jump');
-      const appSizeChart = document.querySelector('.shopify-block:has(.best-fit-size-chart-scr-label)') || 
-                           document.querySelector('[id*="bf_size_charts_block"]') ||
-                           document.querySelector('.best-fit-size-chart-scr-label')?.closest('.shopify-block');
-      
-      if (sizeOption && (jumpLinks || appSizeChart)) {
-        let wrapper = document.querySelector('.bls__size-chart-wrapper-moved');
-        if (!wrapper) {
-          wrapper = document.createElement('div');
-          wrapper.className = 'bls__size-chart-wrapper-moved flex align-items-center mb-10';
-        }
-        sizeOption.parentNode.insertBefore(wrapper, sizeOption);
-        
-        if (appSizeChart && appSizeChart.parentNode !== wrapper) wrapper.appendChild(appSizeChart);
-        if (jumpLinks && jumpLinks.parentNode !== wrapper) wrapper.appendChild(jumpLinks);
-      }
-    };
-    
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', moveSizeChart);
-    } else {
-      moveSizeChart();
-    }
-    if (window.Shopify && Shopify.designMode) {
-      document.addEventListener('shopify:section:load', moveSizeChart);
-      document.addEventListener('shopify:block:select', moveSizeChart);
-    }
-  })();
-</script>
 {% endschema %}
