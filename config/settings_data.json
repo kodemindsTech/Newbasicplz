@@ -345,6 +345,13 @@
       "custom-colors": {
         "type": "custom-colors",
         "blocks": {
+          "color_x9jmGE": {
+            "type": "color",
+            "settings": {
+              "color_name": "Black",
+              "color_code": "#000000"
+            }
+          },
           "color_eiadnm": {
             "type": "color",
             "settings": {
@@ -501,6 +508,7 @@
           }
         },
         "block_order": [
+          "color_x9jmGE",
           "color_eiadnm",
           "color_J47tbb",
           "color_N8kBHc",
