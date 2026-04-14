@@ -27,11 +27,12 @@
         "color_scheme": "default-color-scheme",
         "show_banner": true,
         "use_collection_image": false,
+        "image": "shopify://shop_images/use-backage-image-add-and-also-in-square.png",
         "min_height": 200,
         "parallax": false,
         "show_overlay": true,
         "overlay": 10,
-        "design": "text-overlay-image",
+        "design": "text-bellow-image",
         "text_postion": "text-center"
       }
     },
