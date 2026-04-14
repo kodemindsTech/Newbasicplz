@@ -486,7 +486,7 @@
         "ai_gen_block_c66e15e_qVWkNE": {
           "type": "ai_gen_block_c66e15e",
           "settings": {
-            "title": "USP",
+            "title": "",
             "title_alignment": "center",
             "max_width": 1360,
             "padding_top": 50,
@@ -495,8 +495,8 @@
             "columns_desktop": 4,
             "columns_tablet": 2,
             "columns_mobile": "2",
-            "grid_gap": 25,
-            "grid_gap_tablet": 20,
+            "grid_gap": 50,
+            "grid_gap_tablet": 25,
             "title_font_size": 44,
             "title_font_size_mobile": 32,
             "title_font_weight": 400,
