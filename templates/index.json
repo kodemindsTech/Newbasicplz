@@ -39,8 +39,8 @@
         "template--16567751082231__0c521c75-5d82-4dd6-aecc-f519d8907411-1666406556d8612fa9-0": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/Denim_Jacket-7.png",
-            "image_mobile": "shopify://shop_images/New-7.jpg",
+            "image": "shopify://shop_images/1.jpg_1.jpg",
+            "image_mobile": "shopify://shop_images/Mobile_size_jpg.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
@@ -66,7 +66,7 @@
       ],
       "settings": {
         "container": "full-width",
-        "slide_height": "full_screen",
+        "slide_height": "adapt",
         "color_scheme": "default-color-scheme",
         "image_behavior": "none",
         "height_dk": 630,
