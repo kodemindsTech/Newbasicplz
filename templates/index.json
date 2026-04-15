@@ -920,10 +920,20 @@
           "settings": {
             "show_sample_reviews": true,
             "reviews_selection": "all",
-            "products": [],
+            "products": [
+              "ascent-edge-shorts-air-force",
+              "camflex-sand-grey-tank-top",
+              "momentum-pitch-blue-womens-gym-shorts",
+              "ascent-edge-pitch-blue-legging",
+              "cloud-bra-black",
+              "cloud-sports-jacket-black",
+              "core-crop-top-black",
+              "cloud-tank-2",
+              "elevate-bra-air-force"
+            ],
             "star_rating": "all",
             "show_review_media": true,
-            "display_order": "media_first",
+            "display_order": "most_recent",
             "no_image_fallback": "product_image",
             "max_reviews": 20,
             "review_length": "medium",
