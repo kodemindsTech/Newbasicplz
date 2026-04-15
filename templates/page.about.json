@@ -22,7 +22,7 @@
         "text_pjic44": {
           "type": "text",
           "settings": {
-            "txt_content": "<p>A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart.<\/p>",
+            "txt_content": "<p>We are Basicplz \u2014 India's favourite activewear brand for women. Built for comfort, designed for performance, and loved by every mover out there.<\/p>",
             "txt_fs": 18,
             "txt_fw": "default",
             "txt_tf": "unset",
@@ -110,7 +110,7 @@
         "heading_WRpkCB": {
           "type": "heading",
           "settings": {
-            "title": "Hello, We are Rokan.",
+            "title": "Hello, We are Basicplz.",
             "heading_fs": 40,
             "heading_fw": "300",
             "heading_tf": "unset",
@@ -121,7 +121,7 @@
         "heading_QCEhjB": {
           "type": "heading",
           "settings": {
-            "title": "With 25+ Years of Experience",
+            "title": "Made for the Indian Body",
             "heading_fs": 40,
             "heading_fw": "500",
             "heading_tf": "unset",
@@ -132,7 +132,7 @@
         "subheading_HRQiCc": {
           "type": "subheading",
           "settings": {
-            "sub_title": "\"Over 25 years Dukamarket helping companies reach theirfinancial and branding goals.\"",
+            "sub_title": "\"Activewear engineered for the Indian body \u2014 not resized from foreign patterns.\"",
             "subheading_fs": 20,
             "subheading_fw": "default",
             "subheading_tf": "unset",
@@ -143,7 +143,7 @@
         "text_HrG8nw": {
           "type": "text",
           "settings": {
-            "txt_content": "<p>The perfect way to enjoy brewing tea on low hanging fruit to identify. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis. For me, the most important part of improving at photography. The perfect way to enjoy brewing tea on low hanging fruit to identify. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat.<\/p>",
+            "txt_content": "<p>At Basicplz, we believe activewear should work as hard as you do. We create premium sportswear \u2014 gym sets, leggings, sports bras, and jackets \u2014 designed specifically for the Indian woman. Whether you\u2019re a beginner, a working professional, a mom, or an everyday mover, our pieces are built for zero-distraction comfort and all-day style. Because movement is for everyone.<\/p>",
             "txt_fs": 16,
             "txt_fw": "default",
             "txt_tf": "unset",
@@ -276,20 +276,20 @@
           "type": "counter",
           "settings": {
             "starting_number": "0",
-            "ending_number": "41",
-            "unit_number": "K+",
-            "heading": "Happy Customer",
-            "description": "<p>Sed ut perspiciatis unde omnis iste natus sit accusantium doloremque laudantium totam.<\/p>"
+            "ending_number": "10000",
+            "unit_number": "+",
+            "heading": "Happy Customers",
+            "description": "<p>Thousands of women across India trust Basicplz for fit, comfort, and style.<\/p>"
           }
         },
         "counter_pNgCE6": {
           "type": "counter",
           "settings": {
             "starting_number": "0",
-            "ending_number": "21",
+            "ending_number": "100",
             "unit_number": "+",
-            "heading": "Years in Business",
-            "description": "<p>Sed ut perspiciatis unde omnis iste natus sit accusantium doloremque laudantium totam.<\/p>"
+            "heading": "Active Styles",
+            "description": "<p>Over 100 premium activewear styles crafted for every kind of movement and body type.<\/p>"
           }
         },
         "counter_whffkq": {
@@ -298,18 +298,18 @@
             "starting_number": "0",
             "ending_number": "98",
             "unit_number": "%",
-            "heading": "Return Clients",
-            "description": "<p>Sed ut perspiciatis unde omnis iste natus sit accusantium doloremque laudantium totam.<\/p>"
+            "heading": "Happy Returns",
+            "description": "<p>98% of our customers love their Basicplz purchase and come back for more.<\/p>"
           }
         },
         "counter_D8GEmy": {
           "type": "counter",
           "settings": {
             "starting_number": "0",
-            "ending_number": "16",
-            "unit_number": "",
-            "heading": "Awards Won",
-            "description": "<p>Sed ut perspiciatis unde omnis iste natus sit accusantium doloremque laudantium totam.<\/p>"
+            "ending_number": "500",
+            "unit_number": "+",
+            "heading": "5-Star Reviews",
+            "description": "<p>Rated 5 stars by our growing community for quality, fit, and zero-distraction comfort.<\/p>"
           }
         }
       },
@@ -350,10 +350,10 @@
         "testimonials_ktzgAd": {
           "type": "testimonials",
           "settings": {
-            "title_text": "Rokan is my favourite store",
-            "description": "<p>Great products and designs and such great quality, they always<\/p><p>wash up well no matter how many times I wash them.\t<\/p>",
-            "author": "Donald Duclk",
-            "job": "",
+            "title_text": "Basicplz is my go-to activewear brand!",
+            "description": "<p>The quality is amazing and the fit is perfect for my body. I've tried many brands but nothing compares to Basicplz. Super comfortable for my morning yoga sessions!<\/p>",
+            "author": "Priya S.",
+            "job": "Yoga Enthusiast",
             "image": "shopify:\/\/shop_images\/testi_1.png",
             "testimonial_width": 100
           }
@@ -361,10 +361,10 @@
         "testimonials_Y3zbC3": {
           "type": "testimonials",
           "settings": {
-            "title_text": "Beautiful products",
-            "description": "<p>Beautiful clothes. I always get complements. Good quality and items wash well.<\/p><p> products and designs and such great.<\/p>",
-            "author": "Niamh Oxley",
-            "job": "",
+            "title_text": "Best leggings I've ever worn!",
+            "description": "<p>Ordered the Cloud Stride pants and I'm obsessed. They don't slip down during workouts and the fabric is so soft. Will definitely be buying more!\/p>",
+            "author": "Anjali M.",
+            "job": "Gym Regular",
             "image": "shopify:\/\/shop_images\/testi_2.png",
             "testimonial_width": 100
           }
@@ -372,10 +372,10 @@
         "testimonials_UtJfWb": {
           "type": "testimonials",
           "settings": {
-            "title_text": "Lovely products",
-            "description": "<p>Great products and designs and such great quality, they always <\/p><p>wash up well no matter how many times I wash them<\/p>",
-            "author": "Mary Green",
-            "job": "",
+            "title_text": "Finally, activewear made for Indian women!",
+            "description": "<p>The sizing is so accurate and feels like it's made for our body shape. The sports bra gives great support and looks stylish too. Love Basicplz!\/p>",
+            "author": "Neha R.",
+            "job": "Fitness Trainer",
             "image": "shopify:\/\/shop_images\/testi_3.png",
             "testimonial_width": 100
           }
@@ -418,24 +418,24 @@
           "type": "iconbox",
           "settings": {
             "icon": "shopify:\/\/shop_images\/icon-about-1.png",
-            "heading": "Impressive Design",
-            "description": "<p>An impressive design is visually stunning, highly functional, and effectively resonates with its audience.<\/p>"
+            "heading": "Designed for Indian Women",
+            "description": "<p>Our activewear is engineered specifically for the Indian body \u2014 not resized from foreign patterns. Real fit, real comfort.<\/p>"
           }
         },
         "iconbox_XypdNr": {
           "type": "iconbox",
           "settings": {
             "icon": "shopify:\/\/shop_images\/icon-about-3.png",
-            "heading": "Awesome Performance",
-            "description": "<p>Awesome Performance delivers exceptional results, exceeding expectations with remarkable efficiency, reliability, and speed.<\/p>"
+            "heading": "Premium Quality Fabric",
+            "description": "<p>We use high-performance fabrics that move with you, stay put during workouts, and look great all day long.<\/p>"
           }
         },
         "iconbox_NHLC99": {
           "type": "iconbox",
           "settings": {
             "icon": "shopify:\/\/shop_images\/icon-about-2.png",
-            "heading": "25 Years of Experience",
-            "description": "<p>With 25 Years of Experience, our team has honed our skills and expertise, ensuring top-notch solutions for every project.<\/p>"
+            "heading": "For Every Kind of Mover",
+            "description": "<p>Whether you\u2019re a beginner, a working mom, or a fitness enthusiast \u2014 Basicplz is built for every woman who moves.<\/p>"
           }
         }
       },
@@ -547,7 +547,7 @@
         "image_banner_AjVfDf"
       ],
       "settings": {
-        "heading": "The Leader Board Of Our Company",
+        "heading": "Meet the Basicplz Team",
         "heading_border": false,
         "description": "",
         "text_alignment": "text-center",

@@ -17,21 +17,21 @@
         "announcement_je6ajh": {
           "type": "announcement",
           "settings": {
-            "text": "<p>Welcome to our store</p>",
+            "text": "<p>Sign up and get Rs.50/- off on 1st order ✨</p>",
             "countdown_deadline": ""
           }
         },
         "announcement_wTQNKp": {
           "type": "announcement",
           "settings": {
-            "text": "<p>Welcome to our store</p>",
+            "text": "<p>🚚 Free Shipping On All Orders – Easy Return & Exchange within 15 Days</p>",
             "countdown_deadline": ""
           }
         },
         "announcement_RD8F3E": {
           "type": "announcement",
           "settings": {
-            "text": "<p>Welcome to our store</p>",
+            "text": "<p>💳 Get Rs.50/- extra discount on prepaid order | Premium Quality Guaranteed</p>",
             "countdown_deadline": ""
           }
         }

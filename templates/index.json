@@ -513,28 +513,28 @@
         "scrolling_text_FgaAaR": {
           "type": "scrolling_text",
           "settings": {
-            "content": "<p>VALENTINE'S DAY, SALE OFF 30% FOR WOMEN CATEGORIES</p>",
+            "content": "<p>PREMIUM QUALITY GUARANTEED</p>",
             "text_link": ""
           }
         },
         "scrolling_text_MXR3jf": {
           "type": "scrolling_text",
           "settings": {
-            "content": "<p>FREE DELIVERY AND RETURNS FROM $120</p>",
+            "content": "<p>NEW ARRIVALS EVERY WEEK</p>",
             "text_link": ""
           }
         },
         "scrolling_text_YHXAXn": {
           "type": "scrolling_text",
           "settings": {
-            "content": "<p>ROKAN EDITORIAL - MID-SEASON SALE UP TO 50% OFF</p>",
+            "content": "<p>FREE SHIPPING ON ALL ORDERS</p>",
             "text_link": ""
           }
         },
         "scrolling_text_zPywm9": {
           "type": "scrolling_text",
           "settings": {
-            "content": "<p>VALENTINE'S DAY SHOP! 40% OFF BAG, DRESSES & MORE!</p>",
+            "content": "<p>EASY RETURNS & EXCHANGES WITHIN 15 DAYS</p>",
             "text_link": ""
           }
         }
@@ -712,7 +712,7 @@
         "heading_X8EWE7": {
           "type": "heading",
           "settings": {
-            "title": "Heading",
+            "title": "Move Freely. Live Boldly.",
             "heading_fs": 40,
             "heading_fw": "default",
             "heading_tf": "unset",
@@ -723,7 +723,7 @@
         "text_a8xn3n": {
           "type": "text",
           "settings": {
-            "txt_content": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review</p>",
+            "txt_content": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>",
             "txt_fs": 16,
             "txt_fw": "default",
             "txt_tf": "unset",
@@ -734,9 +734,9 @@
         "buttons_ArBi9Q": {
           "type": "buttons",
           "settings": {
-            "btn_content": "Button",
+            "btn_content": "Shop Now",
             "button_type": "primary",
-            "button_link": "",
+            "button_link": "shopify://collections/all-activewear-for-women",
             "button_target": false,
             "b_mt": 0,
             "b_mb": 15
@@ -791,30 +791,30 @@
           "type": "counter",
           "settings": {
             "starting_number": "0",
-            "ending_number": "666",
-            "unit_number": "",
-            "heading": "Products for Sale",
-            "description": "<p>That's why we strive to offer a diverse range of products that cater to all styles.</p>"
+            "ending_number": "100",
+            "unit_number": "+",
+            "heading": "Active Styles",
+            "description": "<p>Explore 100+ premium activewear styles crafted for every workout and everyday move.</p>"
           }
         },
         "counter_7DDtwd": {
           "type": "counter",
           "settings": {
             "starting_number": "0",
-            "ending_number": "777",
-            "unit_number": "",
-            "heading": "Happy Customer",
-            "description": "<p>We pride ourselves on creating great products and experiences with our valued customers.</p>"
+            "ending_number": "10000",
+            "unit_number": "+",
+            "heading": "Happy Customers",
+            "description": "<p>Thousands of women across India trust Basicplz for comfort, quality, and style.</p>"
           }
         },
         "counter_xrdegB": {
           "type": "counter",
           "settings": {
             "starting_number": "0",
-            "ending_number": "888",
-            "unit_number": "",
-            "heading": "Partner Brand",
-            "description": "<p>Partner with brands that share our values, striving to protect our environment.</p>"
+            "ending_number": "500",
+            "unit_number": "+",
+            "heading": "5-Star Reviews",
+            "description": "<p>Rated 5 stars by our community for fit, quality, and zero-distraction comfort.</p>"
           }
         }
       },
@@ -1119,21 +1119,21 @@
           "type": "iconbox",
           "settings": {
             "heading": "FREE SHIPPING",
-            "description": "<p>Get complimentary ground shipping on every order.  Don't love it? Send it back, on us.</p>"
+            "description": "<p>Free shipping on all orders across India. No minimum order value required.</p>"
           }
         },
         "iconbox_xpjDqD": {
           "type": "iconbox",
           "settings": {
-            "heading": "100% PAYMENT SECURE",
-            "description": "<p>Free returns within 10 days, please make sure the items are in undamaged condition.</p>"
+            "heading": "15-DAY EASY RETURNS",
+            "description": "<p>Not the right fit? Return or exchange within 15 days — quick, easy, and hassle-free.</p>"
           }
         },
         "iconbox_WHfMDK": {
           "type": "iconbox",
           "settings": {
-            "heading": "SUPPORT 24/7",
-            "description": "<p>We support customers 24/7, send us questions and we will solve for you immediately.</p>"
+            "heading": "SECURE PAYMENTS",
+            "description": "<p>Shop confidently with 100% secure payment options including UPI, cards, and COD.</p>"
           }
         }
       },
