@@ -253,6 +253,7 @@
         "slide_kE7Df8",
         "slide_jNep7k"
       ],
+      "disabled": true,
       "name": "Centered Banner Slider",
       "settings": {
         "heading": "New Trends",
@@ -1118,6 +1119,8 @@
         "iconbox_mD8GGm": {
           "type": "iconbox",
           "settings": {
+            "icon_type": "image",
+            "icon_svg": "",
             "heading": "FREE SHIPPING",
             "description": "<p>Free shipping on all orders across India. No minimum order value required.</p>"
           }
@@ -1125,6 +1128,8 @@
         "iconbox_xpjDqD": {
           "type": "iconbox",
           "settings": {
+            "icon_type": "image",
+            "icon_svg": "",
             "heading": "15-DAY EASY RETURNS",
             "description": "<p>Not the right fit? Return or exchange within 15 days — quick, easy, and hassle-free.</p>"
           }
@@ -1132,6 +1137,8 @@
         "iconbox_WHfMDK": {
           "type": "iconbox",
           "settings": {
+            "icon_type": "image",
+            "icon_svg": "",
             "heading": "SECURE PAYMENTS",
             "description": "<p>Shop confidently with 100% secure payment options including UPI, cards, and COD.</p>"
           }
