@@ -4,16 +4,26 @@
   assign bg_color = st.bg_color
   assign text_color = st.text_color
   assign columns_desktop = st.columns_desktop
+  assign columns_mobile = st.columns_mobile
+  assign color_scheme = st.color_scheme
+  assign text_align = st.text_alignment
+  assign item_align = st.item_alignment
+
+  assign reset_spacing = ''
+  if st.reset_spacing
+    assign reset_spacing = ' remove_spacing'
+  endif
 -%}
 
 <style>
   .sport-usage-{{ section.id }} {
+    {% unless color_scheme != blank %}
     background-color: {{ bg_color }};
     color: {{ text_color }};
-    padding: 60px 0;
+    {% endunless %}
   }
   .sport-usage-{{ section.id }} .su-header {
-    text-align: center;
+    text-align: {{ text_align | replace: 'text-', '' }};
     margin-bottom: 50px;
   }
   .sport-usage-{{ section.id }} .su-heading {
@@ -22,7 +32,6 @@
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-bottom: 10px;
-    color: {{ text_color }};
   }
   .sport-usage-{{ section.id }} .su-subheading {
     font-size: 16px;
@@ -30,11 +39,11 @@
   }
   .sport-usage-{{ section.id }} .su-grid {
     display: grid;
-    gap: 30px;
+    gap: {{ st.column_gap }}px;
     grid-template-columns: repeat({{ columns_desktop }}, 1fr);
   }
   .sport-usage-{{ section.id }} .su-item {
-    text-align: center;
+    text-align: {{ item_align | replace: 'text-', '' }};
     padding: 20px;
     transition: transform 0.3s ease;
   }
@@ -44,17 +53,24 @@
   .sport-usage-{{ section.id }} .su-icon-box {
     width: 80px;
     height: 80px;
-    background: rgba(0,0,0,0.05);
+    background: rgba(0,0,0,0.06);
     border-radius: 50%;
-    margin: 0 auto 20px;
+    {% if item_align == 'text-center' %}
+      margin: 0 auto 20px;
+    {% elsif item_align == 'text-right' %}
+      margin: 0 0 20px auto;
+    {% else %}
+      margin: 0 0 20px 0;
+    {% endif %}
     display: flex;
     align-items: center;
     justify-content: center;
-    color: {{ text_color }};
   }
-  .sport-usage-{{ section.id }} .su-icon-box svg {
+  .sport-usage-{{ section.id }} .su-icon-box svg,
+  .sport-usage-{{ section.id }} .su-icon-box img {
     width: 40px;
     height: 40px;
+    object-fit: contain;
   }
   .sport-usage-{{ section.id }} .su-item-title {
     font-size: 18px;
@@ -65,25 +81,53 @@
   .sport-usage-{{ section.id }} .su-item-desc {
     font-size: 14px;
     opacity: 0.7;
-    line-height: 1.4;
+    line-height: 1.5;
   }
+
+  /* Tablet */
   @media (max-width: 991px) {
     .sport-usage-{{ section.id }} .su-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
+
+  /* Mobile */
   @media (max-width: 575px) {
     .sport-usage-{{ section.id }} .su-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat({{ columns_mobile }}, 1fr);
+    }
+    .sport-usage-{{ section.id }} .su-heading {
+      font-size: 24px;
+    }
+    .sport-usage-{{ section.id }} .su-header {
+      text-align: {{ st.mobile_text_alignment | replace: 'text-', '' }};
+      margin-bottom: 30px;
+    }
+    .sport-usage-{{ section.id }} .su-item {
+      text-align: {{ st.mobile_item_alignment | replace: 'text-', '' }};
+    }
+    .sport-usage-{{ section.id }} .su-icon-box {
+      {% if st.mobile_item_alignment == 'text-center' %}
+        margin: 0 auto 15px;
+      {% elsif st.mobile_item_alignment == 'text-right' %}
+        margin: 0 0 15px auto;
+      {% else %}
+        margin: 0 0 15px 0;
+      {% endif %}
     }
   }
 </style>
 
-<div class="sport-usage-{{ section.id }}">
+<div
+  class="sport-usage-{{ section.id }} color-{{ color_scheme }} gradient{{ reset_spacing }}"
+  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
+>
   <div class="{{ container }}">
-    {%- if st.heading != blank -%}
+    {%- if st.heading != blank or st.subheading != blank -%}
       <div class="su-header">
-        <h2 class="su-heading">{{ st.heading }}</h2>
+        {%- if st.heading != blank -%}
+          <h2 class="su-heading">{{ st.heading }}</h2>
+        {%- endif -%}
         {%- if st.subheading != blank -%}
           <p class="su-subheading">{{ st.subheading }}</p>
         {%- endif -%}
@@ -94,7 +138,9 @@
       {%- for block in section.blocks -%}
         <div class="su-item" {{ block.shopify_attributes }}>
           <div class="su-icon-box">
-            {%- if block.settings.icon_svg != blank -%}
+            {%- if block.settings.icon_image != blank -%}
+              <img src="{{ block.settings.icon_image | image_url: width: 80 }}" alt="{{ block.settings.title }}" width="40" height="40" loading="lazy">
+            {%- elsif block.settings.icon_svg != blank -%}
               {{ block.settings.icon_svg }}
             {%- else -%}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
@@ -117,9 +163,13 @@
   "name": "Sport Usage Scenarios",
   "settings": [
     {
+      "type": "header",
+      "content": "General"
+    },
+    {
       "type": "select",
       "id": "container",
-      "label": "Container",
+      "label": "Layout content",
       "default": "container",
       "options": [
         { "value": "container", "label": "Default" },
@@ -128,16 +178,13 @@
       ]
     },
     {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background Color",
-      "default": "#ffffff"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color schema"
     },
     {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text Color",
-      "default": "#111111"
+      "type": "header",
+      "content": "Section Header"
     },
     {
       "type": "text",
@@ -152,13 +199,133 @@
       "default": "Versatile performance for every workout"
     },
     {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Header alignment (Desktop)",
+      "default": "text-center",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_alignment",
+      "label": "Header alignment (Mobile)",
+      "default": "text-center",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Grid Layout"
+    },
+    {
       "type": "range",
       "id": "columns_desktop",
       "min": 2,
-      "max": 5,
+      "max": 6,
       "step": 1,
-      "label": "Columns on Desktop",
+      "label": "Columns (Desktop)",
       "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "label": "Gap between items",
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Item Alignment"
+    },
+    {
+      "type": "select",
+      "id": "item_alignment",
+      "label": "Item text alignment (Desktop)",
+      "default": "text-center",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_item_alignment",
+      "label": "Item text alignment (Mobile)",
+      "default": "text-center",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors (fallback)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff",
+      "info": "Used only when no Color Schema is selected"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111",
+      "info": "Used only when no Color Schema is selected"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove default space between sections",
+      "default": false
     }
   ],
   "blocks": [
@@ -167,10 +334,16 @@
       "name": "Scenario",
       "settings": [
         {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image",
+          "info": "Upload a custom icon image (overrides SVG)"
+        },
+        {
           "type": "html",
           "id": "icon_svg",
           "label": "Icon SVG (HTML)",
-          "info": "Paste your SVG code here."
+          "info": "Paste your SVG code here. Used if no image uploaded."
         },
         {
           "type": "text",

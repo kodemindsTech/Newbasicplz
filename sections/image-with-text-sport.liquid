@@ -8,9 +8,12 @@
   assign text_align = st.text_alignment
   assign mobile_text_align = st.mobile_text_alignment
   assign color_scheme = st.color_scheme
-  assign padding_top = st.padding_top
-  assign padding_bottom = st.padding_bottom
   assign content_width = st.content_width
+
+  assign reset_spacing = ''
+  if st.reset_spacing
+    assign reset_spacing = ' remove_spacing'
+  endif
 -%}
 
 <style>
@@ -97,7 +100,10 @@
   }
 </style>
 
-<div class="bls__section color-{{ color_scheme }} gradient {{ container }}">
+<div
+  class="bls__section color-{{ color_scheme }} gradient{{ reset_spacing }} {{ container }}"
+  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
+>
   <div class="sport-image-text-{{ section.id }}">
     <div class="sit-image-col">
       {%- if st.image != blank -%}
@@ -249,12 +255,12 @@
     },
     {
       "type": "header",
-      "content": "Spacing"
+      "content": "Section padding"
     },
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Padding top",
+      "label": "Top",
       "min": 0,
       "max": 120,
       "step": 4,
@@ -264,12 +270,18 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Padding bottom",
+      "label": "Bottom",
       "min": 0,
       "max": 120,
       "step": 4,
       "default": 60,
       "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove default space between sections",
+      "default": false
     }
   ],
   "presets": [
