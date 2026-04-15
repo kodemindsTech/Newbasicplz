@@ -770,6 +770,7 @@
     },
     "image_with_text_sport_EKD7n4": {
       "type": "image-with-text-sport",
+      "disabled": true,
       "name": "Sport Image with Text",
       "settings": {
         "container": "container-fluid",
@@ -785,6 +786,84 @@
         "heading": "Move Freely. Live Boldly.",
         "text": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>",
         "padding_top": 60,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "banner_with_text_MHEfCt": {
+      "type": "banner-with-text",
+      "blocks": {
+        "heading_X8EWE7": {
+          "type": "heading",
+          "settings": {
+            "title": "Move Freely. Live Boldly.",
+            "heading_fs": 40,
+            "heading_fw": "default",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 10
+          }
+        },
+        "text_a8xn3n": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>",
+            "txt_fs": 16,
+            "txt_fw": "default",
+            "txt_tf": "unset",
+            "txt_mt": 0,
+            "txt_mb": 25
+          }
+        },
+        "buttons_ArBi9Q": {
+          "type": "buttons",
+          "settings": {
+            "btn_content": "Shop Now",
+            "button_type": "primary",
+            "button_link": "shopify://collections/all-activewear-for-women",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 15
+          }
+        }
+      },
+      "block_order": [
+        "heading_X8EWE7",
+        "text_a8xn3n",
+        "buttons_ArBi9Q"
+      ],
+      "name": "t:sections.banner-with-text.name",
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "banner_type": "image",
+        "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "link": "",
+        "open_link": "_blank",
+        "image_position": "left",
+        "bn_design": "text_column",
+        "text_align": "text-center",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_bg_color": "",
+        "background_gradient": "",
+        "content_width": 100,
+        "banner_height": "depend-image",
+        "height_dk": 800,
+        "height_tb": 600,
+        "height_mb": 360,
+        "height_full": false,
+        "content_box": "content_in_container",
+        "bg_opacity": 100,
+        "full_box": false,
+        "text_bellow_mobile": false,
+        "img_position": "left",
+        "banner_width": "col-md-6",
+        "column_gap": 30,
+        "hover_effect": "zoom",
+        "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
       }
@@ -839,86 +918,7 @@
         "text_color": "#111111",
         "padding_top": 0,
         "padding_bottom": 60,
-        "reset_spacing": false
-      }
-    },
-    "banner_with_text_MHEfCt": {
-      "type": "banner-with-text",
-      "blocks": {
-        "heading_X8EWE7": {
-          "type": "heading",
-          "settings": {
-            "title": "Move Freely. Live Boldly.",
-            "heading_fs": 40,
-            "heading_fw": "default",
-            "heading_tf": "unset",
-            "heading_mt": 0,
-            "heading_mb": 10
-          }
-        },
-        "text_a8xn3n": {
-          "type": "text",
-          "settings": {
-            "txt_content": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>",
-            "txt_fs": 16,
-            "txt_fw": "default",
-            "txt_tf": "unset",
-            "txt_mt": 0,
-            "txt_mb": 25
-          }
-        },
-        "buttons_ArBi9Q": {
-          "type": "buttons",
-          "settings": {
-            "btn_content": "Shop Now",
-            "button_type": "primary",
-            "button_link": "shopify://collections/all-activewear-for-women",
-            "button_target": false,
-            "b_mt": 0,
-            "b_mb": 15
-          }
-        }
-      },
-      "block_order": [
-        "heading_X8EWE7",
-        "text_a8xn3n",
-        "buttons_ArBi9Q"
-      ],
-      "disabled": true,
-      "name": "t:sections.banner-with-text.name",
-      "settings": {
-        "container": "container",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "banner_type": "image",
-        "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "link": "",
-        "open_link": "_blank",
-        "image_position": "left",
-        "bn_design": "text_column",
-        "text_align": "text-center",
-        "text_horizontal_position": "left",
-        "text_position": "center",
-        "content_bg_color": "",
-        "background_gradient": "",
-        "content_width": 100,
-        "banner_height": "depend-image",
-        "height_dk": 800,
-        "height_tb": 600,
-        "height_mb": 360,
-        "height_full": false,
-        "content_box": "content_in_container",
-        "bg_opacity": 100,
-        "full_box": false,
-        "text_bellow_mobile": false,
-        "img_position": "left",
-        "banner_width": "col-md-6",
-        "column_gap": 30,
-        "hover_effect": "zoom",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "counter_ENzqVc": {
@@ -987,58 +987,6 @@
         "reset_spacing": false
       }
     },
-    "1776255035a5a44ae8": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_cards_carousel_h9itKR": {
-          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "show_sample_reviews": true,
-            "reviews_selection": "all",
-            "products": [
-              "ascent-edge-shorts-air-force",
-              "camflex-sand-grey-tank-top",
-              "momentum-pitch-blue-womens-gym-shorts",
-              "ascent-edge-pitch-blue-legging",
-              "cloud-bra-black",
-              "cloud-sports-jacket-black",
-              "core-crop-top-black",
-              "cloud-tank-2",
-              "elevate-bra-air-force"
-            ],
-            "star_rating": "all",
-            "show_review_media": true,
-            "display_order": "most_recent",
-            "no_image_fallback": "product_image",
-            "max_reviews": 20,
-            "review_length": "medium",
-            "text_size": "medium",
-            "image_ratio": "1",
-            "reviews_shown": 4,
-            "show_reviewer_name": true,
-            "show_product_name": true,
-            "hide_arrows_mobile": true,
-            "arrows_position": "sides",
-            "max_width": 1600,
-            "corner_styling": "soft",
-            "header_text_color": "#000000",
-            "text_color": "#000000",
-            "card_color": "#f9f9f9",
-            "stars_color": "",
-            "arrows_color": "#000000",
-            "transition_speed": 5,
-            "header_text": "Customers are saying",
-            "show_average_rating": true
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_cards_carousel_h9itKR"
-      ],
-      "settings": {
-        "container": "strecth-width"
-      }
-    },
     "blog_posts_gEQLXT": {
       "type": "blog-posts",
       "disabled": true,
@@ -1065,8 +1013,8 @@
         "post_show_category": false,
         "post_show_date": false,
         "post_show_excerpt": true,
-        "post_show_button": false,
-        "post_content_center": false,
+        "post_show_button": true,
+        "post_content_center": true,
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
@@ -1244,6 +1192,77 @@
         "autoplay": false,
         "loop": false,
         "show_arrow": true,
+        "carousel_pagination": "carousel_none",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "product_testimonials_64i6j9": {
+      "type": "product-testimonials",
+      "blocks": {
+        "testimonials_JFyN4N": {
+          "type": "testimonials",
+          "settings": {
+            "description": "<p>You can add text content from press comments, reviews, or testimonials here.</p>",
+            "text_name": "Siarhei Dzenisenka",
+            "product_item": ""
+          }
+        },
+        "testimonials_3xdPYi": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/2_3490cc09-1499-48f5-99b4-a93f8ee07f2b.jpg",
+            "description": "<p>You can add text content from press comments, reviews, or testimonials here.</p>",
+            "text_name": "Siarhei Dzenisenka",
+            "product_item": "ascent-edge-pitch-blue-legging"
+          }
+        },
+        "testimonials_XyR4ih": {
+          "type": "testimonials",
+          "settings": {
+            "description": "<p>You can add text content from press comments, reviews, or testimonials here.</p>",
+            "text_name": "Siarhei Dzenisenka",
+            "product_item": ""
+          }
+        },
+        "testimonials_cbV8mb": {
+          "type": "testimonials",
+          "settings": {
+            "description": "<p>You can add text content from press comments, reviews, or testimonials here.</p>",
+            "text_name": "Siarhei Dzenisenka",
+            "product_item": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonials_JFyN4N",
+        "testimonials_3xdPYi",
+        "testimonials_XyR4ih",
+        "testimonials_cbV8mb"
+      ],
+      "name": "t:sections.testimonials_product.name",
+      "settings": {
+        "heading": "What People Are Saying",
+        "heading_border": false,
+        "description": "",
+        "text_align": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "show_rating": true,
+        "show_image": true,
+        "show_verified": true,
+        "img_view": "default",
+        "img_position": "position-left",
+        "aspect_ratio": "3/4",
+        "custom_ratio": "21:9",
+        "content_width": 50,
+        "car_gap": 30,
+        "carousel_item_desktop": 2,
+        "autoplay": true,
+        "loop": false,
+        "show_arrow": true,
+        "reveal_on_scroll": false,
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 0,
@@ -1433,150 +1452,6 @@
         "padding_bottom": 60,
         "reset_spacing": false
       }
-    },
-    "bpz_testimonials_home": {
-      "type": "basicplz-testimonials",
-      "blocks": {
-        "review_1": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "I've tried so many activewear brands but Basicplz is on another level! The Cloud Tank Top fits like it was made for my body. No rolling, no bunching — just pure comfort during my morning workout.",
-            "product_name": "Cloud Tank Top",
-            "author_name": "Priya S.",
-            "author_location": "Mumbai",
-            "verified": true
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "Finally leggings that don't slide down mid-squat! The Cloud Stride Pants are my absolute favourite. The fabric is buttery soft and the flared cut is so stylish. I get compliments every time I wear them!",
-            "product_name": "Cloud Stride Pants",
-            "author_name": "Anjali M.",
-            "author_location": "Bangalore",
-            "verified": true
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "As a fitness trainer, I need gear that performs. Basicplz delivers every single time. The sports bra has incredible support for high-intensity classes and holds its shape wash after wash.",
-            "product_name": "Sports Bra",
-            "author_name": "Neha R.",
-            "author_location": "Delhi",
-            "verified": true
-          }
-        },
-        "review_4": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "The Cloud Sports Jacket is EVERYTHING. Lightweight, stylish, perfect for outdoor runs on chilly mornings. It pairs with everything and the quality is way better than what I expected at this price point.",
-            "product_name": "Cloud Sports Jacket",
-            "author_name": "Riya K.",
-            "author_location": "Pune",
-            "verified": true
-          }
-        },
-        "review_5": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "I was skeptical ordering online but Basicplz size guide is spot on! The Limitless Pants fit my curves perfectly. No more compromising between comfort and style. These are my everyday gym staple now.",
-            "product_name": "Limitless Pant",
-            "author_name": "Deepa T.",
-            "author_location": "Chennai",
-            "verified": true
-          }
-        },
-        "review_6": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "The Core Compression Top is incredible for yoga and pilates. It stays in place through every pose, the compression is just right — not too tight, not too loose. Plus it looks amazing for casual wear too!",
-            "product_name": "Core Compression Top",
-            "author_name": "Kavya P.",
-            "author_location": "Hyderabad",
-            "verified": true
-          }
-        },
-        "review_7": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "Ordered 3 pieces and they all arrived super fast, packaged beautifully. The quality is premium and sizing is true to Indian body proportions — not like those international brands where nothing fits right.",
-            "product_name": "Multiple Items",
-            "author_name": "Shreya G.",
-            "author_location": "Kolkata",
-            "verified": true
-          }
-        },
-        "review_8": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "I'm a working mom with very little time for shopping. Basicplz makes it so easy — the size guide works perfectly, delivery is fast and returns are genuinely hassle-free. My go-to brand for all activewear.",
-            "product_name": "Cloud Tank Top",
-            "author_name": "Meera J.",
-            "author_location": "Ahmedabad",
-            "verified": true
-          }
-        },
-        "review_9": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "The fabric quality is unmatched. After 50+ washes, my Basicplz pieces still look brand new. No pilling, no fading, no shape loss. Worth every rupee. I've already recommended to all my gym friends!",
-            "product_name": "Yoga Pants",
-            "author_name": "Pooja V.",
-            "author_location": "Jaipur",
-            "verified": true
-          }
-        },
-        "review_10": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "review_text": "Basicplz is genuinely the best Indian activewear brand. They understand our body type, our climate, and our lifestyle. The customer support is also amazing — they helped me exchange size without any fuss!",
-            "product_name": "Basicplz Collection",
-            "author_name": "Sunita K.",
-            "author_location": "Noida",
-            "verified": true
-          }
-        }
-      },
-      "block_order": [
-        "review_1",
-        "review_2",
-        "review_3",
-        "review_4",
-        "review_5",
-        "review_6",
-        "review_7",
-        "review_8",
-        "review_9",
-        "review_10"
-      ],
-      "settings": {
-        "container": "container",
-        "color_scheme": "",
-        "text_alignment": "text-center",
-        "show_eyebrow": true,
-        "eyebrow": "Customer Reviews",
-        "heading": "What Our Customers Say",
-        "subheading": "Real women. Real reviews. Real comfort.",
-        "show_stats_bar": true,
-        "layout": "carousel",
-        "columns_desktop": 3,
-        "autoplay": true,
-        "autoplay_speed": 4,
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "reset_spacing": false
-      }
     }
   },
   "order": [
@@ -1593,13 +1468,12 @@
     "lookbook_REhNwB",
     "banner_image_mXzjML",
     "image_with_text_sport_EKD7n4",
-    "sport_usage_scenarios_fbCF6D",
     "banner_with_text_MHEfCt",
+    "sport_usage_scenarios_fbCF6D",
     "counter_ENzqVc",
-    "bpz_testimonials_home",
-    "1776255035a5a44ae8",
     "blog_posts_gEQLXT",
     "instagram_shop_jygw9E",
+    "product_testimonials_64i6j9",
     "1775503173641a051d",
     "divider_EtJJay",
     "icon_box_a94hU4",
