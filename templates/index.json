@@ -731,6 +731,7 @@
       "block_order": [
         "image_banner_EUeGDt"
       ],
+      "disabled": true,
       "name": "t:sections.banner-image.name",
       "settings": {
         "heading": "",
@@ -863,7 +864,7 @@
         "banner_width": "col-md-6",
         "column_gap": 30,
         "hover_effect": "zoom",
-        "padding_top": 0,
+        "padding_top": 43,
         "padding_bottom": 0,
         "reset_spacing": false
       }
@@ -1264,8 +1265,8 @@
         "show_arrow": true,
         "reveal_on_scroll": false,
         "carousel_pagination": "carousel_none",
-        "padding_top": 0,
-        "padding_bottom": 0,
+        "padding_top": 48,
+        "padding_bottom": 34,
         "reset_spacing": false
       }
     },
