@@ -180,7 +180,7 @@
             <div class="aplus-split {% if block.settings.layout == 'right' %}reverse{% endif %}">
               <div class="aplus-split-image">
                 {%- if block.settings.image != blank -%}
-                  <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.heading }}" loading="lazy">
+                  <img src="{{ block.settings.image | image_url: width: 2000 }}" alt="{{ block.settings.heading }}" loading="lazy">
                 {%- else -%}
                   {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
                 {%- endif -%}

@@ -51,10 +51,12 @@
     transform: translateY(-5px);
   }
   .sport-usage-{{ section.id }} .su-icon-box {
-    width: 80px;
-    height: 80px;
+    width: {% if st.original_image_size %}auto{% else %}{{ st.icon_box_size }}px{% endif %};
+    height: {% if st.original_image_size %}auto{% else %}{{ st.icon_box_size }}px{% endif %};
+    {% unless st.remove_circle_background %}
     background: rgba(0,0,0,0.06);
     border-radius: 50%;
+    {% endunless %}
     {% if item_align == 'text-center' %}
       margin: 0 auto 20px;
     {% elsif item_align == 'text-right' %}
@@ -65,11 +67,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
   }
-  .sport-usage-{{ section.id }} .su-icon-box svg,
+  .sport-usage-{{ section.id }} .su-icon-box svg {
+    width: {{ st.icon_img_size }}px;
+    height: {{ st.icon_img_size }}px;
+  }
   .sport-usage-{{ section.id }} .su-icon-box img {
-    width: 40px;
-    height: 40px;
+    width: {% if st.original_image_size %}auto{% else %}{{ st.icon_img_size }}px{% endif %};
+    height: auto;
+    max-width: 100%;
     object-fit: contain;
   }
   .sport-usage-{{ section.id }} .su-item-title {
@@ -139,7 +146,7 @@
         <div class="su-item" {{ block.shopify_attributes }}>
           <div class="su-icon-box">
             {%- if block.settings.icon_image != blank -%}
-              <img src="{{ block.settings.icon_image | image_url: width: 80 }}" alt="{{ block.settings.title }}" width="40" height="40" loading="lazy">
+              <img src="{{ block.settings.icon_image | image_url: width: 800 }}" alt="{{ block.settings.title }}" width="40" height="40" loading="lazy">
             {%- elsif block.settings.icon_svg != blank -%}
               {{ block.settings.icon_svg }}
             {%- else -%}
@@ -251,6 +258,42 @@
       "step": 5,
       "label": "Gap between items",
       "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Icon/Image Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "original_image_size",
+      "label": "Use Original Image Size",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_circle_background",
+      "label": "Remove Circle Background",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "icon_box_size",
+      "min": 40,
+      "max": 200,
+      "step": 5,
+      "label": "Circle/Container Size",
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_img_size",
+      "min": 20,
+      "max": 180,
+      "step": 2,
+      "label": "Icon/Image Size",
+      "default": 40,
       "unit": "px"
     },
     {
