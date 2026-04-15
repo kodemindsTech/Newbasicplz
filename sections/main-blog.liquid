@@ -102,7 +102,8 @@
                       custom_ratio: custom_ratio,
                       hover_effect: hover_effect,
                       column_gap: column_gap,
-                      layout: layout
+                      layout: layout,
+                      show_image: st.post_show_image
                     -%}
                   {%- endfor -%}
                 </div>
@@ -300,6 +301,12 @@
           "label": "t:sections.main-blog.settings.hover_effect.options__3.label"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "post_show_image",
+      "label": "Show featured image",
+      "default": true
     },
     {
       "type": "checkbox",

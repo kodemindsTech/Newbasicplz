@@ -19,6 +19,9 @@
   endif
   assign layout = layout
   assign column_gap = column_gap
+  if show_image == null
+    assign show_image = true
+  endif
 -%}
 
 <div
@@ -27,6 +30,7 @@
     style="--bs-gutter-x: {{ column_gap }}px;"
   {% endif %}
 >
+  {%- if show_image -%}
   <div class="relative">
     <div class="bls__blog-posts-image hover-effect hover-{{ hover_effect }} {% if settings.image_style != blank and section.settings.column_gap != 0 and section.settings.container != "full-width" %} radius {% endif %}">
       <a href="{{ article.url }}">
@@ -44,6 +48,7 @@
       {%- endif -%}
     </div>
   </div>
+  {%- endif -%}
   <div class="blos__blog-posts-info {% if post_content_center %} post-content-center {% endif %} relative">
     {%- if show_date or show_author -%}
       <div class="bls__blog-posts-bottom d-flex flex-wrap align-items-center">
