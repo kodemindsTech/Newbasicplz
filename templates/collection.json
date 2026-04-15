@@ -25,14 +25,13 @@
       "settings": {
         "container": "container-fluid",
         "color_scheme": "default-color-scheme",
-        "show_banner": true,
+        "show_banner": false,
         "use_collection_image": false,
-        "image": "shopify://shop_images/use-backage-image-add-and-also-in-square.png",
         "min_height": 200,
         "parallax": false,
         "show_overlay": true,
         "overlay": 10,
-        "design": "text-bellow-image",
+        "design": "text-overlay-image",
         "text_postion": "text-center"
       }
     },
