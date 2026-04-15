@@ -605,7 +605,7 @@
       "type": "basicplz-difference",
       "name": "The BPZ Difference",
       "settings": {
-        "container": "full-width",
+        "container": "container-fluid",
         "bg_color": "#ffffff",
         "padding_top": 80,
         "padding_bottom": 80
