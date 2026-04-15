@@ -9,6 +9,7 @@
   assign heading_border = st.heading_border
   assign img_position = st.img_position
   assign custom_column = st.custom_column
+  assign columns_mobile = st.columns_mobile | plus: 0
   assign icon_width = st.icon_width
   assign icon_spacing = st.icon_spacing
   assign ib_h_font_size = st.ib_h_font_size
@@ -37,12 +38,18 @@
   endif
 
   assign responsive_column = ''
-  if custom_column == 1
+  if columns_mobile == 1
     assign responsive_column = 'col-12'
+  else
+    assign responsive_column = 'col-6'
+  endif
+
+  if custom_column == 1
+    assign responsive_column = responsive_column | append: ' col-sm-12'
   elsif custom_column == 2 or custom_column == 4
-    assign responsive_column = 'col-sm-6'
+    assign responsive_column = responsive_column | append: ' col-sm-6'
   elsif custom_column == 3
-    assign responsive_column = 'col-sm-4'
+    assign responsive_column = responsive_column | append: ' col-sm-4'
   endif
 
   assign view_position = ''
@@ -329,12 +336,23 @@
     },
     {
       "type": "range",
-      "id": "custom_column",
-      "label": "t:sections.all.custom_column.column_row",
-      "min": 1,
-      "max": 4,
-      "step": 1,
       "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns per row (Mobile)",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ]
     },
     {
       "type": "range",
