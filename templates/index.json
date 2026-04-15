@@ -1269,25 +1269,28 @@
         "testimonials_JYgkzC": {
           "type": "testimonials",
           "settings": {
+            "image": "shopify://shop_images/2_7effa2d3-a7a1-4733-be11-5ee11f4bef84.jpg",
             "description": "<p>Obsessed with the high-waist fit! It actually stays up during squats and the fabric is 100% squat-proof. No see-through at all! Finally a brand that gets Indian sizing right.</p>",
             "text_name": "Tanvi R.",
-            "product_item": ""
+            "product_item": "core-crop-top-black"
           }
         },
         "testimonials_M83akM": {
           "type": "testimonials",
           "settings": {
+            "image": "shopify://shop_images/2_de40ea5a-f170-4e42-ba7e-037844dcbcb0.jpg",
             "description": "<p>The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs. Best activewear investment I've made this year!</p>",
             "text_name": "Ishani M.",
-            "product_item": ""
+            "product_item": "cloud-stride-pants-flared-yoga-pants-for-women-2"
           }
         },
         "testimonials_JFyN4N": {
           "type": "testimonials",
           "settings": {
+            "image": "shopify://shop_images/6_b47ff7c4-5cba-4514-bdf8-7297c84d7342.jpg",
             "description": "<p>As a yoga instructor, I've tried every brand out there. Basicplz is the only one where the leggings don't roll down mid-flow. The 'India-Fit' is real - it flatters my curves tanpa sag.</p>",
             "text_name": "Kritika G.",
-            "product_item": ""
+            "product_item": "cloud-sports-jacket-black"
           }
         },
         "testimonials_3xdPYi": {
@@ -1297,6 +1300,15 @@
             "description": "<p>No chafe, no sag, and no see-through - they really mean it! The seams are so flat you don't even feel them. Extremely breathable for the humid weather in Pune. Best for long runs.</p>",
             "text_name": "Ananya S.",
             "product_item": "ascent-edge-pitch-blue-legging"
+          }
+        },
+        "testimonials_dijxg6": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/1_a31a4ad7-5a34-4dcd-ae22-2d959cba958a.jpg",
+            "description": "<p>Obsessed with the high-waist fit! It actually stays up during squats and the fabric is 100% squat-proof. No see-through at all! Finally a brand that gets Indian sizing right.</p>",
+            "text_name": "Tanvi R.",
+            "product_item": "limitless-womens-winter-pullover"
           }
         },
         "testimonials_XyR4ih": {
@@ -1321,6 +1333,7 @@
         "testimonials_M83akM",
         "testimonials_JFyN4N",
         "testimonials_3xdPYi",
+        "testimonials_dijxg6",
         "testimonials_XyR4ih",
         "testimonials_cbV8mb"
       ],
