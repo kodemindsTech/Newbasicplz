@@ -775,7 +775,7 @@
         "container": "container-fluid",
         "image": "shopify://shop_images/Mobile_size_jpg.jpg",
         "image_position": "left",
-        "content_bg_color": "#e5e5e5",
+        "content_bg_color": "#93e8f1",
         "content_text_color": "#111111",
         "heading": "Move Freely. Live Boldly.",
         "text": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>"
