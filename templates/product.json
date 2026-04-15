@@ -534,6 +534,7 @@
         "text_3mqi9Y",
         "buttons_iRH7xW"
       ],
+      "disabled": true,
       "name": "t:sections.banner-with-text.name",
       "settings": {
         "container": "strecth-width",
