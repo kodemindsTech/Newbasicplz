@@ -342,62 +342,77 @@
         "reset_spacing": false
       }
     },
-    "banner_image_mXzjML": {
-      "type": "banner-image",
+    "shopable_video_4yVjtz": {
+      "type": "shopable-video",
       "blocks": {
-        "image_banner_EUeGDt": {
-          "type": "image_banner",
+        "video_DGUtHg": {
+          "type": "video",
           "settings": {
-            "banner_width": "12",
-            "banner_type": "image",
-            "image": "shopify://shop_images/workout_ot_workday_blog_banner-01_d5d3a693-bc8a-47da-8434-3d08315a40d3.png",
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "link": "",
-            "open_link": "_blank",
-            "content_banner_horizontal": "Bottom",
-            "subtext": "",
-            "title": "",
-            "content": "",
-            "btn_content": "",
-            "button_type": "primary"
+            "video_local": "shopify://files/videos/SaveGram.App_AQPDdzvLHrRSLqs1TDG9yy-WgJevqToFQHag0qvc6_IcE7-iTqhixA79Ek26uuVqEhoN8mjARCOtHRmFQjkXQYNRlkBOL6r5mdWB4WQ.mp4",
+            "product_item": "limitless-pant-brown-womens-winter-track-pants"
+          }
+        },
+        "video_nTyyhP": {
+          "type": "video",
+          "settings": {
+            "video_local": "shopify://files/videos/SaveGram.App_AQMGGE1kiRyfMaIUVuxdSbSObzp9yynKD1z55G_R3exdkQk8Ht8r-ZbkxUtjXFyvNhalfztjEWeQxXSG13Hv8Yklr6RDqZiKEpXCtEw (2).mp4",
+            "product_item": "cloud-tank-2"
+          }
+        },
+        "video_aPJnxJ": {
+          "type": "video",
+          "settings": {
+            "video_local": "shopify://files/videos/SaveGram.App_AQPXqUe5SGqNU4SHPyIkNwno5HnmqCEZNUqVlLECmUsZu82CQ5Nn6d_1RgN-RJwofyKAn2zQdh0xQQ3Cr5ucq01XUwT93QtbFwyIjDA.mp4",
+            "product_item": "cloud-sports-jacket-black"
+          }
+        },
+        "video_YtTHWC": {
+          "type": "video",
+          "settings": {
+            "video_local": "shopify://files/videos/SaveGram.App_AQNIqb7PPjZ_HD4aUVpRR5cTcj9q97iMJ-z5U0dykGSl6eaPNzO0s8sbv6NU_BI0c1wD9SvPxaBDzyVNHdYpoD_Bge3gjDonR6rKRy4 (1).mp4",
+            "product_item": "soft-focus-pant-for-women"
+          }
+        },
+        "video_m6qGkC": {
+          "type": "video",
+          "settings": {
+            "video_local": "shopify://files/videos/SaveGram.App_AQNpjInC8Fw1QtQHLJvpLAB9S1P3owsQBkC2z6Y_2RnQVOWEcU9lsUzNN7Q5OSTYbiNlGny5HXGOQwVvs_N5YwUOHZIyXngJBCDFwKw (1).mp4",
+            "product_item": "flow-fit-womens-sports-t-shirt"
+          }
+        },
+        "video_cgyznp": {
+          "type": "video",
+          "settings": {
+            "video_local": "shopify://files/videos/SaveGram.App_AQNKg4tausKRL9KN8B_sR7jN1mGRyS0G0dEcE_xTiKX7rnxqZQpHA7LlNRzWbp-FQoEVFCVedG9_y2sTz0zpi8mw.mp4",
+            "product_item": "cloud-sports-jacket-black"
           }
         }
       },
       "block_order": [
-        "image_banner_EUeGDt"
+        "video_DGUtHg",
+        "video_nTyyhP",
+        "video_aPJnxJ",
+        "video_YtTHWC",
+        "video_m6qGkC",
+        "video_cgyznp"
       ],
-      "name": "t:sections.banner-image.name",
+      "name": "t:sections.shopable-video.name",
       "settings": {
         "heading": "",
         "heading_border": false,
         "description": "",
         "text_alignment": "text-center",
-        "container": "full-width",
+        "container": "strecth-width",
         "color_scheme": "",
-        "show_box_background": false,
-        "color_background": "",
-        "bg_overlay": 100,
+        "section_type": "carousel",
+        "custom_column": 4,
         "column_gap": 30,
-        "layout_on_mobile": false,
-        "design_banner": "text-overlay-image",
-        "text_align": "text-left",
-        "hover_effect": "zoom",
-        "h_font_size": 36,
-        "h_font_weight": "default",
-        "h_spacing": 10,
-        "sub_font_size": 18,
-        "sub_font_weight": "default",
-        "sub_spacing": 10,
-        "des_font_size": 16,
-        "des_font_weight": "default",
-        "des_spacing": 30,
-        "button_font_size": 16,
-        "button_font_weight": "default",
-        "button_spacing": 0,
-        "image_behavior": "none",
-        "text_position": "top",
-        "content_on_mobile": false,
-        "reset_color_mb": false,
+        "aspect_ratio": "custom_aspect_ratio",
+        "custom_ratio": "3:5",
+        "carousel_autoplay": true,
+        "carousel_loop": false,
+        "carousel_arrows": true,
+        "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
@@ -621,82 +636,6 @@
         "reset_spacing": false
       }
     },
-    "shopable_video_4yVjtz": {
-      "type": "shopable-video",
-      "blocks": {
-        "video_DGUtHg": {
-          "type": "video",
-          "settings": {
-            "video_local": "shopify://files/videos/SaveGram.App_AQPDdzvLHrRSLqs1TDG9yy-WgJevqToFQHag0qvc6_IcE7-iTqhixA79Ek26uuVqEhoN8mjARCOtHRmFQjkXQYNRlkBOL6r5mdWB4WQ.mp4",
-            "product_item": "limitless-pant-brown-womens-winter-track-pants"
-          }
-        },
-        "video_nTyyhP": {
-          "type": "video",
-          "settings": {
-            "video_local": "shopify://files/videos/SaveGram.App_AQMGGE1kiRyfMaIUVuxdSbSObzp9yynKD1z55G_R3exdkQk8Ht8r-ZbkxUtjXFyvNhalfztjEWeQxXSG13Hv8Yklr6RDqZiKEpXCtEw (2).mp4",
-            "product_item": "cloud-tank-2"
-          }
-        },
-        "video_aPJnxJ": {
-          "type": "video",
-          "settings": {
-            "video_local": "shopify://files/videos/SaveGram.App_AQPXqUe5SGqNU4SHPyIkNwno5HnmqCEZNUqVlLECmUsZu82CQ5Nn6d_1RgN-RJwofyKAn2zQdh0xQQ3Cr5ucq01XUwT93QtbFwyIjDA.mp4",
-            "product_item": "cloud-sports-jacket-black"
-          }
-        },
-        "video_YtTHWC": {
-          "type": "video",
-          "settings": {
-            "video_local": "shopify://files/videos/SaveGram.App_AQNIqb7PPjZ_HD4aUVpRR5cTcj9q97iMJ-z5U0dykGSl6eaPNzO0s8sbv6NU_BI0c1wD9SvPxaBDzyVNHdYpoD_Bge3gjDonR6rKRy4 (1).mp4",
-            "product_item": "soft-focus-pant-for-women"
-          }
-        },
-        "video_m6qGkC": {
-          "type": "video",
-          "settings": {
-            "video_local": "shopify://files/videos/SaveGram.App_AQNpjInC8Fw1QtQHLJvpLAB9S1P3owsQBkC2z6Y_2RnQVOWEcU9lsUzNN7Q5OSTYbiNlGny5HXGOQwVvs_N5YwUOHZIyXngJBCDFwKw (1).mp4",
-            "product_item": "flow-fit-womens-sports-t-shirt"
-          }
-        },
-        "video_cgyznp": {
-          "type": "video",
-          "settings": {
-            "video_local": "shopify://files/videos/SaveGram.App_AQNKg4tausKRL9KN8B_sR7jN1mGRyS0G0dEcE_xTiKX7rnxqZQpHA7LlNRzWbp-FQoEVFCVedG9_y2sTz0zpi8mw.mp4",
-            "product_item": "cloud-sports-jacket-black"
-          }
-        }
-      },
-      "block_order": [
-        "video_DGUtHg",
-        "video_nTyyhP",
-        "video_aPJnxJ",
-        "video_YtTHWC",
-        "video_m6qGkC",
-        "video_cgyznp"
-      ],
-      "name": "t:sections.shopable-video.name",
-      "settings": {
-        "heading": "",
-        "heading_border": false,
-        "description": "",
-        "text_alignment": "text-center",
-        "container": "strecth-width",
-        "color_scheme": "",
-        "section_type": "carousel",
-        "custom_column": 4,
-        "column_gap": 30,
-        "aspect_ratio": "custom_aspect_ratio",
-        "custom_ratio": "3:5",
-        "carousel_autoplay": true,
-        "carousel_loop": false,
-        "carousel_arrows": true,
-        "carousel_pagination": "carousel_none",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": false
-      }
-    },
     "lookbook_REhNwB": {
       "type": "lookbook",
       "blocks": {
@@ -763,6 +702,67 @@
         "loop": false,
         "show_arrow": false,
         "carousel_pagination": "carousel_none",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "banner_image_mXzjML": {
+      "type": "banner-image",
+      "blocks": {
+        "image_banner_EUeGDt": {
+          "type": "image_banner",
+          "settings": {
+            "banner_width": "12",
+            "banner_type": "image",
+            "image": "shopify://shop_images/workout_ot_workday_blog_banner-01_d5d3a693-bc8a-47da-8434-3d08315a40d3.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "link": "",
+            "open_link": "_blank",
+            "content_banner_horizontal": "Bottom",
+            "subtext": "",
+            "title": "",
+            "content": "",
+            "btn_content": "",
+            "button_type": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "image_banner_EUeGDt"
+      ],
+      "name": "t:sections.banner-image.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "full-width",
+        "color_scheme": "",
+        "show_box_background": false,
+        "color_background": "",
+        "bg_overlay": 100,
+        "column_gap": 30,
+        "layout_on_mobile": false,
+        "design_banner": "text-overlay-image",
+        "text_align": "text-left",
+        "hover_effect": "zoom",
+        "h_font_size": 36,
+        "h_font_weight": "default",
+        "h_spacing": 10,
+        "sub_font_size": 18,
+        "sub_font_weight": "default",
+        "sub_spacing": 10,
+        "des_font_size": 16,
+        "des_font_weight": "default",
+        "des_spacing": 30,
+        "button_font_size": 16,
+        "button_font_weight": "default",
+        "button_spacing": 0,
+        "image_behavior": "none",
+        "text_position": "top",
+        "content_on_mobile": false,
+        "reset_color_mb": false,
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
@@ -910,6 +910,55 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
+      }
+    },
+    "1776255035a5a44ae8": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_reviews_grid_widget_tqcGNW": {
+          "type": "shopify://apps/judge-me-reviews/blocks/reviews_grid_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": true,
+            "review_selection": "all",
+            "products": [
+              "ascent-edge-pitch-blue-legging",
+              "momentum-pitch-blue-womens-gym-shorts",
+              "ascent-edge-shorts-air-force",
+              "camflex-sand-grey-tank-top",
+              "cloud-bra-black",
+              "cloud-sports-jacket-black",
+              "cloud-stride-pants-flared-yoga-pants-for-women-2",
+              "cloud-stride-ash-green-tee",
+              "core-compression-full-sleeve-black-gym-top",
+              "cloud-tank-2"
+            ],
+            "show_media_only": true,
+            "display_order": "most_recent",
+            "columns_desktop": 3,
+            "rows_desktop": 3,
+            "columns_mobile": "2",
+            "rows_mobile": 6,
+            "show_stars": true,
+            "show_reviewer_name": true,
+            "show_review_title_on_hover_desktop": true,
+            "max_width": 1100,
+            "corner_styling": "soft",
+            "card_spacing": "medium",
+            "header_text_color": "#000000",
+            "star_and_reviewer_name_color": "#F9F9F9",
+            "drop_shadow_color": "#000000",
+            "overlay_and_background_color": "#000000",
+            "content_color": "#F9F9F9",
+            "header_text": "From our customers",
+            "show_average_rating": true
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_reviews_grid_widget_tqcGNW"
+      ],
+      "settings": {
+        "container": "container"
       }
     },
     "blog_posts_gEQLXT": {
@@ -1323,6 +1372,7 @@
     "banner_image_mXzjML",
     "banner_with_text_MHEfCt",
     "counter_ENzqVc",
+    "1776255035a5a44ae8",
     "blog_posts_gEQLXT",
     "instagram_shop_jygw9E",
     "1775503173641a051d",
