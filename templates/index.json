@@ -1263,6 +1263,103 @@
         "reset_spacing": false
       }
     },
+    "basicplz_testimonials_9gqP9q": {
+      "type": "basicplz-testimonials",
+      "blocks": {
+        "review_xEjkNw": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Obsessed with the high-waist fit! It actually stays up during squats and the fabric is 100% squat-proof. No see-through at all! Finally a brand that gets Indian sizing right. Highly recommend the Cloud Stride leggings.",
+            "product_name": "Cloud Stride Leggings",
+            "author_name": "Tanvi R.",
+            "author_location": "Bangalore",
+            "verified": true
+          }
+        },
+        "review_mGQJh8": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs. Best activewear investment I've made this year!",
+            "product_name": "Cloud Stride Flared",
+            "author_name": "Ishani M.",
+            "author_location": "Mumbai",
+            "verified": true
+          }
+        },
+        "review_tmpGdc": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "As a yoga instructor, I've tried every brand out there. Basicplz is the only one where the leggings don't roll down mid-flow. The 'India-Fit' is real - it flatters my curves without any sag.",
+            "product_name": "Limitless Leggings",
+            "author_name": "Kritika G.",
+            "author_location": "Delhi",
+            "verified": true
+          }
+        },
+        "review_CHQwfm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "No chafe, no sag, and no see-through - they really mean it! The seams are so flat you don't even feel them. Extremely breathable for the humid weather in Pune. Best for long runs.",
+            "product_name": "Core Compression Top",
+            "author_name": "Ananya S.",
+            "author_location": "Pune",
+            "verified": true
+          }
+        },
+        "review_9Dc8Bc": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I was skeptical about the 'India-Fit' but it's a game changer. No more long bunching at the ankles or tight waistbands that dig in. The quality is at par with global premium brands at half the price.",
+            "product_name": "Cloud Stride Leggings",
+            "author_name": "Simran K.",
+            "author_location": "Chandigarh",
+            "verified": true
+          }
+        },
+        "review_KVGYbP": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The sports bra provides incredible support for high-impact training. I've washed mine 20+ times and it still feels brand new. No pilling, no fading. Basicplz is now my go-to for all gym sets.",
+            "product_name": "High-Impact Bra",
+            "author_name": "Mehak P.",
+            "author_location": "Hyderabad",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_xEjkNw",
+        "review_mGQJh8",
+        "review_tmpGdc",
+        "review_CHQwfm",
+        "review_9Dc8Bc",
+        "review_KVGYbP"
+      ],
+      "name": "BPZ Premium Reviews",
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "text_alignment": "text-center",
+        "show_eyebrow": true,
+        "eyebrow": "Customer Reviews",
+        "heading": "What Our Customers Say",
+        "subheading": "Real women. Real reviews. Real comfort.",
+        "show_stats_bar": true,
+        "layout": "carousel",
+        "columns_desktop": 3,
+        "autoplay": true,
+        "autoplay_speed": 4,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "reset_spacing": false
+      }
+    },
     "product_testimonials_64i6j9": {
       "type": "product-testimonials",
       "blocks": {
@@ -1557,6 +1654,7 @@
     "counter_ENzqVc",
     "blog_posts_gEQLXT",
     "instagram_shop_jygw9E",
+    "basicplz_testimonials_9gqP9q",
     "product_testimonials_64i6j9",
     "1775503173641a051d",
     "divider_EtJJay",

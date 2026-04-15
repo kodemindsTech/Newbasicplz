@@ -20,201 +20,156 @@
   /* ── BPZ Testimonials Core ── */
   .bpz-testi-{{ section.id }} {
     padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
-    background-color: var(--color-background);
   }
   .bpz-testi-{{ section.id }} .bpz-testi-header {
     text-align: {{ text_align | replace: 'text-', '' }};
-    margin-bottom: 60px;
+    margin-bottom: 52px;
   }
   .bpz-testi-{{ section.id }} .bpz-testi-eyebrow {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: #888;
-    margin-bottom: 15px;
+    opacity: 0.6;
+    margin-bottom: 14px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-eyebrow::before,
+  .bpz-testi-{{ section.id }} .bpz-testi-eyebrow::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
   }
   .bpz-testi-{{ section.id }} .bpz-testi-heading {
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -1px;
-    margin-bottom: 15px;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin: 0 0 12px;
   }
   .bpz-testi-{{ section.id }} .bpz-testi-sub {
-    font-size: 17px;
-    color: #666;
-    max-width: 600px;
+    font-size: 16px;
+    opacity: 0.65;
+    max-width: 520px;
     {% if text_align == 'text-center' %}margin: 0 auto;{% endif %}
-  }
-
-  /* ── Stats Bar (More Elegant) ── */
-  .bpz-testi-{{ section.id }} .bpz-stats-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    background: #fdfdfd;
-    border: 1px solid #f1f1f1;
-    border-radius: 24px;
-    padding: 35px 50px;
-    margin-bottom: 60px;
-  }
-  .bpz-testi-{{ section.id }} .bpz-stat-item {
-    text-align: center;
-  }
-  .bpz-testi-{{ section.id }} .bpz-stat-number {
-    font-size: 34px;
-    font-weight: 800;
-    color: #111;
-    line-height: 1;
-    margin-bottom: 5px;
-  }
-  .bpz-testi-{{ section.id }} .bpz-stat-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: #888;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-  .bpz-testi-{{ section.id }} .bpz-stat-divider {
-    width: 1px;
-    height: 45px;
-    background: #e5e5e5;
-  }
-  .bpz-testi-{{ section.id }} .bpz-overall-stars {
-    display: flex;
-    gap: 4px;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  .bpz-testi-{{ section.id }} .bpz-overall-stars svg {
-    width: 16px;
-    height: 16px;
-    fill: #111;
   }
 
   /* ── Cards ── */
   .bpz-testi-{{ section.id }} .bpz-testi-card {
-    background: #fff;
-    border: 1px solid #f1f1f1;
-    border-radius: 24px;
-    padding: 40px;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    background: var(--color-background, #fff);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
     height: 100%;
     display: flex;
     flex-direction: column;
-    position: relative;
   }
   .bpz-testi-{{ section.id }} .bpz-testi-card:hover {
-    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
-    transform: translateY(-5px);
-    border-color: #eee;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.10);
+    transform: translateY(-4px);
   }
 
   /* Stars */
   .bpz-testi-{{ section.id }} .bpz-stars {
     display: flex;
-    gap: 4px;
-    margin-bottom: 20px;
+    gap: 3px;
+    margin-bottom: 16px;
   }
   .bpz-testi-{{ section.id }} .bpz-stars svg {
-    width: 15px;
-    height: 15px;
-    fill: #111;
+    width: 18px;
+    height: 18px;
+    fill: #F5A623;
   }
 
   /* Quote mark */
   .bpz-testi-{{ section.id }} .bpz-quote-icon {
-    position: absolute;
-    top: 35px;
-    right: 40px;
-    font-size: 80px;
-    line-height: 1;
-    font-family: serif;
-    color: #f5f5f5;
-    z-index: 1;
-    pointer-events: none;
+    font-size: 60px;
+    line-height: 0.6;
+    font-family: Georgia, serif;
+    color: #F5A623;
+    font-weight: 900;
+    margin-bottom: 12px;
+    display: block;
   }
 
   /* Review text */
   .bpz-testi-{{ section.id }} .bpz-review-text {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #333;
-    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: 0.85;
     flex: 1;
-    margin-bottom: 30px;
-    position: relative;
-    z-index: 2;
+    margin-bottom: 24px;
   }
 
   /* Product tag */
   .bpz-testi-{{ section.id }} .bpz-review-product {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 10px;
-    font-weight: 700;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
-    background: #f8f8f8;
-    color: #666;
-    border-radius: 100px;
-    padding: 6px 14px;
-    margin-bottom: 25px;
-    width: fit-content;
+    background: rgba(245,166,35,0.12);
+    color: #b87d05;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
   }
 
   /* Author */
   .bpz-testi-{{ section.id }} .bpz-testi-author {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding-top: 25px;
-    border-top: 1px solid #f5f5f5;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.06);
     margin-top: auto;
   }
   .bpz-testi-{{ section.id }} .bpz-author-avatar {
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: #f5f5f5;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
-    font-weight: 600;
-    color: #111;
+    font-weight: 800;
+    color: #fff;
     flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
   .bpz-testi-{{ section.id }} .bpz-author-name {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    color: #111;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .bpz-testi-{{ section.id }} .bpz-author-meta {
     font-size: 12px;
-    color: #888;
+    opacity: 0.55;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .bpz-testi-{{ section.id }} .bpz-verified {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    color: #111;
-    font-weight: 700;
+    gap: 3px;
+    color: #22c55e;
+    font-weight: 600;
     font-size: 11px;
   }
   .bpz-testi-{{ section.id }} .bpz-verified svg {
-    width: 14px;
-    height: 14px;
-    fill: #111;
+    width: 12px;
+    height: 12px;
+    fill: #22c55e;
   }
 
   /* ── GRID LAYOUT ── */
