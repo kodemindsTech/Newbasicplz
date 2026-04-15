@@ -1,0 +1,342 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+  assign color_scheme = st.color_scheme
+
+  assign reset_spacing = ''
+  if st.reset_spacing
+    assign reset_spacing = ' remove_spacing'
+  endif
+-%}
+
+<style>
+  .bpz-aplus-{{ section.id }} {
+    padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
+  }
+
+  .bpz-aplus-{{ section.id }} .aplus-module {
+    margin-bottom: 60px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-module:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Module: Icon Row ── */
+  .bpz-aplus-{{ section.id }} .aplus-icons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-icon-circle {
+    width: clamp(100px, 15vw, 160px);
+    height: clamp(100px, 15vw, 160px);
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    transition: transform 0.3s ease;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-icon-circle:hover {
+    transform: scale(1.05);
+  }
+  .bpz-aplus-{{ section.id }} .aplus-icon-svg {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-icon-label {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    max-width: 90px;
+  }
+
+  /* ── Module: Split Feature ── */
+  .bpz-aplus-{{ section.id }} .aplus-split {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-split.reverse {
+    flex-direction: row-reverse;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-split-image {
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-split-image img {
+    width: 100%;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-split-content {
+    flex: 1;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-split-heading {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-split-text {
+    font-size: 16px;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  /* ── Module: Tech Specs ── */
+  .bpz-aplus-{{ section.id }} .aplus-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    background: rgba(0,0,0,0.03);
+    padding: 40px;
+    border-radius: 24px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-tech-item h4 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-tech-item p {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  @media (max-width: 991px) {
+    .bpz-aplus-{{ section.id }} .aplus-icons-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+    .bpz-aplus-{{ section.id }} .aplus-split {
+      flex-direction: column !important;
+      gap: 30px;
+    }
+    .bpz-aplus-{{ section.id }} .aplus-tech-grid {
+      grid-template-columns: 1fr;
+      padding: 30px;
+    }
+  }
+</style>
+
+<div class="bpz-aplus-{{ section.id }} color-{{ color_scheme }} gradient{{ reset_spacing }}">
+  <div class="{{ container }}">
+    
+    {%- for block in section.blocks -%}
+      <div class="aplus-module module-{{ block.type }}" {{ block.shopify_attributes }}>
+        
+        {%- case block.type -%}
+          
+          {%- when 'icon_row' -%}
+            <div class="aplus-icons-grid">
+              {%- for i in (1..4) -%}
+                {%- capture icon_key -%}icon_{{ i }}{%- endcapture -%}
+                {%- capture label_key -%}label_{{ i }}{%- endcapture -%}
+                {%- capture svg_key -%}svg_{{ i }}{%- endcapture -%}
+                
+                {%- if block.settings[label_key] != blank -%}
+                  <div class="aplus-icon-item">
+                    <div class="aplus-icon-circle">
+                      {%- if block.settings[svg_key] != blank -%}
+                        <div class="aplus-icon-svg">{{ block.settings[svg_key] }}</div>
+                      {%- endif -%}
+                      <div class="aplus-icon-label">{{ block.settings[label_key] }}</div>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+          {%- when 'split_feature' -%}
+            <div class="aplus-split {% if block.settings.layout == 'right' %}reverse{% endif %}">
+              <div class="aplus-split-image">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.heading }}" loading="lazy">
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="aplus-split-content">
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="aplus-split-heading">{{ block.settings.heading }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="aplus-split-text">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+
+          {%- when 'tech_specs' -%}
+            <div class="aplus-tech-grid">
+              {%- for i in (1..6) -%}
+                {%- capture spec_label -%}label_{{ i }}{%- endcapture -%}
+                {%- capture spec_value -%}value_{{ i }}{%- endcapture -%}
+                {%- if block.settings[spec_label] != blank -%}
+                  <div class="aplus-tech-item">
+                    <h4>{{ block.settings[spec_label] }}</h4>
+                    <p>{{ block.settings[spec_value] }}</p>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+          {%- when 'banner' -%}
+            <div class="aplus-banner" style="border-radius: 24px; overflow: hidden; position: relative;">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 2000 }}" alt="Banner" style="width:100%; display:block;">
+                {%- if block.settings.heading != blank -%}
+                   <div style="position: absolute; bottom: 40px; left: 40px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+                      <h2 style="font-size: 40px; font-weight: 800; margin: 0;">{{ block.settings.heading }}</h2>
+                   </div>
+                {%- endif -%}
+              {%- else -%}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+        {%- endcase -%}
+
+      </div>
+    {%- endfor -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BPZ A+ Product Content",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Default" },
+        { "value": "container-fluid", "label": "Fluid" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color schema"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove default space",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_row",
+      "name": "Icon Features Row",
+      "limit": 2,
+      "settings": [
+        { "type": "header", "content": "Icon 1" },
+        { "type": "html", "id": "svg_1", "label": "SVG Icon", "default": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M12 18V6\"/><path d=\"M8 10l4-4 4 4\"/></svg>" },
+        { "type": "text", "id": "label_1", "label": "Label", "default": "Moisture Wicking" },
+        { "type": "header", "content": "Icon 2" },
+        { "type": "html", "id": "svg_2", "label": "SVG Icon", "default": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"/><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"/></svg>" },
+        { "type": "text", "id": "label_2", "label": "Label", "default": "Light Weight" },
+        { "type": "header", "content": "Icon 3" },
+        { "type": "html", "id": "svg_3", "label": "SVG Icon", "default": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M13 2L3 14h9l-1 8 10-12h-9l1-8z\"/></svg>" },
+        { "type": "text", "id": "label_3", "label": "Label", "default": "Antistatic" },
+        { "type": "header", "content": "Icon 4" },
+        { "type": "html", "id": "svg_4", "label": "SVG Icon", "default": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m15 11 4 4-4 4\"/><path d=\"m9 11-4 4 4 4\"/><path d=\"M5 15h14\"/><path d=\"m15 9-4-4-4 4\"/><path d=\"m15 21-4-4-4 4\"/><path d=\"M11 5v14\"/></svg>" },
+        { "type": "text", "id": "label_4", "label": "Label", "default": "4-Way Stretch" }
+      ]
+    },
+    {
+      "type": "split_feature",
+      "name": "Image & Text Split",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { 
+          "type": "select", "id": "layout", "label": "Image Position", "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Feature Heading" },
+        { "type": "richtext", "id": "text", "label": "Text content" }
+      ]
+    },
+    {
+      "type": "tech_specs",
+      "name": "Technical Specs Grid",
+      "settings": [
+        { "type": "text", "id": "label_1", "label": "Spec 1 Label", "default": "Fabric" },
+        { "type": "text", "id": "value_1", "label": "Spec 1 Value", "default": "80% Poly, 20% Spandex" },
+        { "type": "text", "id": "label_2", "label": "Spec 2 Label", "default": "Fit" },
+        { "type": "text", "id": "value_2", "label": "Spec 2 Value", "default": "Athletic / Tight" },
+        { "type": "text", "id": "label_3", "label": "Spec 3 Label", "default": "Weight" },
+        { "type": "text", "id": "value_3", "label": "Spec 3 Value", "default": "Ultra Lightweight" },
+        { "type": "text", "id": "label_4", "label": "Spec 4 Label", "default": "Best For" },
+        { "type": "text", "id": "value_4", "label": "Spec 4 Value", "default": "Yoga, Gym, Running" }
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "Full Width Banner",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Banner Image" },
+        { "type": "text", "id": "heading", "label": "Banner Heading" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BPZ A+ Product Content",
+      "blocks": [
+        { "type": "icon_row" },
+        { "type": "split_feature" },
+        { "type": "tech_specs" }
+      ]
+    }
+  ]
+}
+{% endschema %}
