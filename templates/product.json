@@ -394,6 +394,15 @@
             "title": "Description"
           }
         },
+        "custom_tab_qnBpzy": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Care Information",
+            "tab_content": "content",
+            "content": "<p>{{ product.metafields.custom.care_information | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
         "de7d437d-d088-49b0-9426-0e78b2a44fd7": {
           "type": "custom_tab",
           "settings": {
@@ -415,6 +424,7 @@
       },
       "block_order": [
         "5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5",
+        "custom_tab_qnBpzy",
         "de7d437d-d088-49b0-9426-0e78b2a44fd7",
         "cc1f49b6-1977-4f1f-9ab8-719556bd5832"
       ],
@@ -480,6 +490,117 @@
         "sidebar_layout": "left"
       }
     },
+    "banner_with_text_bDGj6d": {
+      "type": "banner-with-text",
+      "blocks": {
+        "heading_DzFBpm": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "heading_fs": 40,
+            "heading_fw": "default",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 10
+          }
+        },
+        "text_3mqi9Y": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>Engineered for performance and comfort, our activewear is designed to move with you. From high-intensity workouts to everyday wear, each piece combines breathable fabrics, supportive fits, and stylish designs to keep you confident and comfortable.<br/></p><p>{{ product.metafields.custom.product_highlights | metafield_text }}</p>",
+            "txt_fs": 16,
+            "txt_fw": "600",
+            "txt_tf": "uppercase",
+            "txt_mt": 31,
+            "txt_mb": 25
+          }
+        },
+        "buttons_iRH7xW": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "btn_content": "Button",
+            "button_type": "primary",
+            "button_link": "",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 15
+          }
+        }
+      },
+      "block_order": [
+        "heading_DzFBpm",
+        "text_3mqi9Y",
+        "buttons_iRH7xW"
+      ],
+      "disabled": true,
+      "name": "t:sections.banner-with-text.name",
+      "settings": {
+        "container": "strecth-width",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "banner_type": "video",
+        "image": "shopify://shop_images/1_7c082f53-4e76-4b4b-8598-c8740bf25b24.jpg",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_local": "{{ product.metafields.custom.video.value }}",
+        "link": "",
+        "open_link": "_blank",
+        "image_position": "left",
+        "bn_design": "text_column",
+        "text_align": "text-center",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_bg_color": "",
+        "background_gradient": "",
+        "content_width": 100,
+        "banner_height": "depend-image",
+        "height_dk": 800,
+        "height_tb": 600,
+        "height_mb": 360,
+        "height_full": false,
+        "content_box": "content_in_container",
+        "bg_opacity": 100,
+        "full_box": false,
+        "text_bellow_mobile": false,
+        "img_position": "left",
+        "banner_width": "col-md-6",
+        "column_gap": 30,
+        "hover_effect": "zoom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "basicplz_aplus_content_8FcpH8": {
+      "type": "basicplz-aplus-content",
+      "blocks": {
+        "tech_specs_ETw8qa": {
+          "type": "tech_specs",
+          "settings": {
+            "label_1": "Fabric",
+            "value_1": "80% Poly, 20% Spandex",
+            "label_2": "Fit",
+            "value_2": "Athletic / Tight",
+            "label_3": "Weight",
+            "value_3": "Ultra Lightweight",
+            "label_4": "Best For",
+            "value_4": "Yoga, Gym, Running"
+          }
+        }
+      },
+      "block_order": [
+        "tech_specs_ETw8qa"
+      ],
+      "name": "BPZ A+ Product Content",
+      "settings": {
+        "container": "full-width",
+        "color_scheme": "",
+        "padding_top": 16,
+        "padding_bottom": 12,
+        "reset_spacing": false
+      }
+    },
     "177545761579f33294": {
       "type": "_blocks",
       "blocks": {
@@ -527,84 +648,6 @@
         "ai_gen_block_c66e15e_qVWkNE"
       ],
       "settings": {}
-    },
-    "banner_with_text_bDGj6d": {
-      "type": "banner-with-text",
-      "blocks": {
-        "heading_DzFBpm": {
-          "type": "heading",
-          "settings": {
-            "title": "Heading",
-            "heading_fs": 40,
-            "heading_fw": "default",
-            "heading_tf": "unset",
-            "heading_mt": 0,
-            "heading_mb": 10
-          }
-        },
-        "text_3mqi9Y": {
-          "type": "text",
-          "settings": {
-            "txt_content": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review</p>",
-            "txt_fs": 16,
-            "txt_fw": "default",
-            "txt_tf": "unset",
-            "txt_mt": 0,
-            "txt_mb": 25
-          }
-        },
-        "buttons_iRH7xW": {
-          "type": "buttons",
-          "settings": {
-            "btn_content": "Button",
-            "button_type": "primary",
-            "button_link": "",
-            "button_target": false,
-            "b_mt": 0,
-            "b_mb": 15
-          }
-        }
-      },
-      "block_order": [
-        "heading_DzFBpm",
-        "text_3mqi9Y",
-        "buttons_iRH7xW"
-      ],
-      "name": "t:sections.banner-with-text.name",
-      "settings": {
-        "container": "container",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "banner_type": "image",
-        "image": "shopify://shop_images/1_7c082f53-4e76-4b4b-8598-c8740bf25b24.jpg",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "link": "",
-        "open_link": "_blank",
-        "image_position": "left",
-        "bn_design": "text_column",
-        "text_align": "text-center",
-        "text_horizontal_position": "left",
-        "text_position": "center",
-        "content_bg_color": "",
-        "background_gradient": "",
-        "content_width": 100,
-        "banner_height": "depend-image",
-        "height_dk": 800,
-        "height_tb": 600,
-        "height_mb": 360,
-        "height_full": false,
-        "content_box": "content_in_container",
-        "bg_opacity": 100,
-        "full_box": false,
-        "text_bellow_mobile": false,
-        "img_position": "left",
-        "banner_width": "col-md-6",
-        "column_gap": 30,
-        "hover_effect": "zoom",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": false
-      }
     },
     "banner_with_text_tyVFgm": {
       "type": "banner-with-text",
@@ -776,8 +819,9 @@
     "main",
     "information-tabs",
     "product-sidebar",
-    "177545761579f33294",
     "banner_with_text_bDGj6d",
+    "basicplz_aplus_content_8FcpH8",
+    "177545761579f33294",
     "banner_with_text_tyVFgm",
     "loox-product-reviews-app-section",
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
