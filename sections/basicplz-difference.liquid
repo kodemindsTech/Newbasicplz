@@ -1,0 +1,373 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+-%}
+
+<style>
+  .bpz-diff-{{ section.id }} {
+    padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
+    background-color: {{ st.bg_color | default: '#ffffff' }};
+  }
+  .bpz-diff-{{ section.id }} .header-wrap {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+  }
+  .bpz-diff-{{ section.id }} .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 15px;
+    display: block;
+  }
+  .bpz-diff-{{ section.id }} .heading {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #111;
+    margin-bottom: 20px;
+  }
+  .bpz-diff-{{ section.id }} .subtext {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* ── Comparison Table Design ── */
+  .bpz-diff-{{ section.id }} .diff-table-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+  }
+
+  .bpz-diff-{{ section.id }} .table-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .bpz-diff-{{ section.id }} .table-row:last-child {
+    border-bottom: none;
+  }
+
+  /* Header Row */
+  .bpz-diff-{{ section.id }} .header-row {
+    background: #fafafa;
+    border-bottom: 2px solid #eee;
+  }
+  .bpz-diff-{{ section.id }} .header-cell {
+    padding: 30px 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #888;
+  }
+  .bpz-diff-{{ section.id }} .header-cell.brand-column {
+    color: #111;
+    background: #fff;
+    font-size: 18px;
+    border-bottom: 3px solid #111;
+  }
+
+  /* Middle Brand Column Highlight */
+  .bpz-diff-{{ section.id }} .brand-column {
+    background: #fdfdfd;
+  }
+
+  /* Content Cells */
+  .bpz-diff-{{ section.id }} .cell {
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .bpz-diff-{{ section.id }} .feature-cell {
+    justify-content: flex-start;
+    text-align: left;
+    font-weight: 700;
+    color: #111;
+    background: #fafafa;
+    border-right: 1px solid #f5f5f5;
+  }
+
+  /* Status Icons */
+  .bpz-diff-{{ section.id }} .status-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .bpz-diff-{{ section.id }} .icon-check {
+    width: 24px;
+    height: 24px;
+    background: #111;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+  .bpz-diff-{{ section.id }} .icon-cross {
+    width: 24px;
+    height: 24px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+
+  /* Mobile Tweaks */
+  @media (max-width: 767px) {
+    .bpz-diff-{{ section.id }} .table-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bpz-diff-{{ section.id }} .header-cell:first-child,
+    .bpz-diff-{{ section.id }} .feature-cell {
+      display: none;
+    }
+    /* Mobile labels instead of left column */
+    .bpz-diff-{{ section.id }} .mobile-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 5px;
+    }
+    .bpz-diff-{{ section.id }} .cell {
+      padding: 20px 15px;
+      flex-direction: column;
+    }
+    .bpz-diff-{{ section.id }} .header-cell {
+        padding: 20px 10px;
+        font-size: 11px;
+    }
+    .bpz-diff-{{ section.id }} .header-cell.brand-column {
+        font-size: 14px;
+    }
+  }
+  @media (min-width: 768px) {
+    .bpz-diff-{{ section.id }} .mobile-label {
+       display: none;
+    }
+  }
+
+  /* Footer Section */
+  .bpz-diff-{{ section.id }} .trust-footer {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+  .bpz-diff-{{ section.id }} .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .bpz-diff-{{ section.id }} .trust-item svg {
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
+  }
+</style>
+
+<section class="bpz-diff-{{ section.id }}">
+  <div class="{{ container }}">
+    <div class="header-wrap">
+       <span class="eyebrow">THE BASICPLZ WAY</span>
+       <h2 class="heading">The Difference is in the Fit</h2>
+       <p class="subtext">We didn't just resize foreign patterns. We engineered activewear for the Indian body, the Indian climate, and the Indian lifestyle.</p>
+    </div>
+
+    <div class="diff-table-container">
+      {% comment %} Table Header {% endcomment %}
+      <div class="table-row header-row">
+        <div class="header-cell">Key Features</div>
+        <div class="header-cell brand-column">BASICPLZ</div>
+        <div class="header-cell">Ordinary Activewear</div>
+      </div>
+
+      {% comment %} Row 1: Squat Proof {% endcomment %}
+      <div class="table-row">
+        <div class="cell feature-cell">Squat Proofing</div>
+        <div class="cell brand-column">
+          <div class="status-icon">
+             <div class="mobile-label">BASICPLZ</div>
+             <span class="icon-check">✓</span>
+             <span>100% Opaque <br><small>Interlock-knit coverage</small></span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="status-icon">
+             <div class="mobile-label">ORDINARY</div>
+             <span class="icon-cross">✕</span>
+             <span>See-through <br><small>Thin, poor quality knit</small></span>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Row 2: Fit {% endcomment %}
+      <div class="table-row">
+        <div class="cell feature-cell">The Pattern & Fit</div>
+        <div class="cell brand-column">
+          <div class="status-icon">
+             <div class="mobile-label">BASICPLZ</div>
+             <span class="icon-check">✓</span>
+             <span>India-Fit™ <br><small>No ankle bunching</small></span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="status-icon">
+             <div class="mobile-label">ORDINARY</div>
+             <span class="icon-cross">✕</span>
+             <span>Western Cut <br><small>Lengthy & loose waist</small></span>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Row 3: Waistband {% endcomment %}
+      <div class="table-row">
+        <div class="cell feature-cell">Waistband Durability</div>
+        <div class="cell brand-column">
+          <div class="status-icon">
+             <div class="mobile-label">BASICPLZ</div>
+             <span class="icon-check">✓</span>
+             <span>Stay-Put Tech <br><small>Guaranteed no-roll</small></span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="status-icon">
+             <div class="mobile-label">ORDINARY</div>
+             <span class="icon-cross">✕</span>
+             <span>Sags & Rolls <br><small>Loose after 5 washes</small></span>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Row 4: Seams {% endcomment %}
+      <div class="table-row">
+        <div class="cell feature-cell">Seam Construction</div>
+        <div class="cell brand-column">
+          <div class="status-icon">
+             <div class="mobile-label">BASICPLZ</div>
+             <span class="icon-check">✓</span>
+             <span>Quiet Seams™ <br><small>Flatlock, zero-chafe</small></span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="status-icon">
+             <div class="mobile-label">ORDINARY</div>
+             <span class="icon-cross">✕</span>
+             <span>Thick Seams <br><small>Causes skin irritation</small></span>
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Row 5: Breathability {% endcomment %}
+      <div class="table-row">
+        <div class="cell feature-cell">Breathability</div>
+        <div class="cell brand-column">
+          <div class="status-icon">
+             <div class="mobile-label">BASICPLZ</div>
+             <span class="icon-check">✓</span>
+             <span>Climate Tech <br><small>Fast moisture wicking</small></span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="status-icon">
+             <div class="mobile-label">ORDINARY</div>
+             <span class="icon-cross">✕</span>
+             <span>Heat Trap <br><small>Non-breathable fabrics</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-footer">
+       <div class="trust-item">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"></path></svg>
+         15-Day Easy Returns
+       </div>
+       <div class="trust-item">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+         Secure Payments
+       </div>
+       <div class="trust-item">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+         Made for India
+       </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The BPZ Difference",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Default" },
+        { "value": "container-fluid", "label": "Fluid" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "The BPZ Difference"
+    }
+  ]
+}
+{% endschema %}
