@@ -601,6 +601,96 @@
         "reset_spacing": false
       }
     },
+    "basicplz_difference_qRiNdw": {
+      "type": "basicplz-difference",
+      "name": "The BPZ Difference",
+      "settings": {
+        "container": "container-fluid",
+        "bg_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "counter_73n6J3": {
+      "type": "counter",
+      "blocks": {
+        "counter_xphnjr": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/1_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "counter_r73Ftt": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/2_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "counter_cAhHJG": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/4_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "counter_YrwUta": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/5_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "counter_xphnjr",
+        "counter_r73Ftt",
+        "counter_cAhHJG",
+        "counter_YrwUta"
+      ],
+      "name": "t:sections.counter.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "strecth-width",
+        "color_scheme": "",
+        "custom_column": 4,
+        "column_gap": 30,
+        "icon_width": 84,
+        "icon_spacing": 20,
+        "img_position": "position-top",
+        "content_text_alignment": "text-center",
+        "ib_h_font_size": 18,
+        "ib_h_font_weight": "600",
+        "ib_spacing": 10,
+        "ib_number_font_size": 36,
+        "ib_number_font_weight": "500",
+        "number_spacing": 10,
+        "ib_desc_font_size": 16,
+        "padding_top": 48,
+        "padding_bottom": 39,
+        "reset_spacing": true
+      }
+    },
     "177545761579f33294": {
       "type": "_blocks",
       "blocks": {
@@ -647,6 +737,7 @@
       "block_order": [
         "ai_gen_block_c66e15e_qVWkNE"
       ],
+      "disabled": true,
       "settings": {}
     },
     "banner_with_text_tyVFgm": {
@@ -821,6 +912,8 @@
     "product-sidebar",
     "banner_with_text_bDGj6d",
     "basicplz_aplus_content_8FcpH8",
+    "basicplz_difference_qRiNdw",
+    "counter_73n6J3",
     "177545761579f33294",
     "banner_with_text_tyVFgm",
     "loox-product-reviews-app-section",

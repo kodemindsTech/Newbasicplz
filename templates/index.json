@@ -1540,15 +1540,6 @@
         "padding_bottom": 60,
         "reset_spacing": false
       }
-    },
-    "basicplz_difference_R7K9mX": {
-      "type": "basicplz-difference",
-      "settings": {
-        "container": "container",
-        "bg_color": "#ffffff",
-        "padding_top": 80,
-        "padding_bottom": 80
-      }
     }
   },
   "order": [
@@ -1571,7 +1562,6 @@
     "counter_ENzqVc",
     "blog_posts_gEQLXT",
     "instagram_shop_jygw9E",
-    "basicplz_difference_R7K9mX",
     "product_testimonials_64i6j9",
     "1775503173641a051d",
     "divider_EtJJay",
