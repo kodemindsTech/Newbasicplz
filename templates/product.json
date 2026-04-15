@@ -480,83 +480,6 @@
         "sidebar_layout": "left"
       }
     },
-    "177545761579f33294": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_c66e15e_qVWkNE": {
-          "type": "ai_gen_block_c66e15e",
-          "settings": {
-            "title": "",
-            "title_alignment": "center",
-            "max_width": 1360,
-            "padding_top": 50,
-            "padding_bottom": 50,
-            "desktop_width_percent": 100,
-            "columns_desktop": 4,
-            "columns_tablet": 2,
-            "columns_mobile": "2",
-            "grid_gap": 50,
-            "grid_gap_tablet": 25,
-            "title_font_size": 44,
-            "title_font_size_mobile": 32,
-            "title_font_weight": 400,
-            "title_color": "#000001",
-            "title_spacing": 48,
-            "title_spacing_mobile": 30,
-            "image_aspect_ratio": 100,
-            "image_border_radius": 0,
-            "image_spacing": 24,
-            "max_image_height_mobile": 400,
-            "text_font_size": 22,
-            "text_font_size_mobile": 18,
-            "text_font_weight": 400,
-            "text_color": "#000000",
-            "step_1_image": "shopify://shop_images/1_1.png",
-            "step_1_text": "",
-            "step_2_image": "shopify://shop_images/2_1.png",
-            "step_2_text": "",
-            "step_3_image": "shopify://shop_images/4_1.png",
-            "step_3_text": "",
-            "step_4_image": "shopify://shop_images/5_1.png",
-            "step_4_text": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_c66e15e_qVWkNE"
-      ],
-      "settings": {}
-    },
-    "basicplz_aplus_content_8FcpH8": {
-      "type": "basicplz-aplus-content",
-      "blocks": {
-        "tech_specs_ETw8qa": {
-          "type": "tech_specs",
-          "settings": {
-            "label_1": "Fabric",
-            "value_1": "80% Poly, 20% Spandex",
-            "label_2": "Fit",
-            "value_2": "Athletic / Tight",
-            "label_3": "Weight",
-            "value_3": "Ultra Lightweight",
-            "label_4": "Best For",
-            "value_4": "Yoga, Gym, Running"
-          }
-        }
-      },
-      "block_order": [
-        "tech_specs_ETw8qa"
-      ],
-      "name": "BPZ A+ Product Content",
-      "settings": {
-        "container": "container",
-        "color_scheme": "",
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "reset_spacing": false
-      }
-    },
     "banner_with_text_bDGj6d": {
       "type": "banner-with-text",
       "blocks": {
@@ -634,6 +557,83 @@
         "padding_bottom": 0,
         "reset_spacing": false
       }
+    },
+    "basicplz_aplus_content_8FcpH8": {
+      "type": "basicplz-aplus-content",
+      "blocks": {
+        "tech_specs_ETw8qa": {
+          "type": "tech_specs",
+          "settings": {
+            "label_1": "Fabric",
+            "value_1": "80% Poly, 20% Spandex",
+            "label_2": "Fit",
+            "value_2": "Athletic / Tight",
+            "label_3": "Weight",
+            "value_3": "Ultra Lightweight",
+            "label_4": "Best For",
+            "value_4": "Yoga, Gym, Running"
+          }
+        }
+      },
+      "block_order": [
+        "tech_specs_ETw8qa"
+      ],
+      "name": "BPZ A+ Product Content",
+      "settings": {
+        "container": "full-width",
+        "color_scheme": "",
+        "padding_top": 16,
+        "padding_bottom": 12,
+        "reset_spacing": false
+      }
+    },
+    "177545761579f33294": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c66e15e_qVWkNE": {
+          "type": "ai_gen_block_c66e15e",
+          "settings": {
+            "title": "",
+            "title_alignment": "center",
+            "max_width": 1360,
+            "padding_top": 50,
+            "padding_bottom": 50,
+            "desktop_width_percent": 100,
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": "2",
+            "grid_gap": 50,
+            "grid_gap_tablet": 25,
+            "title_font_size": 44,
+            "title_font_size_mobile": 32,
+            "title_font_weight": 400,
+            "title_color": "#000001",
+            "title_spacing": 48,
+            "title_spacing_mobile": 30,
+            "image_aspect_ratio": 100,
+            "image_border_radius": 0,
+            "image_spacing": 24,
+            "max_image_height_mobile": 400,
+            "text_font_size": 22,
+            "text_font_size_mobile": 18,
+            "text_font_weight": 400,
+            "text_color": "#000000",
+            "step_1_image": "shopify://shop_images/1_1.png",
+            "step_1_text": "",
+            "step_2_image": "shopify://shop_images/2_1.png",
+            "step_2_text": "",
+            "step_3_image": "shopify://shop_images/4_1.png",
+            "step_3_text": "",
+            "step_4_image": "shopify://shop_images/5_1.png",
+            "step_4_text": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c66e15e_qVWkNE"
+      ],
+      "settings": {}
     },
     "banner_with_text_tyVFgm": {
       "type": "banner-with-text",
@@ -805,9 +805,9 @@
     "main",
     "information-tabs",
     "product-sidebar",
-    "177545761579f33294",
-    "basicplz_aplus_content_8FcpH8",
     "banner_with_text_bDGj6d",
+    "basicplz_aplus_content_8FcpH8",
+    "177545761579f33294",
     "banner_with_text_tyVFgm",
     "loox-product-reviews-app-section",
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
