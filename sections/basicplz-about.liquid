@@ -1,0 +1,242 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+-%}
+
+<style>
+  .about-bpz-{{ section.id }} {
+    padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
+    line-height: 1.6;
+    background-color: #fff;
+    color: #000;
+  }
+  .about-bpz-{{ section.id }} .tp-container {
+    max-width: {{ st.content_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  /* Hero / Intro */
+  .about-bpz-{{ section.id }} .about-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .about-bpz-{{ section.id }} .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .about-bpz-{{ section.id }} .heading {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+  }
+  
+  .about-bpz-{{ section.id }} .intro-text {
+    font-size: clamp(20px, 2.5vw, 24px);
+    font-weight: 400;
+    max-width: 900px;
+    margin: 0 auto;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  /* Split Content */
+  .about-bpz-{{ section.id }} .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin: 100px 0;
+  }
+  .about-bpz-{{ section.id }} .content-image {
+    background: #f5f5f5;
+    border-radius: 20px;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-bpz-{{ section.id }} .content-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .about-bpz-{{ section.id }} .content-body h3 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+  }
+  .about-bpz-{{ section.id }} .content-body p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+  }
+
+  /* Mission Statement */
+  .about-bpz-{{ section.id }} .mission-block {
+    background: #000;
+    color: #fff;
+    padding: 80px 60px;
+    border-radius: 40px;
+    text-align: center;
+    margin: 100px 0;
+  }
+  .about-bpz-{{ section.id }} .mission-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .about-bpz-{{ section.id }} .mission-text {
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 600;
+    max-width: 950px;
+    margin: 0 auto;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  /* Final Statement */
+  .about-bpz-{{ section.id }} .final-statement {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+  .about-bpz-{{ section.id }} .final-statement p {
+    font-size: 20px;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 30px;
+  }
+  .about-bpz-{{ section.id }} .brand-signature {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 991px) {
+    .about-bpz-{{ section.id }} .content-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin: 60px 0;
+    }
+    .about-bpz-{{ section.id }} .mission-block {
+      padding: 60px 30px;
+      margin: 60px 0;
+    }
+    .about-bpz-{{ section.id }} .content-image {
+       order: 2;
+    }
+    .about-bpz-{{ section.id }} .content-body {
+       order: 1;
+    }
+  }
+</style>
+
+<section class="about-bpz-{{ section.id }}">
+  <div class="tp-container">
+    {% comment %} Hero {% endcomment %}
+    <div class="about-header">
+       <span class="eyebrow">The Story</span>
+       <h1 class="heading">ABOUT BASICPLZ</h1>
+       <div class="intro-text">
+         At Basicplz, we believe in the power of simplicity and the strength of movement. Our sportswear redefines the essentials by blending functionality with modern design, ensuring that every piece empowers you to focus on what truly matters—your fitness, health, and overall well-being.
+       </div>
+    </div>
+
+    {% comment %} Vision Section {% endcomment %}
+    <div class="content-grid">
+       <div class="content-body">
+         <h3>Movement for the Mind</h3>
+         <p>Our vision is to inspire everyone to embrace an active lifestyle by providing them with the ultimate comfort. Whether you’re hitting the gym, going for a run, or practicing yoga, our clothing is designed to move with you seamlessly.</p>
+         <p>Because fitness isn’t just about the body—it’s about the mind more. That post-workout high, the clarity, the mood boost? You’ll feel it in every stitch.</p>
+       </div>
+       <div class="content-image">
+          {% if st.image_1 != blank %}
+            <img src="{{ st.image_1 | image_url: width: 1000 }}" alt="Basicplz Movement" loading="lazy">
+          {% else %}
+             <div style="width:100%; height:100%; background:#eee; display:flex; align-items:center; justify-content:center; color:#ccc; font-weight:700;">MOTION</div>
+          {% endif %}
+       </div>
+    </div>
+
+    {% comment %} Mission {% endcomment %}
+    <div class="mission-block">
+       <span class="mission-label">OUR MISSION</span>
+       <div class="mission-text">
+         "More than apparel—elevated essentials that let you feel the afterglow of your workout, inside and out."
+       </div>
+    </div>
+
+    {% comment %} Final CTA {% endcomment %}
+    <div class="final-statement">
+       <p>Basicplz isn’t just a brand; it’s a call to action. Move more, live better, and do it all in style. Essentials for the modern mover, designed to elevate your body and mind.</p>
+       <div class="brand-signature">BASICPLZ</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BPZ About Us Content",
+  "settings": [
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content Width",
+      "min": 800,
+      "max": 1400,
+      "step": 20,
+      "default": 1100,
+      "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Supporting Image"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 100,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BPZ About Us Content"
+    }
+  ]
+}
+{% endschema %}
