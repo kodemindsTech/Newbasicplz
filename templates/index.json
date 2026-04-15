@@ -1314,17 +1314,10 @@
         "testimonials_XyR4ih": {
           "type": "testimonials",
           "settings": {
+            "image": "shopify://shop_images/4_a66f2a0b-93ba-4a09-9881-69b243e8b07e.jpg",
             "description": "<p>I was skeptical about the 'India-Fit' but it's a game changer. No more long bunching at the ankles or tight waistbands that dig in. The quality is at par with global premium brands.</p>",
             "text_name": "Simran K.",
-            "product_item": ""
-          }
-        },
-        "testimonials_cbV8mb": {
-          "type": "testimonials",
-          "settings": {
-            "description": "<p>The sports bra provides incredible support for high-impact training. I've washed mine 20+ times and it still feels brand new. No pilling, no fading. Basicplz is now my go-to for gym sets.</p>",
-            "text_name": "Mehak P.",
-            "product_item": ""
+            "product_item": "flow-fit-womens-sports-t-shirt"
           }
         }
       },
@@ -1334,8 +1327,7 @@
         "testimonials_JFyN4N",
         "testimonials_3xdPYi",
         "testimonials_dijxg6",
-        "testimonials_XyR4ih",
-        "testimonials_cbV8mb"
+        "testimonials_XyR4ih"
       ],
       "name": "t:sections.testimonials_product.name",
       "settings": {
