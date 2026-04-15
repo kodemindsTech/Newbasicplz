@@ -636,6 +636,65 @@
         "reset_spacing": true
       }
     },
+    "basicplz_values_t96pNT": {
+      "type": "basicplz-values",
+      "blocks": {
+        "value_VKWKHt": {
+          "type": "value",
+          "settings": {
+            "icon_svg": "<svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line><line x1=\"17.5\" y1=\"15\" x2=\"9\" y2=\"15\"></line></svg>",
+            "title": "India-Fit Essentials",
+            "text": "Engineered for the Indian body, not resized from foreign patterns. Every piece is developed to move with you."
+          }
+        },
+        "value_UNKBDa": {
+          "type": "value",
+          "settings": {
+            "icon_svg": "<svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+            "title": "Zero-Distraction Comfort",
+            "text": "No chafe, no sag, and no see-through. Engineered with clean, quiet seams for absolute focus."
+          }
+        },
+        "value_8kA9jw": {
+          "type": "value",
+          "settings": {
+            "icon_svg": "<svg width=\"32\" height=\"32\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 20a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5\"></path><path d=\"M7 2h10\"></path><path d=\"M22 20a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5\"></path><path d=\"M7 22h10\"></path></svg>",
+            "title": "Tech-Driven Fabrics",
+            "text": "Using tech polyester and breathable spandex blends, made for the Indian climate and busy lives."
+          }
+        }
+      },
+      "block_order": [
+        "value_VKWKHt",
+        "value_UNKBDa",
+        "value_8kA9jw"
+      ],
+      "name": "BPZ Brand Values",
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "background_color": "#ffffff",
+        "accent_color": "#000000",
+        "heading_color": "#111111",
+        "text_color": "#444444",
+        "text_alignment": "text-left",
+        "eyebrow": "OUR CORE VALUES",
+        "heading": "OUR VALUES",
+        "intro_text": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns. Every piece is thoughtfully developed to move with you, offering zero-distraction comfort with no chafe, no sag, and no see-through, so you can focus on what truly matters: your fitness, health, and overall well-being.",
+        "card_bg": "#f9f9f9",
+        "card_bg_hover": "#ffffff",
+        "card_border": "#eeeeee",
+        "footer_image": "shopify://shop_images/Mobile_size_jpg.jpg",
+        "maintain_aspect_ratio": true,
+        "footer_heading": "Designed for real women",
+        "footer_text": "<p>Designed for real women—working professionals, moms, beginners, and everyday movers, BASICPLZ supports every stage of your movement journey. Using tech polyester, breathable spandex blends, and clean, quiet seams, our activewear is made for Indian climate, busy days, and real life beyond the gym.</p>",
+        "cta_title": "Move more, live better, and feel confident doing it.",
+        "cta_subtitle": "Because fitness should be accessible, effortless, and always comfortable.",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "reset_spacing": false
+      }
+    },
     "lookbook_REhNwB": {
       "type": "lookbook",
       "blocks": {
@@ -913,6 +972,10 @@
         "columns_desktop": 3,
         "columns_mobile": "1",
         "column_gap": 30,
+        "original_image_size": false,
+        "remove_circle_background": false,
+        "icon_box_size": 80,
+        "icon_img_size": 40,
         "item_alignment": "text-center",
         "mobile_item_alignment": "text-center",
         "bg_color": "#ffffff",
@@ -1466,6 +1529,7 @@
     "collection_tab_Uxi4jp",
     "banner_with_text_MFqmbz",
     "scrolling_text_ippXrq",
+    "basicplz_values_t96pNT",
     "lookbook_REhNwB",
     "banner_image_mXzjML",
     "image_with_text_sport_EKD7n4",
