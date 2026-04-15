@@ -4,6 +4,13 @@
   assign bg_color = st.content_bg_color
   assign text_color = st.content_text_color
   assign image_pos = st.image_position
+  assign mobile_layout = st.mobile_layout
+  assign text_align = st.text_alignment
+  assign mobile_text_align = st.mobile_text_alignment
+  assign color_scheme = st.color_scheme
+  assign padding_top = st.padding_top
+  assign padding_bottom = st.padding_bottom
+  assign content_width = st.content_width
 -%}
 
 <style>
@@ -11,74 +18,100 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    background: transparent;
     overflow: hidden;
   }
   .sport-image-text-{{ section.id }} .sit-image-col {
     flex: 0 0 50%;
-    min-height: 400px;
+    min-height: 420px;
+    position: relative;
   }
   .sport-image-text-{{ section.id }} .sit-image-col img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    position: absolute;
+    top: 0; left: 0;
   }
   .sport-image-text-{{ section.id }} .sit-content-col {
     flex: 0 0 50%;
+    {% unless color_scheme != blank %}
     background-color: {{ bg_color }};
     color: {{ text_color }};
+    {% endunless %}
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 60px;
+    justify-content: {% if text_align == 'text-center' %}center{% elsif text_align == 'text-right' %}flex-end{% else %}flex-start{% endif %};
+    padding: {{ padding_top | default: 60 }}px 60px {{ padding_bottom | default: 60 }}px;
   }
   .sport-image-text-{{ section.id }} .sit-inner {
-    max-width: 500px;
+    max-width: {{ content_width | default: 500 }}px;
+    width: 100%;
+    text-align: {{ text_align | replace: 'text-', '' }};
   }
   .sport-image-text-{{ section.id }} .sit-heading {
     font-size: 42px;
     font-weight: 800;
     line-height: 1.1;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     letter-spacing: -1px;
-    color: {{ text_color }};
   }
   .sport-image-text-{{ section.id }} .sit-text {
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
     margin-bottom: 0;
     opacity: 0.9;
   }
-  @media (max-width: 767px) {
-    .sport-image-text-{{ section.id }} {
-      flex-direction: {% if image_pos == 'left' %}column{% else %}column-reverse{% endif %};
-    }
-    .sport-image-text-{{ section.id }} .sit-image-col,
-    .sport-image-text-{{ section.id }} .sit-content-col {
-      flex: 0 0 100%;
-    }
-    .sport-image-text-{{ section.id }} .sit-content-col {
-      padding: 40px 20px;
-    }
-    .sport-image-text-{{ section.id }} .sit-heading {
-      font-size: 32px;
-    }
-  }
+
+  /* Desktop image position */
   {% if image_pos == 'right' %}
     @media (min-width: 768px) {
       .sport-image-text-{{ section.id }} { flex-direction: row-reverse; }
     }
   {% endif %}
+
+  /* ── Mobile Layout ── */
+  @media (max-width: 767px) {
+    .sport-image-text-{{ section.id }} {
+      flex-direction: {% if mobile_layout == 'image_bottom' %}column-reverse{% else %}column{% endif %};
+    }
+    .sport-image-text-{{ section.id }} .sit-image-col,
+    .sport-image-text-{{ section.id }} .sit-content-col {
+      flex: 0 0 100%;
+    }
+    .sport-image-text-{{ section.id }} .sit-image-col {
+      min-height: 300px;
+      position: relative;
+    }
+    .sport-image-text-{{ section.id }} .sit-content-col {
+      padding: 40px 20px;
+      justify-content: {% if mobile_text_align == 'text-center' %}center{% elsif mobile_text_align == 'text-right' %}flex-end{% else %}flex-start{% endif %};
+    }
+    .sport-image-text-{{ section.id }} .sit-inner {
+      text-align: {{ mobile_text_align | replace: 'text-', '' }};
+      max-width: 100%;
+    }
+    .sport-image-text-{{ section.id }} .sit-heading {
+      font-size: 30px;
+    }
+  }
 </style>
 
-<div class="bls__section {{ container }}">
+<div class="bls__section color-{{ color_scheme }} gradient {{ container }}">
   <div class="sport-image-text-{{ section.id }}">
     <div class="sit-image-col">
       {%- if st.image != blank -%}
-        <img src="{{ st.image | image_url: width: 1200 }}" alt="{{ st.image.alt | escape }}" loading="lazy">
+        <img
+          src="{{ st.image | image_url: width: 1400 }}"
+          alt="{{ st.image.alt | escape }}"
+          loading="lazy"
+          width="{{ st.image.width }}"
+          height="{{ st.image.height }}"
+        >
       {%- else -%}
-        {{ 'image' | placeholder_svg_tag: 'placeholder-svg bg-light' }}
+        <div style="position:absolute;inset:0;">
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg bg-light' }}
+        </div>
       {%- endif -%}
     </div>
     <div class="sit-content-col">
@@ -99,15 +132,28 @@
   "name": "Sport Image with Text",
   "settings": [
     {
+      "type": "header",
+      "content": "General"
+    },
+    {
       "type": "select",
       "id": "container",
-      "label": "Container",
+      "label": "Layout content",
       "default": "container-fluid",
       "options": [
         { "value": "container", "label": "Default" },
         { "value": "container-fluid", "label": "Fluid container" },
         { "value": "full-width", "label": "Full width" }
       ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color schema"
+    },
+    {
+      "type": "header",
+      "content": "Image"
     },
     {
       "type": "image_picker",
@@ -117,7 +163,7 @@
     {
       "type": "select",
       "id": "image_position",
-      "label": "Image Position",
+      "label": "Image Position (Desktop)",
       "default": "left",
       "options": [
         { "value": "left", "label": "Left" },
@@ -125,16 +171,69 @@
       ]
     },
     {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Image position on mobile",
+      "default": "image_top",
+      "info": "Controls whether the image appears above or below the text on mobile",
+      "options": [
+        { "value": "image_top", "label": "Image on Top" },
+        { "value": "image_bottom", "label": "Image on Bottom" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_alignment",
+      "label": "Text alignment (Mobile)",
+      "default": "text-left",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment (Desktop)",
+      "default": "text-left",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content max width",
+      "min": 300,
+      "max": 700,
+      "step": 10,
+      "default": 500,
+      "unit": "px"
+    },
+    {
       "type": "color",
       "id": "content_bg_color",
       "label": "Content Background Color",
-      "default": "#f9f1b0"
+      "default": "#E5E5E5",
+      "info": "Used only when no Color Schema is selected"
     },
     {
       "type": "color",
       "id": "content_text_color",
       "label": "Content Text Color",
-      "default": "#111111"
+      "default": "#111111",
+      "info": "Used only when no Color Schema is selected"
     },
     {
       "type": "text",
@@ -147,6 +246,30 @@
       "id": "text",
       "label": "Text",
       "default": "<p>We designed this piece to respect your shape, not squeeze it. Perfect for Yoga, HIIT, or styling for all-day wear.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
     }
   ],
   "presets": [
