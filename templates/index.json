@@ -707,6 +707,67 @@
         "reset_spacing": false
       }
     },
+    "banner_image_mXzjML": {
+      "type": "banner-image",
+      "blocks": {
+        "image_banner_EUeGDt": {
+          "type": "image_banner",
+          "settings": {
+            "banner_width": "12",
+            "banner_type": "image",
+            "image": "shopify://shop_images/workout_ot_workday_blog_banner-01_d5d3a693-bc8a-47da-8434-3d08315a40d3.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "link": "",
+            "open_link": "_blank",
+            "content_banner_horizontal": "Bottom",
+            "subtext": "",
+            "title": "",
+            "content": "",
+            "btn_content": "",
+            "button_type": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "image_banner_EUeGDt"
+      ],
+      "name": "t:sections.banner-image.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "full-width",
+        "color_scheme": "",
+        "show_box_background": false,
+        "color_background": "",
+        "bg_overlay": 100,
+        "column_gap": 30,
+        "layout_on_mobile": false,
+        "design_banner": "text-overlay-image",
+        "text_align": "text-left",
+        "hover_effect": "zoom",
+        "h_font_size": 36,
+        "h_font_weight": "default",
+        "h_spacing": 10,
+        "sub_font_size": 18,
+        "sub_font_weight": "default",
+        "sub_spacing": 10,
+        "des_font_size": 16,
+        "des_font_weight": "default",
+        "des_spacing": 30,
+        "button_font_size": 16,
+        "button_font_weight": "default",
+        "button_spacing": 0,
+        "image_behavior": "none",
+        "text_position": "top",
+        "content_on_mobile": false,
+        "reset_color_mb": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
     "banner_with_text_MHEfCt": {
       "type": "banner-with-text",
       "blocks": {
@@ -749,6 +810,7 @@
         "text_a8xn3n",
         "buttons_ArBi9Q"
       ],
+      "disabled": true,
       "name": "t:sections.banner-with-text.name",
       "settings": {
         "container": "container",
@@ -1258,6 +1320,7 @@
     "scrolling_text_ippXrq",
     "shopable_video_4yVjtz",
     "lookbook_REhNwB",
+    "banner_image_mXzjML",
     "banner_with_text_MHEfCt",
     "counter_ENzqVc",
     "blog_posts_gEQLXT",
