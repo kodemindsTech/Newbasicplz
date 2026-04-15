@@ -9,10 +9,19 @@
  */
 {
   "sections": {
+    "basicplz_about_JQCFWV": {
+      "type": "basicplz-about",
+      "name": "BPZ About Us Content",
+      "settings": {
+        "content_width": 1100,
+        "image_1": "shopify://shop_images/women-stretching-in-exercise-class.jpg",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
     "main": {
       "type": "page-about",
-      "settings": {
-      }
+      "settings": {}
     },
     "banner_with_text_yMHTEm": {
       "type": "banner-with-text",
@@ -31,7 +40,7 @@
         "text_pjic44": {
           "type": "text",
           "settings": {
-            "txt_content": "<p>We are Basicplz \u2014 India's favourite activewear brand for women. Built for comfort, designed for performance, and loved by every mover out there.<\/p>",
+            "txt_content": "<p>We are Basicplz — India's favourite activewear brand for women. Built for comfort, designed for performance, and loved by every mover out there.</p>",
             "txt_fs": 18,
             "txt_fw": "default",
             "txt_tf": "unset",
@@ -55,7 +64,7 @@
           "settings": {
             "btn_content": "Contact Us",
             "button_type": "secondary",
-            "button_link": "shopify:\/\/pages\/contact",
+            "button_link": "shopify://pages/contact",
             "button_target": false,
             "b_mt": 0,
             "b_mb": 15
@@ -68,13 +77,13 @@
         "buttons_7Lti6w",
         "buttons_QXWdqH"
       ],
+      "disabled": true,
       "settings": {
         "container": "full-width",
         "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
         "image_behavior": "fixed",
         "banner_type": "image",
-        "image": "shopify:\/\/shop_images\/bn_aboutus.jpg",
-        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
         "image_position": "left",
@@ -92,6 +101,7 @@
         "height_full": false,
         "content_box": "content_in_container",
         "bg_opacity": 100,
+        "full_box": false,
         "text_bellow_mobile": false,
         "img_position": "left",
         "banner_width": "col-md-6",
@@ -141,7 +151,7 @@
         "subheading_HRQiCc": {
           "type": "subheading",
           "settings": {
-            "sub_title": "\"Activewear engineered for the Indian body \u2014 not resized from foreign patterns.\"",
+            "sub_title": "\"Activewear engineered for the Indian body — not resized from foreign patterns.\"",
             "subheading_fs": 20,
             "subheading_fw": "default",
             "subheading_tf": "unset",
@@ -152,7 +162,7 @@
         "text_HrG8nw": {
           "type": "text",
           "settings": {
-            "txt_content": "<p>At Basicplz, we believe activewear should work as hard as you do. We create premium sportswear \u2014 gym sets, leggings, sports bras, and jackets \u2014 designed specifically for the Indian woman. Whether you\u2019re a beginner, a working professional, a mom, or an everyday mover, our pieces are built for zero-distraction comfort and all-day style. Because movement is for everyone.<\/p>",
+            "txt_content": "<p>At Basicplz, we believe activewear should work as hard as you do. We create premium sportswear — gym sets, leggings, sports bras, and jackets — designed specifically for the Indian woman. Whether you’re a beginner, a working professional, a mom, or an everyday mover, our pieces are built for zero-distraction comfort and all-day style. Because movement is for everyone.</p>",
             "txt_fs": 16,
             "txt_fw": "default",
             "txt_tf": "unset",
@@ -168,13 +178,13 @@
         "subheading_HRQiCc",
         "text_HrG8nw"
       ],
+      "disabled": true,
       "settings": {
         "container": "container-fluid",
         "color_scheme": "",
         "image_behavior": "none",
         "banner_type": "image",
-        "image": "shopify:\/\/shop_images\/about_1.jpg",
-        "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
         "image_position": "right",
@@ -192,6 +202,7 @@
         "height_full": false,
         "content_box": "content_in_container",
         "bg_opacity": 100,
+        "full_box": false,
         "text_bellow_mobile": false,
         "img_position": "left",
         "banner_width": "col-md-4",
@@ -210,8 +221,7 @@
           "settings": {
             "banner_width": "6",
             "banner_type": "image",
-            "image": "shopify:\/\/shop_images\/about_2.jpg",
-            "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "",
             "open_link": "_blank",
             "content_banner_horizontal": "Bottom",
@@ -227,8 +237,7 @@
           "settings": {
             "banner_width": "6",
             "banner_type": "image",
-            "image": "shopify:\/\/shop_images\/about_3.jpg",
-            "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "",
             "open_link": "_blank",
             "content_banner_horizontal": "Bottom",
@@ -244,6 +253,7 @@
         "image_banner_MNBXhr",
         "image_banner_JrRrcq"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
@@ -253,6 +263,7 @@
         "color_scheme": "default-color-scheme",
         "show_box_background": false,
         "color_background": "",
+        "bg_overlay": 100,
         "column_gap": 30,
         "layout_on_mobile": false,
         "design_banner": "text-overlay-image",
@@ -269,6 +280,7 @@
         "des_spacing": 30,
         "button_font_size": 16,
         "button_font_weight": "default",
+        "button_spacing": 0,
         "image_behavior": "none",
         "text_position": "top",
         "content_on_mobile": false,
@@ -288,7 +300,7 @@
             "ending_number": "10000",
             "unit_number": "+",
             "heading": "Happy Customers",
-            "description": "<p>Thousands of women across India trust Basicplz for fit, comfort, and style.<\/p>"
+            "description": "<p>Thousands of women across India trust Basicplz for fit, comfort, and style.</p>"
           }
         },
         "counter_pNgCE6": {
@@ -298,7 +310,7 @@
             "ending_number": "100",
             "unit_number": "+",
             "heading": "Active Styles",
-            "description": "<p>Over 100 premium activewear styles crafted for every kind of movement and body type.<\/p>"
+            "description": "<p>Over 100 premium activewear styles crafted for every kind of movement and body type.</p>"
           }
         },
         "counter_whffkq": {
@@ -308,7 +320,7 @@
             "ending_number": "98",
             "unit_number": "%",
             "heading": "Happy Returns",
-            "description": "<p>98% of our customers love their Basicplz purchase and come back for more.<\/p>"
+            "description": "<p>98% of our customers love their Basicplz purchase and come back for more.</p>"
           }
         },
         "counter_D8GEmy": {
@@ -318,7 +330,7 @@
             "ending_number": "500",
             "unit_number": "+",
             "heading": "5-Star Reviews",
-            "description": "<p>Rated 5 stars by our growing community for quality, fit, and zero-distraction comfort.<\/p>"
+            "description": "<p>Rated 5 stars by our growing community for quality, fit, and zero-distraction comfort.</p>"
           }
         }
       },
@@ -328,6 +340,7 @@
         "counter_whffkq",
         "counter_D8GEmy"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
@@ -336,6 +349,7 @@
         "container": "container-fluid",
         "color_scheme": "default-color-scheme",
         "custom_column": 4,
+        "columns_mobile": 1,
         "column_gap": 30,
         "icon_width": 42,
         "icon_spacing": 20,
@@ -360,10 +374,9 @@
           "type": "testimonials",
           "settings": {
             "title_text": "Basicplz is my go-to activewear brand!",
-            "description": "<p>The quality is amazing and the fit is perfect for my body. I've tried many brands but nothing compares to Basicplz. Super comfortable for my morning yoga sessions!<\/p>",
+            "description": "<p>The quality is amazing and the fit is perfect for my body. I've tried many brands but nothing compares to Basicplz. Super comfortable for my morning yoga sessions!</p>",
             "author": "Priya S.",
             "job": "Yoga Enthusiast",
-            "image": "shopify:\/\/shop_images\/testi_1.png",
             "testimonial_width": 100
           }
         },
@@ -371,10 +384,9 @@
           "type": "testimonials",
           "settings": {
             "title_text": "Best leggings I've ever worn!",
-            "description": "<p>Ordered the Cloud Stride pants and I'm obsessed. They don't slip down during workouts and the fabric is so soft. Will definitely be buying more!\/p>",
+            "description": "<p>Ordered the Cloud Stride pants and I'm obsessed. They don't slip down during workouts and the fabric is so soft. Will definitely be buying more!/p>",
             "author": "Anjali M.",
             "job": "Gym Regular",
-            "image": "shopify:\/\/shop_images\/testi_2.png",
             "testimonial_width": 100
           }
         },
@@ -382,10 +394,9 @@
           "type": "testimonials",
           "settings": {
             "title_text": "Finally, activewear made for Indian women!",
-            "description": "<p>The sizing is so accurate and feels like it's made for our body shape. The sports bra gives great support and looks stylish too. Love Basicplz!\/p>",
+            "description": "<p>The sizing is so accurate and feels like it's made for our body shape. The sports bra gives great support and looks stylish too. Love Basicplz!/p>",
             "author": "Neha R.",
             "job": "Fitness Trainer",
-            "image": "shopify:\/\/shop_images\/testi_3.png",
             "testimonial_width": 100
           }
         }
@@ -395,18 +406,19 @@
         "testimonials_Y3zbC3",
         "testimonials_UtJfWb"
       ],
+      "disabled": true,
       "settings": {
         "heading": "What People Are Saying",
         "heading_border": false,
-        "description": "<p>Customers love our products and we always strive to please them all.<\/p>",
+        "description": "<p>Customers love our products and we always strive to please them all.</p>",
         "text_align": "text-center",
         "container": "container-fluid",
         "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
-        "bg_image": "shopify:\/\/shop_images\/banner-about-testi.jpg",
         "content_width": 100,
         "design": "design_1",
         "testi_text_size": "normal",
         "show_rating": true,
+        "img_view": "default",
         "img_position": "position-top",
         "car_gap": 30,
         "carousel_item_desktop": 1,
@@ -426,25 +438,28 @@
         "iconbox_Vd4iqb": {
           "type": "iconbox",
           "settings": {
-            "icon": "shopify:\/\/shop_images\/icon-about-1.png",
+            "icon_type": "image",
+            "icon_svg": "",
             "heading": "Designed for Indian Women",
-            "description": "<p>Our activewear is engineered specifically for the Indian body \u2014 not resized from foreign patterns. Real fit, real comfort.<\/p>"
+            "description": "<p>Our activewear is engineered specifically for the Indian body — not resized from foreign patterns. Real fit, real comfort.</p>"
           }
         },
         "iconbox_XypdNr": {
           "type": "iconbox",
           "settings": {
-            "icon": "shopify:\/\/shop_images\/icon-about-3.png",
+            "icon_type": "image",
+            "icon_svg": "",
             "heading": "Premium Quality Fabric",
-            "description": "<p>We use high-performance fabrics that move with you, stay put during workouts, and look great all day long.<\/p>"
+            "description": "<p>We use high-performance fabrics that move with you, stay put during workouts, and look great all day long.</p>"
           }
         },
         "iconbox_NHLC99": {
           "type": "iconbox",
           "settings": {
-            "icon": "shopify:\/\/shop_images\/icon-about-2.png",
+            "icon_type": "image",
+            "icon_svg": "",
             "heading": "For Every Kind of Mover",
-            "description": "<p>Whether you\u2019re a beginner, a working mom, or a fitness enthusiast \u2014 Basicplz is built for every woman who moves.<\/p>"
+            "description": "<p>Whether you’re a beginner, a working mom, or a fitness enthusiast — Basicplz is built for every woman who moves.</p>"
           }
         }
       },
@@ -453,6 +468,7 @@
         "iconbox_XypdNr",
         "iconbox_NHLC99"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
@@ -485,14 +501,13 @@
           "settings": {
             "banner_width": "3",
             "banner_type": "image",
-            "image": "shopify:\/\/shop_images\/about-us-team-1.jpg",
-            "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "",
             "open_link": "_blank",
             "content_banner_horizontal": "Bottom",
             "subtext": "",
             "title": "Nimrod Barshad",
-            "content": "<p>Founder\/CEO<\/p>",
+            "content": "<p>Founder/CEO</p>",
             "btn_content": "",
             "button_type": "primary"
           }
@@ -502,14 +517,13 @@
           "settings": {
             "banner_width": "3",
             "banner_type": "image",
-            "image": "shopify:\/\/shop_images\/about-us-team-2.jpg",
-            "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "",
             "open_link": "_blank",
             "content_banner_horizontal": "Bottom",
             "subtext": "",
             "title": "Claude K. Amadeo",
-            "content": "<p>Sales Director<\/p>",
+            "content": "<p>Sales Director</p>",
             "btn_content": "",
             "button_type": "primary"
           }
@@ -519,14 +533,13 @@
           "settings": {
             "banner_width": "3",
             "banner_type": "image",
-            "image": "shopify:\/\/shop_images\/about-us-team-3.jpg",
-            "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "",
             "open_link": "_blank",
             "content_banner_horizontal": "Bottom",
             "subtext": "",
             "title": "Linda M. Dugan",
-            "content": "<p>Manager<\/p>",
+            "content": "<p>Manager</p>",
             "btn_content": "",
             "button_type": "primary"
           }
@@ -536,14 +549,13 @@
           "settings": {
             "banner_width": "3",
             "banner_type": "image",
-            "image": "shopify:\/\/shop_images\/about-us-team-4.jpg",
-            "video_url": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
             "link": "",
             "open_link": "_blank",
             "content_banner_horizontal": "Bottom",
             "subtext": "",
             "title": "Mark Pocket",
-            "content": "<p>Product Manager<\/p>",
+            "content": "<p>Product Manager</p>",
             "btn_content": "",
             "button_type": "primary"
           }
@@ -555,6 +567,7 @@
         "image_banner_NUgVYF",
         "image_banner_AjVfDf"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Meet the Basicplz Team",
         "heading_border": false,
@@ -564,6 +577,7 @@
         "color_scheme": "",
         "show_box_background": false,
         "color_background": "",
+        "bg_overlay": 100,
         "column_gap": 30,
         "layout_on_mobile": false,
         "design_banner": "text-below-image",
@@ -580,6 +594,7 @@
         "des_spacing": 0,
         "button_font_size": 16,
         "button_font_weight": "default",
+        "button_spacing": 0,
         "image_behavior": "none",
         "text_position": "top",
         "content_on_mobile": false,
@@ -595,42 +610,36 @@
         "image_8D6yL4": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/logo-about.png",
             "link": ""
           }
         },
         "image_faUQJ8": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/logo-about2-1.png",
             "link": ""
           }
         },
         "image_AGiDCj": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/logo-about3.png",
             "link": ""
           }
         },
         "image_VQYwLX": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/logo-about4.png",
             "link": ""
           }
         },
         "image_JcWnzp": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/logo-about5.png",
             "link": ""
           }
         },
         "image_wBimNC": {
           "type": "image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/logo-about.png",
             "link": ""
           }
         }
@@ -668,6 +677,7 @@
     }
   },
   "order": [
+    "basicplz_about_JQCFWV",
     "main",
     "banner_with_text_yMHTEm",
     "banner_with_text_pVNRar",
