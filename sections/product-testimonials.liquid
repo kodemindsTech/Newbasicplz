@@ -542,13 +542,13 @@
           "type": "richtext",
           "id": "description",
           "label": "t:sections.testimonials.blocks.Testimonials.settings.description.label",
-          "default": "<p>You can add text content from press comments, reviews, or testimonials here.</p>"
+          "default": "<p>Obsessed with the high-waist fit! It actually stays up during squats and the fabric is 100% squat-proof. No see-through at all! Finally a brand that gets Indian sizing right.</p>"
         },
         {
           "type": "text",
           "id": "text_name",
           "label": "t:sections.testimonials_product.blocks.Testimonials.settings.text_name.label",
-          "default": "Siarhei Dzenisenka"
+          "default": "Tanvi R."
         },
         {
           "type": "product",
@@ -560,16 +560,28 @@
   ],
   "presets": [
     {
-      "name": "t:sections.testimonials_product.name",
+      "name": "Testimonials product",
       "blocks": [
         {
-          "type": "testimonials"
+          "type": "testimonials",
+          "settings": {
+            "text_name": "Tanvi R.",
+            "description": "<p>Obsessed with the high-waist fit! It actually stays up during squats and the fabric is 100% squat-proof. No see-through at all! Finally a brand that gets Indian sizing right.</p>"
+          }
         },
         {
-          "type": "testimonials"
+          "type": "testimonials",
+          "settings": {
+            "text_name": "Ishani M.",
+            "description": "<p>The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs. Best activewear investment I've made this year!</p>"
+          }
         },
         {
-          "type": "testimonials"
+          "type": "testimonials",
+          "settings": {
+            "text_name": "Kritika G.",
+            "description": "<p>As a yoga instructor, I've tried every brand out there. Basicplz is the only one where the leggings don't roll down mid-flow. The 'India-Fit' is real - it flatters my curves without any sag.</p>"
+          }
         }
       ]
     }
