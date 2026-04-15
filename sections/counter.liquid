@@ -37,11 +37,15 @@
     assign reset_spacing = ' remove_spacing'
   endif
 
-  assign responsive_column = ''
+  assign responsive_column = 'col-'
   if columns_mobile == 1
-    assign responsive_column = 'col-12'
-  else
-    assign responsive_column = 'col-6'
+    assign responsive_column = responsive_column | append: '12'
+  elsif columns_mobile == 2
+    assign responsive_column = responsive_column | append: '6'
+  elsif columns_mobile == 3
+    assign responsive_column = responsive_column | append: '4'
+  elsif columns_mobile == 4
+    assign responsive_column = responsive_column | append: '3'
   endif
 
   if custom_column == 1
