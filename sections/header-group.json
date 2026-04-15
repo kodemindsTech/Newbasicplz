@@ -14,6 +14,13 @@
     "announcement_6jqKDX": {
       "type": "announcement",
       "blocks": {
+        "announcement_H8YXKV": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Easy Return & Exchange within 15 Days</p>",
+            "countdown_deadline": ""
+          }
+        },
         "announcement_je6ajh": {
           "type": "announcement",
           "settings": {
@@ -24,19 +31,20 @@
         "announcement_wTQNKp": {
           "type": "announcement",
           "settings": {
-            "text": "<p>🚚 Free Shipping On All Orders – Easy Return & Exchange within 15 Days</p>",
+            "text": "<p>🚚 Free Shipping On All Orders </p>",
             "countdown_deadline": ""
           }
         },
         "announcement_RD8F3E": {
           "type": "announcement",
           "settings": {
-            "text": "<p>💳 Get Rs.50/- extra discount on prepaid order | Premium Quality Guaranteed</p>",
+            "text": "<p>💳 Get Rs.50/- extra discount on prepaid order </p>",
             "countdown_deadline": ""
           }
         }
       },
       "block_order": [
+        "announcement_H8YXKV",
         "announcement_je6ajh",
         "announcement_wTQNKp",
         "announcement_RD8F3E"
