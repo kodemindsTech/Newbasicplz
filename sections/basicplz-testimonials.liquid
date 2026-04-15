@@ -1,0 +1,733 @@
+{{ 'basicplz-testimonials.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+  assign color_scheme = st.color_scheme
+  assign heading = st.heading
+  assign subheading = st.subheading
+  assign text_align = st.text_alignment
+  assign layout = st.layout
+  assign columns = st.columns_desktop
+  assign autoplay = st.autoplay
+  assign autoplay_speed = st.autoplay_speed
+
+  assign reset_spacing = ''
+  if st.reset_spacing
+    assign reset_spacing = ' remove_spacing'
+  endif
+-%}
+
+<style>
+  /* ── BPZ Testimonials Core ── */
+  .bpz-testi-{{ section.id }} {
+    padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-header {
+    text-align: {{ text_align | replace: 'text-', '' }};
+    margin-bottom: 52px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 14px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-eyebrow::before,
+  .bpz-testi-{{ section.id }} .bpz-testi-eyebrow::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-heading {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin: 0 0 12px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-sub {
+    font-size: 16px;
+    opacity: 0.65;
+    max-width: 520px;
+    {% if text_align == 'text-center' %}margin: 0 auto;{% endif %}
+  }
+
+  /* ── Cards ── */
+  .bpz-testi-{{ section.id }} .bpz-testi-card {
+    background: var(--color-background, #fff);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-card:hover {
+    box-shadow: 0 16px 48px rgba(0,0,0,0.10);
+    transform: translateY(-4px);
+  }
+
+  /* Stars */
+  .bpz-testi-{{ section.id }} .bpz-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-stars svg {
+    width: 18px;
+    height: 18px;
+    fill: #F5A623;
+  }
+
+  /* Quote mark */
+  .bpz-testi-{{ section.id }} .bpz-quote-icon {
+    font-size: 60px;
+    line-height: 0.6;
+    font-family: Georgia, serif;
+    color: #F5A623;
+    font-weight: 900;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* Review text */
+  .bpz-testi-{{ section.id }} .bpz-review-text {
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: 0.85;
+    flex: 1;
+    margin-bottom: 24px;
+  }
+
+  /* Product tag */
+  .bpz-testi-{{ section.id }} .bpz-review-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(245,166,35,0.12);
+    color: #b87d05;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+
+  /* Author */
+  .bpz-testi-{{ section.id }} .bpz-testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    margin-top: auto;
+  }
+  .bpz-testi-{{ section.id }} .bpz-author-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-author-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-author-meta {
+    font-size: 12px;
+    opacity: 0.55;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #22c55e;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-verified svg {
+    width: 12px;
+    height: 12px;
+    fill: #22c55e;
+  }
+
+  /* ── GRID LAYOUT ── */
+  .bpz-testi-{{ section.id }} .bpz-testi-grid {
+    display: grid;
+    grid-template-columns: repeat({{ columns }}, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ── Stats Bar ── */
+  .bpz-testi-{{ section.id }} .bpz-stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #111 0%, #2a2a2a 100%);
+    border-radius: 20px;
+    padding: 28px 40px;
+    margin-bottom: 48px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-stat-item {
+    text-align: center;
+    color: #fff;
+  }
+  .bpz-testi-{{ section.id }} .bpz-stat-number {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-stat-label {
+    font-size: 12px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .bpz-testi-{{ section.id }} .bpz-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+  }
+  .bpz-testi-{{ section.id }} .bpz-overall-stars {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-overall-stars svg {
+    width: 16px;
+    height: 16px;
+    fill: #F5A623;
+  }
+
+  /* ── CAROUSEL (Swiper) ── */
+  .bpz-testi-{{ section.id }} .bpz-testi-swiper {
+    overflow: hidden;
+    padding-bottom: 40px;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-swiper .swiper-slide {
+    height: auto;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-swiper .swiper-pagination {
+    bottom: 0;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-swiper .swiper-pagination-bullet {
+    background: currentColor;
+    opacity: 0.3;
+    width: 8px;
+    height: 8px;
+    transition: all 0.3s;
+  }
+  .bpz-testi-{{ section.id }} .bpz-testi-swiper .swiper-pagination-bullet-active {
+    opacity: 1;
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 991px) {
+    .bpz-testi-{{ section.id }} .bpz-testi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .bpz-testi-{{ section.id }} .bpz-testi-heading {
+      font-size: 32px;
+    }
+  }
+  @media (max-width: 575px) {
+    .bpz-testi-{{ section.id }} .bpz-testi-grid {
+      grid-template-columns: 1fr;
+    }
+    .bpz-testi-{{ section.id }} .bpz-testi-heading {
+      font-size: 26px;
+    }
+    .bpz-testi-{{ section.id }} .bpz-testi-header {
+      margin-bottom: 32px;
+    }
+    .bpz-testi-{{ section.id }} .bpz-stats-bar {
+      gap: 20px;
+      padding: 20px 16px;
+    }
+    .bpz-testi-{{ section.id }} .bpz-stat-divider {
+      display: none;
+    }
+    .bpz-testi-{{ section.id }} .bpz-stat-number {
+      font-size: 24px;
+    }
+    .bpz-testi-{{ section.id }} .bpz-testi-card {
+      padding: 24px 20px;
+    }
+  }
+</style>
+
+{%- assign avatar_colors = '#E84855,#3A86FF,#8338EC,#FF006E,#FB5607,#06D6A0,#118AB2,#FFB703,#C77DFF,#2EC4B6' | split: ',' -%}
+{%- assign star_svg = '<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>' -%}
+{%- assign verified_svg = '<svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>' -%}
+
+<section class="bpz-testi-{{ section.id }} color-{{ color_scheme }} gradient{{ reset_spacing }}">
+  <div class="{{ container }}">
+
+    {%- if heading != blank or subheading != blank -%}
+      <div class="bpz-testi-header">
+        {%- if st.show_eyebrow -%}
+          <div class="bpz-testi-eyebrow">{{ st.eyebrow | default: 'Customer Reviews' }}</div>
+        {%- endif -%}
+        {%- if heading != blank -%}
+          <h2 class="bpz-testi-heading">{{ heading }}</h2>
+        {%- endif -%}
+        {%- if subheading != blank -%}
+          <p class="bpz-testi-sub">{{ subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if st.show_stats_bar -%}
+      <div class="bpz-stats-bar">
+        <div class="bpz-stat-item">
+          <div class="bpz-overall-stars">
+            {{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}
+          </div>
+          <div class="bpz-stat-number">4.8</div>
+          <div class="bpz-stat-label">Overall Rating</div>
+        </div>
+        <div class="bpz-stat-divider"></div>
+        <div class="bpz-stat-item">
+          <div class="bpz-stat-number">10K+</div>
+          <div class="bpz-stat-label">Happy Customers</div>
+        </div>
+        <div class="bpz-stat-divider"></div>
+        <div class="bpz-stat-item">
+          <div class="bpz-stat-number">98%</div>
+          <div class="bpz-stat-label">Recommend Us</div>
+        </div>
+        <div class="bpz-stat-divider"></div>
+        <div class="bpz-stat-item">
+          <div class="bpz-stat-number">500+</div>
+          <div class="bpz-stat-label">5-Star Reviews</div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if layout == 'carousel' -%}
+      <div
+        class="bpz-testi-swiper swiper bls__swiper"
+        id="bpz-testi-swiper-{{ section.id }}"
+        data-autoplay="{{ autoplay }}"
+        data-loop="true"
+        data-desktop="{{ columns }}"
+        data-tablet="2"
+        data-mobile="1"
+        data-spacing="24"
+      >
+        <div class="swiper-wrapper">
+    {%- else -%}
+      <div class="bpz-testi-grid">
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- assign avatar_color = avatar_colors[forloop.index0 | modulo: 10] -%}
+      {%- assign initials = block.settings.author_name | split: ' ' -%}
+      {%- assign first_initial = initials[0] | slice: 0 -%}
+      {%- assign last_initial = initials[1] | slice: 0 | default: '' -%}
+
+      <div class="{% if layout == 'carousel' %}swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+        <div class="bpz-testi-card">
+
+          <div class="bpz-stars">
+            {%- for i in (1..block.settings.rating) -%}
+              {{ star_svg }}
+            {%- endfor -%}
+          </div>
+
+          <span class="bpz-quote-icon">&ldquo;</span>
+
+          <p class="bpz-review-text">{{ block.settings.review_text }}</p>
+
+          {%- if block.settings.product_name != blank -%}
+            <span class="bpz-review-product">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2h4v2h-4V5z"/></svg>
+              {{ block.settings.product_name }}
+            </span>
+          {%- endif -%}
+
+          <div class="bpz-testi-author">
+            {%- if block.settings.author_image != blank -%}
+              <img
+                src="{{ block.settings.author_image | image_url: width: 92 }}"
+                alt="{{ block.settings.author_name }}"
+                width="46" height="46"
+                loading="lazy"
+                style="border-radius:50%; object-fit:cover; width:46px; height:46px;"
+              >
+            {%- else -%}
+              <div class="bpz-author-avatar" style="background: {{ avatar_color }};">
+                {{ first_initial }}{{ last_initial }}
+              </div>
+            {%- endif -%}
+            <div>
+              <div class="bpz-author-name">{{ block.settings.author_name }}</div>
+              <div class="bpz-author-meta">
+                {{ block.settings.author_location }}
+                {%- if block.settings.verified -%}
+                  &nbsp;·&nbsp;
+                  <span class="bpz-verified">
+                    {{ verified_svg }}Verified Buyer
+                  </span>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    {%- endfor -%}
+
+    {%- if layout == 'carousel' -%}
+        </div><!-- swiper-wrapper -->
+        <div class="swiper-pagination"></div>
+      </div><!-- swiper -->
+    {%- else -%}
+      </div><!-- grid -->
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BPZ Testimonials",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Default" },
+        { "value": "container-fluid", "label": "Fluid" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color schema"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Header alignment",
+      "default": "text-center",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "Show eyebrow label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Real women. Real reviews. Real comfort."
+    },
+    {
+      "type": "header",
+      "content": "Stats Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats_bar",
+      "label": "Show stats bar",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Display style",
+      "default": "carousel",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "carousel", "label": "Carousel / Slider" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Cards per row (Desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay carousel",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove default space between sections",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product Name (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author Photo (optional)"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Customer Name",
+          "default": "Happy Customer"
+        },
+        {
+          "type": "text",
+          "id": "author_location",
+          "label": "Location / Title",
+          "default": "India"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified Buyer badge",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BPZ Testimonials",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I've tried so many activewear brands but Basicplz is on another level! The Cloud Tank Top fits like it was made for my body. No rolling, no bunching — just pure comfort during my morning workout.",
+            "product_name": "Cloud Tank Top",
+            "author_name": "Priya S.",
+            "author_location": "Mumbai",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Finally leggings that don't slide down mid-squat! The Cloud Stride Pants are my absolute favourite. The fabric is buttery soft and the flared cut is so stylish. I get compliments every time I wear them!",
+            "product_name": "Cloud Stride Pants",
+            "author_name": "Anjali M.",
+            "author_location": "Bangalore",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "As a fitness trainer, I need gear that performs. Basicplz delivers every single time. The sports bra has incredible support for high-intensity classes and holds its shape wash after wash.",
+            "product_name": "Sports Bra",
+            "author_name": "Neha R.",
+            "author_location": "Delhi",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The Cloud Sports Jacket is EVERYTHING. Lightweight, stylish, perfect for outdoor runs on chilly mornings. It pairs with everything and the quality is way better than what I expected at this price point.",
+            "product_name": "Cloud Sports Jacket",
+            "author_name": "Riya K.",
+            "author_location": "Pune",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I was skeptical ordering online but Basicplz size guide is spot on! The Limitless Pants fit my curves perfectly. No more compromising between comfort and style. These are my everyday gym staple now.",
+            "product_name": "Limitless Pant",
+            "author_name": "Deepa T.",
+            "author_location": "Chennai",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The Core Compression Top is incredible for yoga and pilates. It stays in place through every pose, the compression is just right — not too tight, not too loose. Plus it looks amazing for casual wear too!",
+            "product_name": "Core Compression Top",
+            "author_name": "Kavya P.",
+            "author_location": "Hyderabad",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Ordered 3 pieces and they all arrived super fast, packaged beautifully. The quality is premium and sizing is true to Indian body proportions — not like those international brands where nothing fits right.",
+            "product_name": "Multiple Items",
+            "author_name": "Shreya G.",
+            "author_location": "Kolkata",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I'm a working mom with very little time for shopping. Basicplz makes it so easy — the size guide works perfectly, delivery is fast and returns are genuinely hassle-free. My go-to brand for all activewear.",
+            "product_name": "Cloud Tank Top",
+            "author_name": "Meera J.",
+            "author_location": "Ahmedabad",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The fabric quality is unmatched. After 50+ washes, my Basicplz pieces still look brand new. No pilling, no fading, no shape loss. Worth every rupee. I've already recommended to all my gym friends!",
+            "product_name": "Yoga Pants",
+            "author_name": "Pooja V.",
+            "author_location": "Jaipur",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Basicplz is genuinely the best Indian activewear brand. They understand our body type, our climate, and our lifestyle. The customer support is also amazing — they helped me exchange size without any fuss!",
+            "product_name": "Basicplz Collection",
+            "author_name": "Sunita K.",
+            "author_location": "Noida",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

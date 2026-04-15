@@ -1415,6 +1415,150 @@
         "padding_bottom": 60,
         "reset_spacing": false
       }
+    },
+    "bpz_testimonials_home": {
+      "type": "basicplz-testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I've tried so many activewear brands but Basicplz is on another level! The Cloud Tank Top fits like it was made for my body. No rolling, no bunching — just pure comfort during my morning workout.",
+            "product_name": "Cloud Tank Top",
+            "author_name": "Priya S.",
+            "author_location": "Mumbai",
+            "verified": true
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Finally leggings that don't slide down mid-squat! The Cloud Stride Pants are my absolute favourite. The fabric is buttery soft and the flared cut is so stylish. I get compliments every time I wear them!",
+            "product_name": "Cloud Stride Pants",
+            "author_name": "Anjali M.",
+            "author_location": "Bangalore",
+            "verified": true
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "As a fitness trainer, I need gear that performs. Basicplz delivers every single time. The sports bra has incredible support for high-intensity classes and holds its shape wash after wash.",
+            "product_name": "Sports Bra",
+            "author_name": "Neha R.",
+            "author_location": "Delhi",
+            "verified": true
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The Cloud Sports Jacket is EVERYTHING. Lightweight, stylish, perfect for outdoor runs on chilly mornings. It pairs with everything and the quality is way better than what I expected at this price point.",
+            "product_name": "Cloud Sports Jacket",
+            "author_name": "Riya K.",
+            "author_location": "Pune",
+            "verified": true
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I was skeptical ordering online but Basicplz size guide is spot on! The Limitless Pants fit my curves perfectly. No more compromising between comfort and style. These are my everyday gym staple now.",
+            "product_name": "Limitless Pant",
+            "author_name": "Deepa T.",
+            "author_location": "Chennai",
+            "verified": true
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The Core Compression Top is incredible for yoga and pilates. It stays in place through every pose, the compression is just right — not too tight, not too loose. Plus it looks amazing for casual wear too!",
+            "product_name": "Core Compression Top",
+            "author_name": "Kavya P.",
+            "author_location": "Hyderabad",
+            "verified": true
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Ordered 3 pieces and they all arrived super fast, packaged beautifully. The quality is premium and sizing is true to Indian body proportions — not like those international brands where nothing fits right.",
+            "product_name": "Multiple Items",
+            "author_name": "Shreya G.",
+            "author_location": "Kolkata",
+            "verified": true
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "I'm a working mom with very little time for shopping. Basicplz makes it so easy — the size guide works perfectly, delivery is fast and returns are genuinely hassle-free. My go-to brand for all activewear.",
+            "product_name": "Cloud Tank Top",
+            "author_name": "Meera J.",
+            "author_location": "Ahmedabad",
+            "verified": true
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "The fabric quality is unmatched. After 50+ washes, my Basicplz pieces still look brand new. No pilling, no fading, no shape loss. Worth every rupee. I've already recommended to all my gym friends!",
+            "product_name": "Yoga Pants",
+            "author_name": "Pooja V.",
+            "author_location": "Jaipur",
+            "verified": true
+          }
+        },
+        "review_10": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review_text": "Basicplz is genuinely the best Indian activewear brand. They understand our body type, our climate, and our lifestyle. The customer support is also amazing — they helped me exchange size without any fuss!",
+            "product_name": "Basicplz Collection",
+            "author_name": "Sunita K.",
+            "author_location": "Noida",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9",
+        "review_10"
+      ],
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "text_alignment": "text-center",
+        "show_eyebrow": true,
+        "eyebrow": "Customer Reviews",
+        "heading": "What Our Customers Say",
+        "subheading": "Real women. Real reviews. Real comfort.",
+        "show_stats_bar": true,
+        "layout": "carousel",
+        "columns_desktop": 3,
+        "autoplay": true,
+        "autoplay_speed": 4,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "reset_spacing": false
+      }
     }
   },
   "order": [
@@ -1434,6 +1578,7 @@
     "sport_usage_scenarios_fbCF6D",
     "banner_with_text_MHEfCt",
     "counter_ENzqVc",
+    "bpz_testimonials_home",
     "1776255035a5a44ae8",
     "blog_posts_gEQLXT",
     "instagram_shop_jygw9E",
