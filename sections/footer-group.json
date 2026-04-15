@@ -14,20 +14,6 @@
     "anas_footer_pKUjqr": {
       "type": "anas-footer",
       "blocks": {
-        "menu_HUDRj6": {
-          "type": "menu",
-          "settings": {
-            "title": "Main Menu",
-            "menu": "collection"
-          }
-        },
-        "menu_D6Nm3F": {
-          "type": "menu",
-          "settings": {
-            "title": "Main Menu",
-            "menu": "customer-account-main-menu"
-          }
-        },
         "menu_qNPpkN": {
           "type": "menu",
           "settings": {
@@ -35,18 +21,32 @@
             "menu": "footer-1"
           }
         },
+        "menu_HUDRj6": {
+          "type": "menu",
+          "settings": {
+            "title": "Collection",
+            "menu": "collection"
+          }
+        },
+        "menu_D6Nm3F": {
+          "type": "menu",
+          "settings": {
+            "title": "Quick Links",
+            "menu": "customer-account-main-menu"
+          }
+        },
         "menu_qCGizi": {
           "type": "menu",
           "settings": {
-            "title": "Main Menu",
+            "title": "Polices",
             "menu": "footer"
           }
         }
       },
       "block_order": [
+        "menu_qNPpkN",
         "menu_HUDRj6",
         "menu_D6Nm3F",
-        "menu_qNPpkN",
         "menu_qCGizi"
       ],
       "name": "Custom Anas Footer",
