@@ -773,12 +773,12 @@
       "name": "Sport Image with Text",
       "settings": {
         "container": "container-fluid",
-        "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
+        "image": "shopify://shop_images/Mobile_size_jpg.jpg",
         "image_position": "left",
-        "content_bg_color": "#89d0f7",
+        "content_bg_color": "#e5e5e5",
         "content_text_color": "#111111",
-        "heading": "Why We Made This",
-        "text": "<p>We designed this piece to respect your shape, not squeeze it. Perfect for Yoga, HIIT, or styling for all-day wear.</p>"
+        "heading": "Move Freely. Live Boldly.",
+        "text": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>"
       }
     },
     "sport_usage_scenarios_fbCF6D": {
@@ -816,7 +816,7 @@
       ],
       "name": "Sport Usage Scenarios",
       "settings": {
-        "container": "container",
+        "container": "container-fluid",
         "bg_color": "#ffffff",
         "text_color": "#111111",
         "heading": "Engineered For",
@@ -866,6 +866,7 @@
         "text_a8xn3n",
         "buttons_ArBi9Q"
       ],
+      "disabled": true,
       "name": "t:sections.banner-with-text.name",
       "settings": {
         "container": "container",
@@ -941,6 +942,7 @@
         "counter_7DDtwd",
         "counter_xrdegB"
       ],
+      "disabled": true,
       "name": "t:sections.counter.name",
       "settings": {
         "heading": "",
