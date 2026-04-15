@@ -119,5 +119,9 @@
     {%- render 'content-bottom' -%}
     {%- render 'scripts-tag' -%}
     {{ shop.metafields.loox.global_html_body }}
-  {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
+  {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}
+{% render 'razorpay-magic-checkout' %}
+
+{% render 'razorpay-magic-sso' %}
+</body>
 </html>
