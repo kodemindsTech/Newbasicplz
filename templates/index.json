@@ -633,7 +633,7 @@
         "spacing_icon": "icon_circle",
         "padding_top": 20,
         "padding_bottom": 20,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "lookbook_REhNwB": {
@@ -817,11 +817,11 @@
       "name": "Sport Usage Scenarios",
       "settings": {
         "container": "container-fluid",
-        "bg_color": "#ffffff",
-        "text_color": "#111111",
         "heading": "Engineered For",
         "subheading": "Versatile performance for every workout",
-        "columns_desktop": 3
+        "columns_desktop": 3,
+        "bg_color": "#ffffff",
+        "text_color": "#111111"
       }
     },
     "banner_with_text_MHEfCt": {
