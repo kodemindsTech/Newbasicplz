@@ -349,7 +349,8 @@
     {%- endif -%}
 
     {%- for block in section.blocks -%}
-      {%- assign avatar_color = avatar_colors[forloop.index0 | modulo: 10] -%}
+      {%- assign loop_index = forloop.index0 | modulo: 10 -%}
+      {%- assign avatar_color = avatar_colors[loop_index] -%}
       {%- assign initials = block.settings.author_name | split: ' ' -%}
       {%- assign first_initial = initials[0] | slice: 0 -%}
       {%- assign last_initial = initials[1] | slice: 0 | default: '' -%}
