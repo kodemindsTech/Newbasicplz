@@ -606,9 +606,10 @@
       "name": "The BPZ Difference",
       "settings": {
         "container": "container-fluid",
-        "bg_color": "#ffffff",
+        "color_scheme": "",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "reset_spacing": false
       }
     },
     "counter_73n6J3": {
@@ -674,6 +675,7 @@
         "container": "strecth-width",
         "color_scheme": "",
         "custom_column": 4,
+        "columns_mobile": 4,
         "column_gap": 30,
         "icon_width": 84,
         "icon_spacing": 20,
@@ -911,9 +913,9 @@
     "information-tabs",
     "product-sidebar",
     "banner_with_text_bDGj6d",
+    "counter_73n6J3",
     "basicplz_aplus_content_8FcpH8",
     "basicplz_difference_qRiNdw",
-    "counter_73n6J3",
     "177545761579f33294",
     "banner_with_text_tyVFgm",
     "loox-product-reviews-app-section",
