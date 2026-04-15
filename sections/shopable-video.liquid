@@ -125,11 +125,12 @@
                       style="--aspect-ratio: {{ aspect_ratio }}"
                     >
                       <video
-                        controls="false"
-                        loop="true"
-                        muted="true"
-                        playsinline="true"
-                        autoplay="true"
+                        loop
+                        muted
+                        playsinline
+                        webkit-playsinline
+                        autoplay
+                        preload="auto"
                         poster="{{ block.settings.video_local.preview_image.src | image_url }}"
                         src="{{ block.settings.video_local.sources[1].url }}"
                       ></video>
@@ -222,11 +223,13 @@
                     style="--aspect-ratio: {{ aspect_ratio }}"
                   >
                     <video
-                      controls="false"
-                      loop="true"
-                      muted="true"
-                      playsinline="true"
-                      autoplay="true"
+                      loop
+                      muted
+                      playsinline
+                      webkit-playsinline
+                      autoplay
+                      preload="auto"
+                      poster="{{ block.settings.video_local.preview_image.src | image_url }}"
                       src="{{ block.settings.video_local.sources[1].url }}"
                     ></video>
                   </a>
@@ -326,6 +329,64 @@
   defer="defer"
   type="module"
 ></script>
+
+<script>
+(function() {
+  // iOS Safari Video Autoplay Fix
+  // iOS requires explicit JS .play() call — HTML autoplay attribute alone is not enough
+  function blsInitIosVideoAutoplay() {
+    var videos = document.querySelectorAll('.bls__section_shopable-inner video');
+    if (!videos.length) return;
+
+    // Force muted via JS (required for iOS)
+    videos.forEach(function(video) {
+      video.muted = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+    });
+
+    // IntersectionObserver: play when in viewport, pause when out
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          var video = entry.target;
+          video.muted = true;
+          if (entry.isIntersecting) {
+            var playPromise = video.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(function() {
+                // Autoplay blocked — show poster silently
+              });
+            }
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px 50px 0px' });
+
+      videos.forEach(function(video) {
+        observer.observe(video);
+      });
+    } else {
+      // Fallback for older browsers — just call play
+      videos.forEach(function(video) {
+        video.play().catch(function() {});
+      });
+    }
+  }
+
+  // Run on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', blsInitIosVideoAutoplay);
+  } else {
+    blsInitIosVideoAutoplay();
+  }
+
+  // Re-run after Swiper carousel initializes (slight delay)
+  setTimeout(blsInitIosVideoAutoplay, 800);
+  setTimeout(blsInitIosVideoAutoplay, 2000);
+})();
+</script>
 {% schema %}
 {
   "name": "t:sections.shopable-video.name",
