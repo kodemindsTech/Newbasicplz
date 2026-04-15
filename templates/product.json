@@ -495,8 +495,9 @@
       "blocks": {
         "heading_DzFBpm": {
           "type": "heading",
+          "disabled": true,
           "settings": {
-            "title": "Heading",
+            "title": "",
             "heading_fs": 40,
             "heading_fw": "default",
             "heading_tf": "unset",
@@ -507,16 +508,17 @@
         "text_3mqi9Y": {
           "type": "text",
           "settings": {
-            "txt_content": "",
+            "txt_content": "<p>Engineered for performance and comfort, our activewear is designed to move with you. From high-intensity workouts to everyday wear, each piece combines breathable fabrics, supportive fits, and stylish designs to keep you confident and comfortable.<br/></p><p>{{ product.metafields.custom.product_highlights | metafield_text }}</p>",
             "txt_fs": 16,
-            "txt_fw": "default",
-            "txt_tf": "unset",
-            "txt_mt": 0,
+            "txt_fw": "600",
+            "txt_tf": "uppercase",
+            "txt_mt": 31,
             "txt_mb": 25
           }
         },
         "buttons_iRH7xW": {
           "type": "buttons",
+          "disabled": true,
           "settings": {
             "btn_content": "Button",
             "button_type": "primary",
