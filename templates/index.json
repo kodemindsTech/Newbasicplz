@@ -773,12 +773,20 @@
       "name": "Sport Image with Text",
       "settings": {
         "container": "container-fluid",
+        "color_scheme": "",
         "image": "shopify://shop_images/Mobile_size_jpg.jpg",
         "image_position": "left",
+        "mobile_layout": "image_top",
+        "mobile_text_alignment": "text-left",
+        "text_alignment": "text-left",
+        "content_width": 500,
         "content_bg_color": "#93e8f1",
         "content_text_color": "#111111",
         "heading": "Move Freely. Live Boldly.",
-        "text": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>"
+        "text": "<p>Discover activewear engineered for the Indian body. Comfort, performance, and style — crafted for every move you make.</p>",
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "reset_spacing": false
       }
     },
     "sport_usage_scenarios_fbCF6D": {
@@ -817,11 +825,21 @@
       "name": "Sport Usage Scenarios",
       "settings": {
         "container": "container-fluid",
+        "color_scheme": "",
         "heading": "Engineered For",
         "subheading": "Versatile performance for every workout",
+        "text_alignment": "text-center",
+        "mobile_text_alignment": "text-center",
         "columns_desktop": 3,
+        "columns_mobile": "1",
+        "column_gap": 30,
+        "item_alignment": "text-center",
+        "mobile_item_alignment": "text-center",
         "bg_color": "#ffffff",
-        "text_color": "#111111"
+        "text_color": "#111111",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "reset_spacing": false
       }
     },
     "banner_with_text_MHEfCt": {
@@ -1005,7 +1023,7 @@
             "corner_styling": "soft",
             "header_text_color": "#000000",
             "text_color": "#000000",
-            "card_color": "#F9F9F9",
+            "card_color": "#f9f9f9",
             "stars_color": "",
             "arrows_color": "#000000",
             "transition_speed": 5,
