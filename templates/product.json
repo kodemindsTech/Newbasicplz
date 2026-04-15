@@ -528,6 +528,35 @@
       ],
       "settings": {}
     },
+    "basicplz_aplus_content_8FcpH8": {
+      "type": "basicplz-aplus-content",
+      "blocks": {
+        "tech_specs_ETw8qa": {
+          "type": "tech_specs",
+          "settings": {
+            "label_1": "Fabric",
+            "value_1": "80% Poly, 20% Spandex",
+            "label_2": "Fit",
+            "value_2": "Athletic / Tight",
+            "label_3": "Weight",
+            "value_3": "Ultra Lightweight",
+            "label_4": "Best For",
+            "value_4": "Yoga, Gym, Running"
+          }
+        }
+      },
+      "block_order": [
+        "tech_specs_ETw8qa"
+      ],
+      "name": "BPZ A+ Product Content",
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "reset_spacing": false
+      }
+    },
     "banner_with_text_bDGj6d": {
       "type": "banner-with-text",
       "blocks": {
@@ -777,6 +806,7 @@
     "information-tabs",
     "product-sidebar",
     "177545761579f33294",
+    "basicplz_aplus_content_8FcpH8",
     "banner_with_text_bDGj6d",
     "banner_with_text_tyVFgm",
     "loox-product-reviews-app-section",
