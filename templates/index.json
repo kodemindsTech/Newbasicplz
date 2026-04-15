@@ -1266,6 +1266,22 @@
     "product_testimonials_64i6j9": {
       "type": "product-testimonials",
       "blocks": {
+        "testimonials_JYgkzC": {
+          "type": "testimonials",
+          "settings": {
+            "description": "<p>You can add text content from press comments, reviews, or testimonials here.</p>",
+            "text_name": "Siarhei Dzenisenka",
+            "product_item": ""
+          }
+        },
+        "testimonials_M83akM": {
+          "type": "testimonials",
+          "settings": {
+            "description": "<p>You can add text content from press comments, reviews, or testimonials here.</p>",
+            "text_name": "Siarhei Dzenisenka",
+            "product_item": ""
+          }
+        },
         "testimonials_JFyN4N": {
           "type": "testimonials",
           "settings": {
@@ -1301,6 +1317,8 @@
         }
       },
       "block_order": [
+        "testimonials_JYgkzC",
+        "testimonials_M83akM",
         "testimonials_JFyN4N",
         "testimonials_3xdPYi",
         "testimonials_XyR4ih",
