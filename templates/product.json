@@ -821,6 +821,60 @@
         "reset_spacing": false
       }
     },
+    "faq_fWTqm3": {
+      "type": "faq",
+      "blocks": {
+        "faq_parent_Yzxdy6": {
+          "type": "faq_parent",
+          "settings": {
+            "title": "Support",
+            "heading_border": false,
+            "text_alignment": "text-left",
+            "h_font_size": 36,
+            "h_font_weight": "default"
+          }
+        },
+        "faq_RHTeap": {
+          "type": "faq",
+          "settings": {
+            "title": "{{ product.metafields.custom.q_1.value }}",
+            "content": "<p>{{ product.metafields.custom.a_1 | metafield_tag }}</p>"
+          }
+        },
+        "faq_fwxedg": {
+          "type": "faq",
+          "settings": {
+            "title": "{{ product.metafields.custom.q_2.value }}",
+            "content": "<p>{{ product.metafields.custom.a_2 | metafield_tag }}</p>"
+          }
+        },
+        "faq_waTUeB": {
+          "type": "faq",
+          "settings": {
+            "title": "{{ product.metafields.custom.q_3.value }}",
+            "content": "<p>{{ product.metafields.custom.a_3 | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_parent_Yzxdy6",
+        "faq_RHTeap",
+        "faq_fwxedg",
+        "faq_waTUeB"
+      ],
+      "name": "t:sections.faq.name",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
     "loox-product-reviews-app-section": {
       "type": "apps",
       "blocks": {
@@ -918,6 +972,7 @@
     "basicplz_difference_qRiNdw",
     "177545761579f33294",
     "banner_with_text_tyVFgm",
+    "faq_fWTqm3",
     "loox-product-reviews-app-section",
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
     "product-complementary",
