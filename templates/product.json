@@ -497,7 +497,7 @@
         "text_3mqi9Y": {
           "type": "text",
           "settings": {
-            "txt_content": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review</p>",
+            "txt_content": "",
             "txt_fs": 16,
             "txt_fw": "default",
             "txt_tf": "unset",
