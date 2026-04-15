@@ -35,32 +35,37 @@
     gap: 15px;
   }
   .bpz-aplus-{{ section.id }} .aplus-icon-circle {
-    width: clamp(100px, 15vw, 160px);
-    height: clamp(100px, 15vw, 160px);
+    width: var(--icon-size, 100px);
+    height: var(--icon-size, 100px);
     border: 2px solid currentColor;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 15px;
+    padding: 10px;
     transition: transform 0.3s ease;
   }
   .bpz-aplus-{{ section.id }} .aplus-icon-circle:hover {
     transform: scale(1.05);
   }
   .bpz-aplus-{{ section.id }} .aplus-icon-svg {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 8px;
+    width: 35%;
+    height: 35%;
+    margin-bottom: 5px;
+  }
+  .bpz-aplus-{{ section.id }} .aplus-icon-svg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
   .bpz-aplus-{{ section.id }} .aplus-icon-label {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    line-height: 1.2;
-    max-width: 90px;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    max-width: 80%;
   }
 
   /* ── Module: Split Feature ── */
@@ -73,12 +78,13 @@
     flex-direction: row-reverse;
   }
   .bpz-aplus-{{ section.id }} .aplus-split-image {
-    flex: 1;
+    flex: 0 0 var(--img-width, 50%);
     border-radius: 20px;
     overflow: hidden;
   }
   .bpz-aplus-{{ section.id }} .aplus-split-image img {
     width: 100%;
+    height: auto;
     display: block;
     transition: transform 0.8s ease;
   }
@@ -139,7 +145,14 @@
   <div class="{{ container }}">
     
     {%- for block in section.blocks -%}
-      <div class="aplus-module module-{{ block.type }}" {{ block.shopify_attributes }}>
+      {%- capture block_style -%}
+        {%- if block.type == 'icon_row' -%}
+          --icon-size: {{ block.settings.icon_size }}px;
+        {%- elsif block.type == 'split_feature' -%}
+          --img-width: {{ block.settings.img_width }}%;
+        {%- endif -%}
+      {%- endcapture -%}
+      <div class="aplus-module module-{{ block.type }}" style="{{ block_style }}" {{ block.shopify_attributes }}>
         
         {%- case block.type -%}
           
@@ -275,6 +288,16 @@
       "name": "Icon Features Row",
       "limit": 2,
       "settings": [
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "Icon Circular Size",
+          "min": 60,
+          "max": 200,
+          "step": 5,
+          "default": 100,
+          "unit": "px"
+        },
         { "type": "header", "content": "Icon 1" },
         { "type": "html", "id": "svg_1", "label": "SVG Icon", "default": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M12 18V6\"/><path d=\"M8 10l4-4 4 4\"/></svg>" },
         { "type": "text", "id": "label_1", "label": "Label", "default": "Moisture Wicking" },
@@ -294,6 +317,16 @@
       "name": "Image & Text Split",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "range",
+          "id": "img_width",
+          "label": "Image Column Width",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "default": 50,
+          "unit": "%"
+        },
         { 
           "type": "select", "id": "layout", "label": "Image Position", "default": "left",
           "options": [
