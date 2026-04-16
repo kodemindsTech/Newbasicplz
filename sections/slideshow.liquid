@@ -143,121 +143,51 @@
                 style="{% if slide_height == 'adapt' %}{% if video_local != blank %}--aspect-ratio: {{ video_local.aspect_ratio }};{% else %}--aspect-ratio: {{ ratio_dk }};--aspect-ratio-mb: {{ ratio_mb }};{% endif %}{% endif %}{% if slide_height != 'adapt' %} --section-dk:{{ height_dk }}px;--section-tb:{{ height_tb }}px;--section-mb:{{ height_mb }}px;{% endif %}"
               >
                 {% if video_local != blank %}
-                  <div
-                    class="desktop"
-                  >
+                  <div class="desktop">
                     {%- if video_local != blank -%}
+                      {%- if image_link != blank -%}
+                        <a href="{{ image_link }}" class="slide-bg-image-link absolute inset-0 z-1"></a>
+                      {%- endif -%}
                       {%- if forloop.first -%}
-                        <div
-                          class="slide-bg-image absolute inset-0"
-                        >
-                          {{
-                            video_local
-                            | video_tag: loop: 'loop', muted: true, playsinline: true, autoplay: true, controls: false
-                          }}
+                        <div class="slide-bg-image absolute inset-0">
+                          {{ video_local | video_tag: loop: 'loop', muted: true, playsinline: true, autoplay: true, controls: false }}
                         </div>
                       {%- else -%}
-                        <div
-                          class="slide-bg-image absolute inset-0 video-slider"
-                          data-video="{{ video_local.sources[1].url }}"
-                          data-poster="{{ shop.domain }}/cdn/shop/{{ video_local.preview_image.src }}"
-                        ></div>
+                        <div class="slide-bg-image absolute inset-0 video-slider" data-video="{{ video_local.sources[1].url }}" data-poster="{{ shop.domain }}/cdn/shop/{{ video_local.preview_image.src }}"></div>
                       {%- endif -%}
                     {%- else -%}
-                      <div
-                        class="placeholder-background absolute inset-0"
-                      >
+                      <div class="placeholder-background absolute inset-0">
                         {%- render 'placeholder-render' | type: 'image' -%}
                       </div>
                     {%- endif -%}
                   </div>
                 {% else %}
-                  <div
+                  <{% if image_link != blank %}a href="{{ image_link }}"{% else %}div{% endif %}
                     class="sf-slider__link absolute inset-0"
                     style="--aspect-ratio: {{ ratio_dk }};--aspect-ratio-mb: {{ ratio_mb }};--point:{{ image.presentation.focal_point }};"
                   >
                     {%- if image != blank -%}
                       {%- if forloop.first -%}
-                        <picture
-                          class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %}"
-                        >
+                        <picture class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %}">
                           {%- if image_mobile != blank -%}
-                            <source
-                              media="(max-width: 767px)"
-                              srcset="
-                                {%- if image_mobile.width >= 450 -%}{{ image_mobile | image_url: width: 450 }} 450w,{%- endif -%}
-                                {%- if image_mobile.width >= 660 -%}{{ image_mobile | image_url: width: 660 }} 660w,{%- endif -%}
-                                {%- if image_mobile.width >= 900 -%}{{ image_mobile | image_url: width: 900 }} 900w,{%- endif -%}
-                                {%- if image_mobile.width >= 1320 -%}{{ image_mobile | image_url: width: 1320 }} 1320w,{%- endif -%}
-                                {%- if image_mobile.width >= 1800 -%}{{ image_mobile | image_url: width: 1800 }} 1800w,{%- endif -%}
-                                {%- if image_mobile.width >= 2136 -%}{{ image_mobile | image_url: width: 2136 }} 2136w,{%- endif -%}
-                                {%- if image_mobile.width >= 2400 -%}{{ image_mobile | image_url: width: 2400 }} 2400w,{%- endif -%}
-                                {%- if image_mobile.width >= 3600 -%}{{ image_mobile | image_url: width: 3600 }} 3600w,{%- endif -%}
-                                {{ image_mobile | image_url }} {{ image_mobile.width }}w
-                              "
-                              alt="{{ image_mobile.alt }}"
-                              sizes="100vw"
-                              height="{{ image_mobile.height }}"
-                              width="{{ image_mobile.width }}"
-                            >
+                            <source media="(max-width: 767px)" srcset="{%- if image_mobile.width >= 450 -%}{{ image_mobile | image_url: width: 450 }} 450w,{%- endif -%}{%- if image_mobile.width >= 660 -%}{{ image_mobile | image_url: width: 660 }} 660w,{%- endif -%}{%- if image_mobile.width >= 900 -%}{{ image_mobile | image_url: width: 900 }} 900w,{%- endif -%}{%- if image_mobile.width >= 1320 -%}{{ image_mobile | image_url: width: 1320 }} 1320w,{%- endif -%}{%- if image_mobile.width >= 1800 -%}{{ image_mobile | image_url: width: 1800 }} 1800w,{%- endif -%}{%- if image_mobile.width >= 2136 -%}{{ image_mobile | image_url: width: 2136 }} 2136w,{%- endif -%}{%- if image_mobile.width >= 2400 -%}{{ image_mobile | image_url: width: 2400 }} 2400w,{%- endif -%}{%- if image_mobile.width >= 3600 -%}{{ image_mobile | image_url: width: 3600 }} 3600w,{%- endif -%}{{ image_mobile | image_url }} {{ image_mobile.width }}w" alt="{{ image_mobile.alt }}" sizes="100vw" height="{{ image_mobile.height }}" width="{{ image_mobile.width }}">
                           {%- endif -%}
-                          {{
-                            image
-                            | image_url: width: image.width
-                            | image_tag:
-                              height: image.height,
-                              sizes: '100vw',
-                              widths: '450, 660, 900, 1320, 1800, 2136, 2400, 3600',
-                              width: image.width,
-                              alt: image.alt,
-                              loading: 'eager',
-                              fetchpriority: fetch_priority
-                          }}
+                          {{ image | image_url: width: image.width | image_tag: height: image.height, sizes: '100vw', widths: '450, 660, 900, 1320, 1800, 2136, 2400, 3600', width: image.width, alt: image.alt, loading: 'eager', fetchpriority: fetch_priority }}
                         </picture>
                       {%- else -%}
-                        <picture
-                          class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0"
-                        >
+                        <picture class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0">
                           {%- if image_mobile != blank -%}
-                            <source
-                              media="(max-width: 767px)"
-                              srcset="
-                                {%- if image_mobile.width >= 450 -%}{{ image_mobile | image_url: width: 450 }} 450w,{%- endif -%}
-                                {%- if image_mobile.width >= 660 -%}{{ image_mobile | image_url: width: 660 }} 660w,{%- endif -%}
-                                {%- if image_mobile.width >= 900 -%}{{ image_mobile | image_url: width: 900 }} 900w,{%- endif -%}
-                                {%- if image_mobile.width >= 1320 -%}{{ image_mobile | image_url: width: 1320 }} 1320w,{%- endif -%}
-                                {%- if image_mobile.width >= 1800 -%}{{ image_mobile | image_url: width: 1800 }} 1800w,{%- endif -%}
-                                {%- if image_mobile.width >= 2136 -%}{{ image_mobile | image_url: width: 2136 }} 2136w,{%- endif -%}
-                                {%- if image_mobile.width >= 2400 -%}{{ image_mobile | image_url: width: 2400 }} 2400w,{%- endif -%}
-                                {%- if image_mobile.width >= 3600 -%}{{ image_mobile | image_url: width: 3600 }} 3600w,{%- endif -%}
-                                {{ image_mobile | image_url }} {{ image_mobile.width }}w
-                              "
-                              alt="{{ image_mobile.alt }}"
-                              sizes="100vw"
-                              height="{{ image_mobile.height }}"
-                              width="{{ image_mobile.width }}"
-                            >
+                            <source media="(max-width: 767px)" srcset="{%- if image_mobile.width >= 450 -%}{{ image_mobile | image_url: width: 450 }} 450w,{%- endif -%}{%- if image_mobile.width >= 660 -%}{{ image_mobile | image_url: width: 660 }} 660w,{%- endif -%}{%- if image_mobile.width >= 900 -%}{{ image_mobile | image_url: width: 900 }} 900w,{%- endif -%}{%- if image_mobile.width >= 1320 -%}{{ image_mobile | image_url: width: 1320 }} 1320w,{%- endif -%}{%- if image_mobile.width >= 1800 -%}{{ image_mobile | image_url: width: 1800 }} 1800w,{%- endif -%}{%- if image_mobile.width >= 2136 -%}{{ image_mobile | image_url: width: 2136 }} 2136w,{%- endif -%}{%- if image_mobile.width >= 2400 -%}{{ image_mobile | image_url: width: 2400 }} 2400w,{%- endif -%}{%- if image_mobile.width >= 3600 -%}{{ image_mobile | image_url: width: 3600 }} 3600w,{%- endif -%}{{ image_mobile | image_url }} {{ image_mobile.width }}w" alt="{{ image_mobile.alt }}" sizes="100vw" height="{{ image_mobile.height }}" width="{{ image_mobile.width }}">
                           {%- endif -%}
-                          {{
-                            image
-                            | image_url: width: image.width
-                            | image_tag:
-                              height: image.height,
-                              sizes: '100vw',
-                              widths: '450, 660, 900, 1320, 1800, 2136, 2400, 3600',
-                              width: image.width,
-                              alt: image.alt
-                          }}
+                          {{ image | image_url: width: image.width | image_tag: height: image.height, sizes: '100vw', widths: '450, 660, 900, 1320, 1800, 2136, 2400, 3600', width: image.width, alt: image.alt }}
                         </picture>
                       {%- endif -%}
                     {%- else -%}
-                      <div
-                        class="placeholder-background {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0"
-                      >
+                      <div class="placeholder-background {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0">
                         {%- render 'placeholder-render' | type: 'image' -%}
                       </div>
                     {%- endif -%}
-                  </div>
+                  </{% if image_link != blank %}a{% else %}div{% endif %}>
                 {% endif %}
                 {% if bk_st.title != blank
                   or bk_st.subheading != blank
