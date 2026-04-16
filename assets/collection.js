@@ -253,7 +253,8 @@ var BlsEventCollectionShopify = (function() {
                 }
                 const price_format = Shopify.formatMoney(minPriceRange, cartStrings.money_format);
                 document.querySelector('.price-lable .min').innerHTML = price_format;
-                target.closest(".price-range").style.setProperty('--range-from', minRange.value / Number(target.getAttribute('max')) * 100 + '%');
+                const minAttr = Number(target.getAttribute('min')) || 0;
+                target.closest(".price-range").style.setProperty('--range-from', (minRange.value - minAttr) / (Number(target.getAttribute('max')) - minAttr) * 100 + '%');
             }, false);
             document.querySelector(options.rangeSliderMax).addEventListener("input", event => {
                 event.preventDefault();
@@ -267,7 +268,8 @@ var BlsEventCollectionShopify = (function() {
                 }
                 const price_format = Shopify.formatMoney(maxPriceRange, cartStrings.money_format);
                 document.querySelector('.price-lable .max').innerHTML = price_format;
-                target.closest(".price-range").style.setProperty('--range-to', maxRange.value / Number(target.getAttribute('max')) * 100 + '%');
+                const minAttr = Number(target.getAttribute('min')) || 0;
+                target.closest(".price-range").style.setProperty('--range-to', (maxRange.value - minAttr) / (Number(target.getAttribute('max')) - minAttr) * 100 + '%');
             }, false);
             document.querySelectorAll(options.rangeSlider).forEach(sliderRange => {
                 sliderRange.addEventListener("change", event => {

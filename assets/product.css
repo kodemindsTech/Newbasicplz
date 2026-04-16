@@ -1773,5 +1773,37 @@ table.custom-table-detail-product::after {
   padding-left: calc(var(--bs-gutter-x)* .5 + 20px);
   padding-top: 20px;
   padding-bottom: 20px;
+}
 
+/* Custom styles for Size Chart and Swatch Value injected globally here */
+body .swatch-selected-value,
+.bls__product-swatches-dropdown {
+    color: #111111 !important;
+}
+
+div button.scr-open-size-chart,
+div.best-fit-size-chart button.scr-open-size-chart {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #111 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #111 !important;
+    padding: 0 !important;
+    padding-bottom: 2px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    line-height: normal !important;
+    letter-spacing: normal !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+.bls__size-chart-wrapper-moved {
+    gap: 20px !important;
 }

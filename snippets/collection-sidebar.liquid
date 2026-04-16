@@ -416,7 +416,7 @@
                                 class="max-price-range"
                                 name="{{ filter.max_value.param_name }}"
                                 type="number"
-                                min="0"
+                                min="499"
                                 {%- if filter.max_value.value -%}
                                   {%- if uses_comma_decimals -%}
                                     value="{{ filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
@@ -461,8 +461,21 @@
                           else
                             assign range_max = filter.range_max | money_without_currency | replace: ',', ''
                           endif
-                          assign from = minPrice | times: 100 | divided_by: range_max | round: 2
-                          assign to = maxPrice | times: 100 | divided_by: range_max | round: 2
+                          assign range_max = range_max | times: 1
+                          assign range_diff = range_max | minus: 499
+                          if range_diff <= 0
+                            assign range_diff = 1
+                          endif
+                          assign minPriceAdj = minPrice | minus: 499
+                          if minPriceAdj < 0
+                            assign minPriceAdj = 0
+                          endif
+                          assign maxPriceAdj = maxPrice | minus: 499
+                          if maxPriceAdj < 0
+                            assign maxPriceAdj = 0
+                          endif
+                          assign from = minPriceAdj | times: 100 | divided_by: range_diff | round: 2
+                          assign to = maxPriceAdj | times: 100 | divided_by: range_diff | round: 2
                         -%}
                         <div
                           class="price-range"
@@ -476,7 +489,7 @@
                           <input
                             type="range"
                             class="range-slider range-slider-min"
-                            min="0"
+                            min="499"
                             max="{{ range_max }}"
                             value="{{ minPrice }}"
                             id="range-slider-min"
@@ -489,7 +502,7 @@
                           <input
                             type="range"
                             class="range-slider range-slider-max"
-                            min="0"
+                            min="499"
                             max="{{ range_max }}"
                             value="{{ maxPrice }}"
                             id="range-slider-max"
@@ -727,3 +740,4 @@
      display: none !important;
   }
 </style>
+

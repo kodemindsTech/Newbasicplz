@@ -35,7 +35,7 @@
                 href="{{ filter.url_to_remove }}"
                 class="bls__link-filter"
               >
-                {%- assign min_value = filter.min_value.value | default: 0 -%}
+                {%- assign min_value = filter.min_value.value | default: 49900 -%}
                 {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
                 {% if settings.currency_code_enabled %}
                   {{ min_value | money_with_currency }} - {{ max_value | money_with_currency }}
