@@ -288,17 +288,17 @@
                                 <a
                                   href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
                                   class="bls__link-filter{% if value.count == 0 and value.active == false %} disabled{% endif %}"
-                                  aria-label="{{ value.value }}"
+                                  aria-label="{{ value.label }}"
                                 >
                                   <div
                                     class="bls_tooltip swatch-option{{ attribute }}{% if value.active %} current-filter{% endif %}"
                                   >
                                     {% if iscolor %}
                                       <span
-                                        class="bls__product-color-swatches {{ color_swatches_style }} {{ color_swatches_size }} bls__{{ value.value | handleize }} clrbox"
+                                        class="bls__product-color-swatches {{ color_swatches_style }} {{ color_swatches_size }} bls__{{ value.label | handleize }} clrbox"
                                         data-color="{{ value.label | downcase }}"
                                         data-image=""
-                                        style="background-color:{{ value.value | downcase }};"
+                                        style="background-color:{{ value.label | downcase }};"
                                       ></span>
                                     {% else %}
                                       {{ value.label | escape }}
@@ -306,7 +306,7 @@
                                     <span
                                       class="bls_tooltip-content "
                                     >
-                                      {{- value.value -}}
+                                      {{- value.label -}}
                                     </span>
                                   </div>
                                 </a>
