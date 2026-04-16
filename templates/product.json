@@ -671,13 +671,13 @@
           "type": "tech_specs",
           "settings": {
             "label_1": "Fabric",
-            "value_1": "80% Poly, 20% Spandex{{ product.metafields.shopify.fabric | metafield_text: field: 'label' }}",
+            "value_1": "{{ product.metafields.custom.material.value }}",
             "label_2": "Fit",
-            "value_2": "Athletic / Tight",
+            "value_2": "{{ product.metafields.custom.fit.value }}",
             "label_3": "Weight",
             "value_3": "Ultra Lightweight",
             "label_4": "Best For",
-            "value_4": "Yoga, Gym, Running"
+            "value_4": "{{ product.metafields.shopify.activity | metafield_text: field: 'label' }}"
           }
         }
       },
