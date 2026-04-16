@@ -82,7 +82,7 @@
           "type": "product_title",
           "settings": {
             "font_size": 26,
-            "font_size_mobile": 36,
+            "font_size_mobile": 24,
             "text_align_mobile": "text-center"
           }
         },
@@ -394,6 +394,15 @@
             "title": "Description"
           }
         },
+        "custom_tab_tqg4j8": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Details",
+            "tab_content": "content",
+            "content": "<p>{{ product.metafields.custom.details | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
         "custom_tab_qnBpzy": {
           "type": "custom_tab",
           "settings": {
@@ -424,6 +433,7 @@
       },
       "block_order": [
         "5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5",
+        "custom_tab_tqg4j8",
         "custom_tab_qnBpzy",
         "de7d437d-d088-49b0-9426-0e78b2a44fd7",
         "cc1f49b6-1977-4f1f-9ab8-719556bd5832"
@@ -626,6 +636,7 @@
         "counter_cAhHJG",
         "counter_YrwUta"
       ],
+      "disabled": true,
       "name": "t:sections.counter.name",
       "settings": {
         "heading": "",
@@ -660,7 +671,7 @@
           "type": "tech_specs",
           "settings": {
             "label_1": "Fabric",
-            "value_1": "80% Poly, 20% Spandex",
+            "value_1": "80% Poly, 20% Spandex{{ product.metafields.shopify.fabric | metafield_text: field: 'label' }}",
             "label_2": "Fit",
             "value_2": "Athletic / Tight",
             "label_3": "Weight",
@@ -795,7 +806,7 @@
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
-        "image_position": "right",
+        "image_position": "left",
         "bn_design": "text_column",
         "text_align": "text-center",
         "text_horizontal_position": "left",

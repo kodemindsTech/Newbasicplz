@@ -166,7 +166,7 @@
         "progress_bar": true,
         "enable_sidebar": true,
         "sidebar_position": "left_sidebar",
-        "show_count": true
+        "show_count": false
       }
     },
     "sub-collection": {
