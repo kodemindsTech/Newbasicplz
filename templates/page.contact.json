@@ -138,6 +138,7 @@
     },
     "main": {
       "type": "page-contact",
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_border": false,
