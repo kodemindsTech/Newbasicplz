@@ -795,6 +795,7 @@
         "text_ME7RBC",
         "buttons_Abhpwc"
       ],
+      "disabled": true,
       "name": "t:sections.banner-with-text.name",
       "settings": {
         "container": "container",
