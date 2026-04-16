@@ -9,8 +9,22 @@
  */
 {
   "sections": {
+    "collobratiion_whEJEN": {
+      "type": "collobratiion",
+      "name": "Contact Form",
+      "settings": {
+        "heading": "Send us a message",
+        "contact_heading": "Get in Touch",
+        "contact_text": "<p>📧 Email: support@example.com</p><p>📞 Phone: +91-9876543210</p><p>📍 Location: New Delhi, India</p>",
+        "heading_size": "h1",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "basicplz_about_JQCFWV": {
       "type": "basicplz-about",
+      "disabled": true,
       "name": "BPZ About Us Content",
       "settings": {
         "content_width": 1100,
@@ -678,6 +692,7 @@
     }
   },
   "order": [
+    "collobratiion_whEJEN",
     "basicplz_about_JQCFWV",
     "main",
     "banner_with_text_yMHTEm",
