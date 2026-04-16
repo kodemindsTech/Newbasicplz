@@ -95,6 +95,7 @@
       "blocks": {
         "menu_collection_TXbppN": {
           "type": "menu_collection",
+          "disabled": true,
           "settings": {
             "text": "Shop",
             "open-link-newtab": true,
@@ -110,6 +111,7 @@
         },
         "menu_promotion_DximVU": {
           "type": "menu_promotion",
+          "disabled": true,
           "settings": {
             "text": "Product",
             "open-link-newtab": true,
