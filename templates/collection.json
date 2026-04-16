@@ -25,14 +25,13 @@
       "settings": {
         "container": "container-fluid",
         "color_scheme": "default-color-scheme",
-        "show_banner": true,
+        "show_banner": false,
         "use_collection_image": false,
-        "image": "shopify://shop_images/use-backage-image-add-and-also-in-square.png",
         "min_height": 200,
         "parallax": false,
         "show_overlay": true,
         "overlay": 10,
-        "design": "text-bellow-image",
+        "design": "text-overlay-image",
         "text_postion": "text-center"
       }
     },
@@ -148,21 +147,12 @@
             "type_product": "list",
             "maximum": 3
           }
-        },
-        "image_banner_gchgVp": {
-          "type": "image_banner",
-          "settings": {
-            "image": "shopify://shop_images/On_Trend_Picks_Option6_1x_8189e3d6-9e2c-4405-a71d-fa6651e3d352.webp",
-            "url": "shopify://products/long-sleeve-sweater",
-            "open_link": false
-          }
         }
       },
       "block_order": [
         "35c81196-1f20-4b1d-98e4-1bea284fe6d7",
         "filter_by_dynamic_3hijwq",
-        "2039056a-3cc3-4534-a522-d35bdfbaef6c",
-        "image_banner_gchgVp"
+        "2039056a-3cc3-4534-a522-d35bdfbaef6c"
       ],
       "settings": {
         "container": "container-fluid",

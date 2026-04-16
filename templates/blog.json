@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main-blog-heading": {
@@ -17,7 +26,6 @@
         "container": "container",
         "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
         "show_banner": true,
-        "image": "shopify:\/\/shop_images\/shop-banner.png",
         "min_height": 200,
         "parallax": false,
         "show_overlay": true,
@@ -31,17 +39,19 @@
       "blocks": {
         "7365bfb9-81e8-42fd-9c4d-c9c071279a7d": {
           "type": "categories",
+          "disabled": true,
           "settings": {
             "title": "Category",
-            "menu": "blog-categories"
+            "menu": ""
           }
         },
         "b392fde8-b681-4a99-8215-784c0ec20dc5": {
           "type": "recent_post",
+          "disabled": true,
           "settings": {
             "title": "Popular posts",
             "maximum": 3,
-            "aspect_ratio": "1\/1",
+            "aspect_ratio": "1/1",
             "custom_ratio": "21:9"
           }
         },
@@ -53,9 +63,9 @@
         },
         "afbeb768-1663-4898-a8f8-392e0694c68f": {
           "type": "image_banner",
+          "disabled": true,
           "settings": {
-            "image": "shopify:\/\/shop_images\/bn_sidebar_6b9646b8-9bf8-435b-83f7-5a5e2c1c851d.jpg",
-            "url": "shopify:\/\/collections\/dresses",
+            "url": "shopify://collections/dresses",
             "open_link": false
           }
         }
@@ -77,6 +87,7 @@
         "aspect_ratio": "original",
         "custom_ratio": "21:9",
         "hover_effect": "zoom",
+        "post_show_image": false,
         "post_show_author": true,
         "post_show_category": true,
         "post_show_date": true,
