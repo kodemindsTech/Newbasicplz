@@ -1,0 +1,315 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .contact-form-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  .step-block {
+    margin-bottom: 40px;
+  }
+
+  .step-block h3 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: #111;
+  }
+
+  .step-block label,
+  .step-block input,
+  .step-block select,
+  .step-block textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .step-block input,
+  .step-block select,
+  .step-block textarea {
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+    transition: border 0.3s;
+  }
+
+  .step-block input:focus,
+  .step-block select:focus,
+  .step-block textarea:focus {
+    outline: none;
+    border-color: #999;
+    background: #fff;
+  }
+
+  .quantity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+    margin-bottom: 24px;
+  }
+
+  .qty-item label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #333;
+  }
+
+  .qty-item input {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+    background: #f9f9f9;
+  }
+
+  .qty-item input:focus {
+    border-color: #999;
+    background: #fff;
+    outline: none;
+  }
+
+  .button {
+    background-color: #000;
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .button:hover {
+    background-color: #222;
+  }
+
+  .form-status.success {
+    padding: 12px;
+    border: 1px solid #cce5cc;
+    background: #eaf6ea;
+    color: #2d7a2d;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  @media screen and (max-width: 600px) {
+    .contact-form-wrapper {
+      padding: 20px;
+    }
+
+    .step-block h3 {
+      font-size: 1.2rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    <div class="contact-form-wrapper">
+      <h2 class="title h2">Custom T-Shirts for Teams, Events & Corporates – Fast & Easy!</h2>
+      <p class="rte">Upload your logo, choose placement, and order in bulk. Perfect for offices, events, and campaigns.</p>
+
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <p class="form-status success">Thanks! Our team will contact you within 48 hours with a quote and design preview.</p>
+        {% endif %}
+
+        <!-- Step 1 -->
+        <div class="step-block">
+          <h3>Step 1: Choose T-Shirt Style</h3>
+          <select name="contact[T-Shirt Type]">
+            <option>Round Neck</option>
+            <option>V-Neck</option>
+          </select>
+          <select name="contact[Sleeves]">
+            <option>Regular</option>
+            <option>Slim</option>
+            <option>Oversized</option>
+          </select>
+          <select name="contact[Gender]">
+            <option>Unisex</option>
+            <option>Men</option>
+            <option>Women</option>
+          </select>
+          <select name="contact[Fabric]">
+            <option>Cotton</option>
+            <option>Poly-Cotton</option>
+            <option>Dry Fit</option>
+          </select>
+          <input type="text" name="contact[Color Options]" placeholder="Color Options (e.g., Black, Navy)">
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-block">
+          <h3>Step 2: Upload Your Logo</h3>
+          <input type="file" name="contact[Logo Upload]" accept=".jpg,.png,.svg,.ai">
+          <textarea name="contact[Logo Instructions]" placeholder="Any special instructions (e.g. crop background)"></textarea>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-block">
+          <h3>Step 3: Logo Placement & Size</h3>
+          <label><input type="checkbox" name="contact[Placement]" value="Front – Left Chest"> Front – Left Chest</label>
+          <label><input type="checkbox" name="contact[Placement]" value="Front – Center"> Front – Center</label>
+          <label><input type="checkbox" name="contact[Placement]" value="Back – Center"> Back – Center</label>
+          <label><input type="checkbox" name="contact[Placement]" value="Sleeve – Left"> Sleeve – Left</label>
+          <label><input type="checkbox" name="contact[Placement]" value="Sleeve – Right"> Sleeve – Right</label>
+          <input type="text" name="contact[Placement Size]" placeholder="Size (e.g., 3x3 inches)">
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-block">
+          <h3>Step 4: Enter Quantity & Sizes</h3>
+          <div class="quantity-grid">
+            <div class="qty-item">
+              <label for="qty-xs">XS</label>
+              <input id="qty-xs" type="number" name="contact[XS]" min="0">
+            </div>
+            <div class="qty-item">
+              <label for="qty-s">S</label>
+              <input id="qty-s" type="number" name="contact[S]" min="0">
+            </div>
+            <div class="qty-item">
+              <label for="qty-m">M</label>
+              <input id="qty-m" type="number" name="contact[M]" min="0">
+            </div>
+            <div class="qty-item">
+              <label for="qty-l">L</label>
+              <input id="qty-l" type="number" name="contact[L]" min="0">
+            </div>
+            <div class="qty-item">
+              <label for="qty-xl">XL</label>
+              <input id="qty-xl" type="number" name="contact[XL]" min="0">
+            </div>
+            <div class="qty-item">
+              <label for="qty-xxl">XXL</label>
+              <input id="qty-xxl" type="number" name="contact[XXL]" min="0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-block">
+          <h3>Step 5: Delivery Timeline</h3>
+          <label><input type="radio" name="contact[Timeline]" value="Made to Order - 30 Days" checked> Made to Order – 30 Days</label>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-block">
+          <h3>Step 6: Delivery Address / Billing</h3>
+          <input type="text" name="contact[Full Name]" placeholder="Full Name *" required>
+          <input type="text" name="contact[Company Name]" placeholder="Company Name (optional)">
+          <input type="email" name="contact[email]" placeholder="Email Address *" required>
+          <input type="tel" name="contact[Phone]" placeholder="Mobile Number *" required>
+          <textarea name="contact[Address]" placeholder="Delivery Address *" required></textarea>
+          <input type="text" name="contact[GST]" placeholder="GST (optional)">
+        </div>
+
+        <!-- Submit -->
+        <div class="step-block">
+          <button type="submit" class="button">Request Quote & Mockup</button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Form",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Send us a message",
+      "label": "Form Heading"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact Info Heading",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_text",
+      "label": "Contact Info Content",
+      "default": "<p>📧 Email: support@example.com</p><p>📞 Phone: +91-9876543210</p><p>📍 Location: New Delhi, India</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1",
+      "label": "Heading Size"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form"
+    }
+  ]
+}
+{% endschema %}
