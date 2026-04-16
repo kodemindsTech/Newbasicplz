@@ -236,6 +236,7 @@
         },
         "prepaid_offer_NX8PNX": {
           "type": "prepaid_offer",
+          "disabled": true,
           "settings": {
             "text": "Prepaid orders get ₹50 off — applied at checkout"
           }
