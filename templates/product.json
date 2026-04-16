@@ -418,7 +418,7 @@
           "settings": {
             "title": "Shipping & Returns",
             "tab_content": "content",
-            "content": "<p>For all orders exceeding a value of 100USD shipping is offered for free. </p><p>Returns will be accepted for up to 10 days of Customer’s receipt or tracking number on unworn items. You, as a Customer, are obliged to inform us via email before you return the item.</p><p>Otherwise, standard shipping charges apply. Check out our delivery <a href=\"/pages/privacy-policy\" target=\"_blank\" title=\"Privacy Policy\">Terms & Conditions </a>for more details. </p>",
+            "content": "<p>All orders are processed within <strong>24 hours (Monday–Saturday)</strong>. Orders placed on Sundays or public holidays will be processed on the next business day. We offer <strong>fast delivery across India</strong>, with an estimated delivery time of <strong>2–3 business days</strong> from dispatch. Metro cities may receive orders earlier, while remote locations may take slightly longer.</p><p>We provide <strong>free shipping on all orders</strong>. Once your order is shipped, you will receive a <strong>tracking link via email or SMS</strong> to monitor your shipment in real time.</p><p>While we aim to deliver within the estimated timeline, delays may occur due to unforeseen circumstances such as weather conditions, courier issues, or other external factors. If your order is delayed beyond <strong>5 days</strong>, please contact us at <a><strong>contact@basicplz.com</strong></a> for assistance.</p><p>Customers are requested to provide a <strong>complete and accurate shipping address</strong> at checkout. We are not responsible for orders delivered to incorrect or incomplete addresses provided by the customer.</p>",
             "page": ""
           }
         },
@@ -427,7 +427,7 @@
           "settings": {
             "title": "Return Policies",
             "tab_content": "content",
-            "content": "<p>Returns will be accepted for up to 10 days of Customer’s receipt or tracking number on unworn items. You, as a Customer, are obliged to inform us via email before you return the item, only in the case of:</p><p>–  Received the wrong item.<br/>–  Item arrived not as expected (ie. damaged packaging).<br/>–  Item had defects.<br/>–  Over delivery time.<br/>–  The shipper does not allow the goods to be inspected before payment.</p><p>The returned product(s) must be in the original packaging, safety wrapped, undamaged and unworn. This means that the item(s) must be safely packed in a carton box for protection during transport, possibly the same carton used to ship to you as a customer.</p>",
+            "content": "<p>Returns will be accepted within <strong>15 days</strong> of delivery on unworn and unused items. As a customer, you are required to inform us via email before returning the product, only in the following cases: – Received the wrong item                       – Item arrived damaged or not as expected                                                     – Item has defects                                     – Delay in delivery                                                      – Shipper did not allow inspection before payment.</p><p>All returned product(s) must be in their <strong>original condition</strong>, with tags intact, unused, unworn, and packed in the <strong>original packaging</strong>. Items must be securely packed in a carton box (preferably the same one used for delivery) to ensure safe return during transit.</p>",
             "page": ""
           }
         }
