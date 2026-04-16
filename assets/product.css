@@ -1802,6 +1802,21 @@ div.best-fit-size-chart button.scr-open-size-chart {
     border-top: none !important;
     border-left: none !important;
     border-right: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+}
+
+div.best-fit-size-chart.scr-label {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+div.best-fit-size-chart svg {
+    margin: 0 !important;
 }
 
 .bls__size-chart-wrapper-moved {
