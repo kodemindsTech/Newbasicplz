@@ -636,6 +636,7 @@
         "counter_cAhHJG",
         "counter_YrwUta"
       ],
+      "disabled": true,
       "name": "t:sections.counter.name",
       "settings": {
         "heading": "",
