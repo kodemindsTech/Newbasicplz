@@ -795,7 +795,6 @@
         "text_ME7RBC",
         "buttons_Abhpwc"
       ],
-      "disabled": true,
       "name": "t:sections.banner-with-text.name",
       "settings": {
         "container": "container",
@@ -806,7 +805,7 @@
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "link": "",
         "open_link": "_blank",
-        "image_position": "right",
+        "image_position": "left",
         "bn_design": "text_column",
         "text_align": "text-center",
         "text_horizontal_position": "left",
