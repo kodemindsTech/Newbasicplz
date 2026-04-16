@@ -394,6 +394,15 @@
             "title": "Description"
           }
         },
+        "custom_tab_tqg4j8": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Details",
+            "tab_content": "content",
+            "content": "<p>{{ product.metafields.custom.details | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
         "custom_tab_qnBpzy": {
           "type": "custom_tab",
           "settings": {
@@ -424,6 +433,7 @@
       },
       "block_order": [
         "5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5",
+        "custom_tab_tqg4j8",
         "custom_tab_qnBpzy",
         "de7d437d-d088-49b0-9426-0e78b2a44fd7",
         "cc1f49b6-1977-4f1f-9ab8-719556bd5832"
