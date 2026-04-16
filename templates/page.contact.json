@@ -216,18 +216,6 @@
         "reset_spacing": false
       }
     },
-    "divider_JHJpBJ": {
-      "type": "divider",
-      "disabled": true,
-      "settings": {
-        "container": "container-fluid",
-        "border_height": 1,
-        "border_color": "#ebebeb",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": false
-      }
-    },
     "contact_form_gMmRVT": {
       "type": "contact-form",
       "settings": {
@@ -235,6 +223,17 @@
         "description": "",
         "text_alignment": "text-center",
         "container": "container-fluid"
+      }
+    },
+    "divider_JHJpBJ": {
+      "type": "divider",
+      "settings": {
+        "container": "container-fluid",
+        "border_height": 1,
+        "border_color": "#ebebeb",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
       }
     }
   },
@@ -244,7 +243,7 @@
     "banner_image_7GNeng",
     "main",
     "icon_box_4eCNUR",
-    "divider_JHJpBJ",
-    "contact_form_gMmRVT"
+    "contact_form_gMmRVT",
+    "divider_JHJpBJ"
   ]
 }
