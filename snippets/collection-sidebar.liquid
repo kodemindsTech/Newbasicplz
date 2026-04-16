@@ -366,8 +366,8 @@
                                 class="min-price-range"
                                 name="{{ filter.min_value.param_name }}"
                                 type="number"
-                                placeholder="0"
-                                min="0"
+                                placeholder="499"
+                                min="499"
                                 {%- if filter.min_value.value -%}
                                   {%- if uses_comma_decimals -%}
                                     value="{{ filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.' | round }}"
@@ -386,7 +386,7 @@
                                     -%}
                                   {% endif %}
                                 {%- else -%}
-                                  {%- assign minPrice = 0 -%}
+                                  {%- assign minPrice = 499 -%}
                                 {%- endif -%}
                                 max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                               >
