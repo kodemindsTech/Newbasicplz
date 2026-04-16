@@ -82,7 +82,7 @@
           "type": "product_title",
           "settings": {
             "font_size": 26,
-            "font_size_mobile": 36,
+            "font_size_mobile": 24,
             "text_align_mobile": "text-center"
           }
         },
