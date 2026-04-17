@@ -876,7 +876,7 @@
       ],
       "custom_css": [
         "h2,.bls__section {font-size: 22px;}",
-        ".bls__page-faq-title{font-size: 14px;}"
+        ".bls__page-faq-title {font-size: 14px;}"
       ],
       "name": "t:sections.faq.name",
       "settings": {
@@ -972,7 +972,7 @@
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     }
   },
