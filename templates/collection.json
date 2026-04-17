@@ -26,12 +26,12 @@
         "container": "container-fluid",
         "color_scheme": "default-color-scheme",
         "show_banner": true,
-        "use_collection_image": false,
+        "use_collection_image": true,
         "min_height": 200,
         "parallax": false,
         "show_overlay": true,
         "overlay": 10,
-        "design": "text-overlay-image",
+        "design": "text-bellow-image",
         "text_postion": "text-center"
       }
     },
