@@ -157,7 +157,8 @@
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "all-activewear-for-women"
+            "collection": "all-activewear-for-women",
+            "image": "shopify://shop_images/website_icon_Skorts_Shorts1.png"
           }
         },
         "collection_item_YLGCQC": {
@@ -196,6 +197,9 @@
         "collection_item_7mNpVT",
         "collection_item_KH7kGw"
       ],
+      "custom_css": [
+        ".bls__collection-title{display: none;}"
+      ],
       "name": "t:sections.collection-list.name",
       "settings": {
         "heading": "",
@@ -213,7 +217,7 @@
         "images_style": true,
         "image_ratio": "1/1",
         "custom_ratio": "21:9",
-        "custom_column": 4,
+        "custom_column": 7,
         "custom_column_mobile": 3,
         "custom_column_small_mobile": 3,
         "column_gap": 30,
