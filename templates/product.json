@@ -874,6 +874,10 @@
         "faq_fwxedg",
         "faq_waTUeB"
       ],
+      "custom_css": [
+        "h2,.bls__section {font-size: 22px;}",
+        ".bls__page-faq-title{font-size: 14px;}"
+      ],
       "name": "t:sections.faq.name",
       "settings": {
         "heading": "Frequently Asked Questions",
