@@ -13,9 +13,20 @@
       "type": "main-page",
       "disabled": true,
       "settings": {}
+    },
+    "contact_form_3Bi4HG": {
+      "type": "contact-form",
+      "name": "Contact form",
+      "settings": {
+        "heading": "",
+        "description": "<p></p>",
+        "text_alignment": "text-center",
+        "container": "container"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "contact_form_3Bi4HG"
   ]
 }
