@@ -26,11 +26,11 @@
             "slider_effect": "effect_fadeindown",
             "text_alignment": "center",
             "text_alignment_on_mobile": "center",
-            "subheading": "Subheading",
-            "title": "Heading",
-            "description": "<p>Description</p>",
+            "subheading": "",
+            "title": "",
+            "description": "",
             "image_link": "",
-            "button_text": "Shop now",
+            "button_text": "",
             "button_type": "primary"
           }
         }
@@ -67,67 +67,6 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
-      }
-    },
-    "banner_image_RmBTf7": {
-      "type": "banner-image",
-      "blocks": {
-        "image_banner_aic3dX": {
-          "type": "image_banner",
-          "settings": {
-            "banner_width": "12",
-            "banner_type": "image",
-            "image": "shopify://shop_images/SHOP_NOW.png",
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "link": "",
-            "open_link": "_blank",
-            "content_banner_horizontal": "Top",
-            "subtext": "",
-            "title": "",
-            "content": "",
-            "btn_content": "",
-            "button_type": "primary"
-          }
-        }
-      },
-      "block_order": [
-        "image_banner_aic3dX"
-      ],
-      "name": "t:sections.banner-image.name",
-      "settings": {
-        "heading": "",
-        "heading_border": false,
-        "description": "",
-        "text_alignment": "text-center",
-        "container": "strecth-width",
-        "color_scheme": "",
-        "show_box_background": false,
-        "color_background": "",
-        "bg_overlay": 100,
-        "column_gap": 30,
-        "layout_on_mobile": false,
-        "design_banner": "text-below-image",
-        "text_align": "text-left",
-        "hover_effect": "zoom",
-        "h_font_size": 36,
-        "h_font_weight": "default",
-        "h_spacing": 10,
-        "sub_font_size": 18,
-        "sub_font_weight": "default",
-        "sub_spacing": 10,
-        "des_font_size": 16,
-        "des_font_weight": "default",
-        "des_spacing": 30,
-        "button_font_size": 16,
-        "button_font_weight": "default",
-        "button_spacing": 0,
-        "image_behavior": "none",
-        "text_position": "top",
-        "content_on_mobile": false,
-        "reset_color_mb": false,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": true
       }
     },
     "main-collection-heading": {
@@ -331,7 +270,6 @@
   },
   "order": [
     "slideshow_ziPFF6",
-    "banner_image_RmBTf7",
     "main-collection-heading",
     "8498460c-0376-40d1-bafc-199edbe0edfc",
     "product-grid",
