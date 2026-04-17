@@ -427,7 +427,7 @@
           "settings": {
             "title": "Return Policies",
             "tab_content": "content",
-            "content": "<p>Returns will be accepted within <strong>15 days</strong> of delivery on unworn and unused items. As a customer, you are required to inform us via email before returning the product, only in the following cases: – Received the wrong item                       – Item arrived damaged or not as expected                                                     – Item has defects                                     – Delay in delivery                                                      – Shipper did not allow inspection before payment.</p><p>All returned product(s) must be in their <strong>original condition</strong>, with tags intact, unused, unworn, and packed in the <strong>original packaging</strong>. Items must be securely packed in a carton box (preferably the same one used for delivery) to ensure safe return during transit.</p>",
+            "content": "<p></p><ul><li>Returns accepted within <strong>15 days of delivery</strong></li><li>Items must be <strong>unused, unworn, with tags & original packaging</strong></li><li>Inform us via <strong>email before returning</strong></li><li>Returns accepted only if:Wrong item receivedItem damaged / not as expectedDefective itemDelivery delayNo inspection allowed before payment</li><li>Pack items <strong>securely in a carton box</strong> (preferably original) for safe return</li></ul>",
             "page": ""
           }
         }
