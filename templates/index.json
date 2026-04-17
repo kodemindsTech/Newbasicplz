@@ -217,7 +217,7 @@
         "count_font_weight": 400,
         "autoplay": true,
         "loop": false,
-        "show_arrow": false,
+        "show_arrow": true,
         "carousel_pagination": "carousel_none",
         "reveal_on_scroll": true,
         "padding_top": 36,
