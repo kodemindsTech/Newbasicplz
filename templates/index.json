@@ -758,8 +758,8 @@
         "text_spacing": 50,
         "text_title": false,
         "spacing_icon": "icon_circle",
-        "padding_top": 20,
-        "padding_bottom": 20,
+        "padding_top": 10,
+        "padding_bottom": 10,
         "reset_spacing": true
       }
     },
