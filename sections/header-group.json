@@ -51,7 +51,7 @@
       ],
       "name": "t:sections.announment-bar.name",
       "settings": {
-        "container": "container",
+        "container": "strecth-width",
         "homepage_only": false,
         "show_close": false,
         "show_mobile": true,
@@ -59,7 +59,7 @@
         "bar_font_size": 12,
         "bar_font_weight": 500,
         "bar_uppercase": true,
-        "s_text_time": 10,
+        "s_text_time": 19,
         "s_text_spacing": 50,
         "text_title": false,
         "spacing_icon": "icon_line",
