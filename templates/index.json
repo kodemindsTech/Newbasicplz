@@ -153,6 +153,38 @@
     "collection_list_qrTzwR": {
       "type": "collection-list",
       "blocks": {
+        "collection_item_rqgyKY": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "all-activewear-for-women",
+            "image": "shopify://shop_images/website_icons_pant.png"
+          }
+        },
+        "collection_item_DaLEy8": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "all-activewear-for-women",
+            "image": "shopify://shop_images/website_icons_Leggings.png"
+          }
+        },
+        "collection_item_Wg9FcR": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "all-activewear-for-women",
+            "image": "shopify://shop_images/website_icons_t-shirt.png"
+          }
+        },
+        "collection_item_LKGeMC": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "all-activewear-for-women",
+            "image": "shopify://shop_images/website_icon_sport_bra.png"
+          }
+        },
         "collection_item_re6UTg": {
           "type": "collection_item",
           "settings": {
@@ -161,44 +193,25 @@
             "image": "shopify://shop_images/website_icon_Skorts_Shorts1.png"
           }
         },
-        "collection_item_YLGCQC": {
+        "collection_item_49kaHY": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": "womens-bottomwear-for-gym"
-          }
-        },
-        "collection_item_yegtQN": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "womens-topwear-athleisure"
-          }
-        },
-        "collection_item_7mNpVT": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "sports-bras-for-women"
-          }
-        },
-        "collection_item_KH7kGw": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "women-jacket"
+            "collection": "all-activewear-for-women",
+            "image": "shopify://shop_images/website_icons_new_drop.png"
           }
         }
       },
       "block_order": [
+        "collection_item_rqgyKY",
+        "collection_item_DaLEy8",
+        "collection_item_Wg9FcR",
+        "collection_item_LKGeMC",
         "collection_item_re6UTg",
-        "collection_item_YLGCQC",
-        "collection_item_yegtQN",
-        "collection_item_7mNpVT",
-        "collection_item_KH7kGw"
+        "collection_item_49kaHY"
       ],
       "custom_css": [
-        ".bls__collection-title{display: none;}"
+        ".bls__collection-title {display: none;}"
       ],
       "name": "t:sections.collection-list.name",
       "settings": {
