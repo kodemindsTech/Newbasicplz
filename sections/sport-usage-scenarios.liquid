@@ -4,414 +4,164 @@
   assign bg_color = st.bg_color
   assign text_color = st.text_color
   assign columns_desktop = st.columns_desktop
-  assign columns_mobile = st.columns_mobile
   assign color_scheme = st.color_scheme
-  assign text_align = st.text_alignment
-  assign item_align = st.item_alignment
-
-  assign reset_spacing = ''
-  if st.reset_spacing
-    assign reset_spacing = ' remove_spacing'
-  endif
 -%}
 
 <style>
-  .sport-usage-{{ section.id }} {
-    {% unless color_scheme != blank %}
-    background-color: {{ bg_color }};
-    color: {{ text_color }};
-    {% endunless %}
-  }
-  .sport-usage-{{ section.id }} .su-header {
-    text-align: {{ text_align | replace: 'text-', '' }};
-    margin-bottom: 50px;
-  }
-  .sport-usage-{{ section.id }} .su-heading {
-    font-size: 32px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-  }
-  .sport-usage-{{ section.id }} .su-subheading {
-    font-size: 16px;
-    opacity: 0.8;
-  }
-  .sport-usage-{{ section.id }} .su-grid {
-    display: grid;
-    gap: {{ st.column_gap }}px;
-    grid-template-columns: repeat({{ columns_desktop }}, 1fr);
-  }
-  .sport-usage-{{ section.id }} .su-item {
-    text-align: {{ item_align | replace: 'text-', '' }};
-    padding: 20px;
-    transition: transform 0.3s ease;
-  }
-  .sport-usage-{{ section.id }} .su-item:hover {
-    transform: translateY(-5px);
-  }
-  .sport-usage-{{ section.id }} .su-icon-box {
-    width: {% if st.original_image_size %}auto{% else %}{{ st.icon_box_size }}px{% endif %};
-    height: {% if st.original_image_size %}auto{% else %}{{ st.icon_box_size }}px{% endif %};
-    {% unless st.remove_circle_background %}
-    background: rgba(0,0,0,0.06);
-    border-radius: 50%;
-    {% endunless %}
-    {% if item_align == 'text-center' %}
-      margin: 0 auto 20px;
-    {% elsif item_align == 'text-right' %}
-      margin: 0 0 20px auto;
-    {% else %}
-      margin: 0 0 20px 0;
-    {% endif %}
+.sport-usage-{{ section.id }} {
+  background-color: {{ bg_color }};
+  color: {{ text_color }};
+}
+
+.su-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.su-heading {
+  font-size: 32px;
+  font-weight: 800;
+}
+.su-subheading {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* DESKTOP GRID */
+.su-grid {
+  display: grid;
+  grid-template-columns: repeat({{ columns_desktop }}, 1fr);
+  gap: 30px;
+}
+
+.su-item {
+  text-align: center;
+  padding: 20px;
+}
+
+.su-icon-box {
+  width: 80px;
+  height: 80px;
+  background: #f2f2f2;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.su-icon-box img {
+  width: 40px;
+}
+
+.su-item-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.su-item-desc {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* MOBILE CAROUSEL */
+@media (max-width: 575px) {
+  .su-grid {
     display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
-  }
-  .sport-usage-{{ section.id }} .su-icon-box svg {
-    width: {{ st.icon_img_size }}px;
-    height: {{ st.icon_img_size }}px;
-  }
-  .sport-usage-{{ section.id }} .su-icon-box img {
-    width: {% if st.original_image_size %}auto{% else %}{{ st.icon_img_size }}px{% endif %};
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-  }
-  .sport-usage-{{ section.id }} .su-item-title {
-    font-size: 18px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .sport-usage-{{ section.id }} .su-item-desc {
-    font-size: 14px;
-    opacity: 0.7;
-    line-height: 1.5;
+    scroll-behavior: smooth;
   }
 
-  /* Tablet */
-  @media (max-width: 991px) {
-    .sport-usage-{{ section.id }} .su-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .su-item {
+    min-width: 100%;
+    flex: 0 0 100%;
   }
 
-  /* Mobile */
-  @media (max-width: 575px) {
-    .sport-usage-{{ section.id }} .su-grid {
-      grid-template-columns: repeat({{ columns_mobile }}, 1fr);
-    }
-    .sport-usage-{{ section.id }} .su-heading {
-      font-size: 24px;
-    }
-    .sport-usage-{{ section.id }} .su-header {
-      text-align: {{ st.mobile_text_alignment | replace: 'text-', '' }};
-      margin-bottom: 30px;
-    }
-    .sport-usage-{{ section.id }} .su-item {
-      text-align: {{ st.mobile_item_alignment | replace: 'text-', '' }};
-    }
-    .sport-usage-{{ section.id }} .su-icon-box {
-      {% if st.mobile_item_alignment == 'text-center' %}
-        margin: 0 auto 15px;
-      {% elsif st.mobile_item_alignment == 'text-right' %}
-        margin: 0 0 15px auto;
-      {% else %}
-        margin: 0 0 15px 0;
-      {% endif %}
-    }
+  .su-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 6px;
   }
+
+  .su-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+    opacity: 0.5;
+  }
+
+  .su-dot.active {
+    background: #000;
+    opacity: 1;
+  }
+}
 </style>
 
-<div
-  class="sport-usage-{{ section.id }} color-{{ color_scheme }} gradient{{ reset_spacing }}"
-  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
->
+<div class="sport-usage-{{ section.id }}">
   <div class="{{ container }}">
-    {%- if st.heading != blank or st.subheading != blank -%}
-      <div class="su-header">
-        {%- if st.heading != blank -%}
-          <h2 class="su-heading">{{ st.heading }}</h2>
-        {%- endif -%}
-        {%- if st.subheading != blank -%}
-          <p class="su-subheading">{{ st.subheading }}</p>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
+
+    <div class="su-header">
+      <h2 class="su-heading">{{ st.heading }}</h2>
+      <p class="su-subheading">{{ st.subheading }}</p>
+    </div>
 
     <div class="su-grid">
-      {%- for block in section.blocks -%}
-        <div class="su-item" {{ block.shopify_attributes }}>
+      {% for block in section.blocks %}
+        <div class="su-item">
           <div class="su-icon-box">
-            {%- if block.settings.icon_image != blank -%}
-              <img src="{{ block.settings.icon_image | image_url: width: 800 }}" alt="{{ block.settings.title }}" width="40" height="40" loading="lazy">
-            {%- elsif block.settings.icon_svg != blank -%}
-              {{ block.settings.icon_svg }}
-            {%- else -%}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
-            {%- endif -%}
+            {% if block.settings.icon_image != blank %}
+              <img src="{{ block.settings.icon_image | image_url: width: 200 }}">
+            {% endif %}
           </div>
-          {%- if block.settings.title != blank -%}
-            <h3 class="su-item-title">{{ block.settings.title }}</h3>
-          {%- endif -%}
-          {%- if block.settings.description != blank -%}
-            <p class="su-item-desc">{{ block.settings.description }}</p>
-          {%- endif -%}
+          <h3 class="su-item-title">{{ block.settings.title }}</h3>
+          <p class="su-item-desc">{{ block.settings.description }}</p>
         </div>
-      {%- endfor -%}
+      {% endfor %}
     </div>
+
+    <!-- DOTS -->
+    <div class="su-dots">
+      {% for block in section.blocks %}
+        <span class="su-dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></span>
+      {% endfor %}
+    </div>
+
   </div>
 </div>
 
-{% schema %}
-{
-  "name": "Sport Usage Scenarios",
-  "settings": [
-    {
-      "type": "header",
-      "content": "General"
-    },
-    {
-      "type": "select",
-      "id": "container",
-      "label": "Layout content",
-      "default": "container",
-      "options": [
-        { "value": "container", "label": "Default" },
-        { "value": "container-fluid", "label": "Fluid container" },
-        { "value": "full-width", "label": "Full width" }
-      ]
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Color schema"
-    },
-    {
-      "type": "header",
-      "content": "Section Header"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Main Heading",
-      "default": "Engineered For"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "Subheading",
-      "default": "Versatile performance for every workout"
-    },
-    {
-      "type": "select",
-      "id": "text_alignment",
-      "label": "Header alignment (Desktop)",
-      "default": "text-center",
-      "options": [
-        { "value": "text-left", "label": "Left" },
-        { "value": "text-center", "label": "Center" },
-        { "value": "text-right", "label": "Right" }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "mobile_text_alignment",
-      "label": "Header alignment (Mobile)",
-      "default": "text-center",
-      "options": [
-        { "value": "text-left", "label": "Left" },
-        { "value": "text-center", "label": "Center" },
-        { "value": "text-right", "label": "Right" }
-      ]
-    },
-    {
-      "type": "header",
-      "content": "Grid Layout"
-    },
-    {
-      "type": "range",
-      "id": "columns_desktop",
-      "min": 2,
-      "max": 6,
-      "step": 1,
-      "label": "Columns (Desktop)",
-      "default": 3
-    },
-    {
-      "type": "select",
-      "id": "columns_mobile",
-      "label": "Columns (Mobile)",
-      "default": "1",
-      "options": [
-        { "value": "1", "label": "1 column" },
-        { "value": "2", "label": "2 columns" }
-      ]
-    },
-    {
-      "type": "range",
-      "id": "column_gap",
-      "min": 10,
-      "max": 60,
-      "step": 5,
-      "label": "Gap between items",
-      "default": 30,
-      "unit": "px"
-    },
-    {
-      "type": "header",
-      "content": "Icon/Image Style"
-    },
-    {
-      "type": "checkbox",
-      "id": "original_image_size",
-      "label": "Use Original Image Size",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "remove_circle_background",
-      "label": "Remove Circle Background",
-      "default": false
-    },
-    {
-      "type": "range",
-      "id": "icon_box_size",
-      "min": 40,
-      "max": 200,
-      "step": 5,
-      "label": "Circle/Container Size",
-      "default": 80,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "icon_img_size",
-      "min": 20,
-      "max": 180,
-      "step": 2,
-      "label": "Icon/Image Size",
-      "default": 40,
-      "unit": "px"
-    },
-    {
-      "type": "header",
-      "content": "Item Alignment"
-    },
-    {
-      "type": "select",
-      "id": "item_alignment",
-      "label": "Item text alignment (Desktop)",
-      "default": "text-center",
-      "options": [
-        { "value": "text-left", "label": "Left" },
-        { "value": "text-center", "label": "Center" },
-        { "value": "text-right", "label": "Right" }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "mobile_item_alignment",
-      "label": "Item text alignment (Mobile)",
-      "default": "text-center",
-      "options": [
-        { "value": "text-left", "label": "Left" },
-        { "value": "text-center", "label": "Center" },
-        { "value": "text-right", "label": "Right" }
-      ]
-    },
-    {
-      "type": "header",
-      "content": "Colors (fallback)"
-    },
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background Color",
-      "default": "#ffffff",
-      "info": "Used only when no Color Schema is selected"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text Color",
-      "default": "#111111",
-      "info": "Used only when no Color Schema is selected"
-    },
-    {
-      "type": "header",
-      "content": "Section padding"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "default": 60,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "default": 60,
-      "unit": "px"
-    },
-    {
-      "type": "checkbox",
-      "id": "reset_spacing",
-      "label": "Remove default space between sections",
-      "default": false
-    }
-  ],
-  "blocks": [
-    {
-      "type": "scenario",
-      "name": "Scenario",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "icon_image",
-          "label": "Icon Image",
-          "info": "Upload a custom icon image (overrides SVG)"
-        },
-        {
-          "type": "html",
-          "id": "icon_svg",
-          "label": "Icon SVG (HTML)",
-          "info": "Paste your SVG code here. Used if no image uploaded."
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title",
-          "default": "GYM & TRAINING"
-        },
-        {
-          "type": "text",
-          "id": "description",
-          "label": "Short Description",
-          "default": "Engineered for maximum stability and sweat wicking."
-        }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Sport Usage Scenarios",
-      "blocks": [
-        { "type": "scenario", "settings": { "title": "Gym & Training" } },
-        { "type": "scenario", "settings": { "title": "Outdoor Running" } },
-        { "type": "scenario", "settings": { "title": "Yoga & Flow" } }
-      ]
-    }
-  ]
-}
-{% endschema %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.innerWidth > 575) return;
+
+  const container = document.querySelector(".sport-usage-{{ section.id }} .su-grid");
+  const dots = document.querySelectorAll(".sport-usage-{{ section.id }} .su-dot");
+
+  let index = 0;
+  const total = dots.length;
+
+  function updateSlider(i) {
+    container.scrollTo({
+      left: container.clientWidth * i,
+      behavior: "smooth"
+    });
+
+    dots.forEach(dot => dot.classList.remove("active"));
+    dots[i].classList.add("active");
+  }
+
+  // AUTOPLAY
+  setInterval(() => {
+    index = (index + 1) % total;
+    updateSlider(index);
+  }, 3000);
+
+  // DOT CLICK
+  dots.forEach(dot => {
+    dot.addEventListener("click", function () {
+      index = parseInt(this.dataset.index);
+      updateSlider(index);
+    });
+  });
+});
+</script>
