@@ -230,7 +230,7 @@
         "images_style": true,
         "image_ratio": "1/1",
         "custom_ratio": "21:9",
-        "custom_column": 7,
+        "custom_column": 6,
         "custom_column_mobile": 3,
         "custom_column_small_mobile": 3,
         "column_gap": 30,
