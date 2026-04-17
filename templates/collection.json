@@ -25,7 +25,7 @@
       "settings": {
         "container": "container-fluid",
         "color_scheme": "default-color-scheme",
-        "show_banner": false,
+        "show_banner": true,
         "use_collection_image": false,
         "min_height": 200,
         "parallax": false,
