@@ -239,11 +239,11 @@
         "collection_spacing": 0,
         "count_font_size": 14,
         "count_font_weight": 400,
-        "autoplay": false,
+        "autoplay": true,
         "loop": false,
         "show_arrow": false,
         "carousel_pagination": "carousel_none",
-        "reveal_on_scroll": false,
+        "reveal_on_scroll": true,
         "padding_top": 36,
         "padding_bottom": 39,
         "reset_spacing": false
