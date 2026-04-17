@@ -1549,8 +1549,7 @@
       "settings": {
         "heading": "",
         "custom_column": 3,
-        "mobile_columns": "3",
-        "carousel_mobile": true
+        "carousel_mobile": false
       }
     },
     "gallery_RJywBH": {
