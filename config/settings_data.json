@@ -79,10 +79,11 @@
     "cart_note": true,
     "cart_gift_wrap": true,
     "gift_wrap": "rokan-gift-card",
-    "cart_shipping_rates_calculator": true,
+    "cart_shipping_rates_calculator": false,
+    "cart_shipping_rates_days": false,
     "show_in_cart": true,
     "option_show_minicart": "inside",
-    "recommendation_product_type": "selected",
+    "recommendation_product_type": "auto",
     "select_product_recommendation": [
       "balloon-sleeved-dress",
       "balloon-sleeved-dress-copy",
