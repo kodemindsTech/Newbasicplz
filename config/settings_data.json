@@ -1,18 +1,9 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "current": {
     "purchase_code": "",
-    "favicon": "shopify://shop_images/logo_r-01.png",
-    "logo_image_desktop": "shopify://shop_images/logo_r-01.png",
-    "logo_image_mobile": "shopify://shop_images/logo_r-01.png",
+    "favicon": "shopify:\/\/shop_images\/logo_r-01.png",
+    "logo_image_desktop": "shopify:\/\/shop_images\/logo_r-01.png",
+    "logo_image_mobile": "shopify:\/\/shop_images\/logo_r-01.png",
     "logo_svg": "",
     "logo_width_desktop": 100,
     "logo_width_mobile": 80,
@@ -27,15 +18,15 @@
     "store_address": "502 New Design Str, Melbourne, Australia",
     "link_store_page": "our-stores",
     "label_location": "Store Location",
-    "social_twitter_link": "https://twitter.com/Blueskyteco",
-    "social_facebook_link": "https://www.facebook.com/blueskytechco/",
+    "social_twitter_link": "https:\/\/twitter.com\/Blueskyteco",
+    "social_facebook_link": "https:\/\/www.facebook.com\/blueskytechco\/",
     "social_pinterest_link": "",
-    "social_instagram_link": "https://www.instagram.com/blueskytech_company/",
+    "social_instagram_link": "https:\/\/www.instagram.com\/blueskytech_company\/",
     "social_tumblr_link": "",
     "social_snapchat_link": "",
-    "social_youtube_link": "https://www.youtube.com/@blueskytechco1885",
+    "social_youtube_link": "https:\/\/www.youtube.com\/@blueskytechco1885",
     "social_vimeo_link": "",
-    "social_tiktok_link": "https://www.tiktok.com/@shopify",
+    "social_tiktok_link": "https:\/\/www.tiktok.com\/@shopify",
     "general_layout": "default",
     "custom_width_bd": 1410,
     "container-fluil-max-width": 1410,
@@ -98,7 +89,7 @@
     "show_vendors": false,
     "product_style": "bls__product-style-2",
     "show_product_action_on_mobile": true,
-    "product_aspect_ratio": "3/4",
+    "product_aspect_ratio": "3\/4",
     "product_name_limit": 20,
     "product_name_font_size": 16,
     "product_name_weight": 500,
@@ -129,13 +120,13 @@
     "enable_cart_terms_conditions": false,
     "enable_product_terms_conditions": false,
     "enable_quickview_terms_conditions": false,
-    "content_terms_conditions": "<p> I agree with <a href=\"/pages/term-condition\" title=\"Term & Condition\">Terms & Conditions </a></p>",
+    "content_terms_conditions": "<p> I agree with <a href=\"\/pages\/term-condition\" title=\"Term & Condition\">Terms & Conditions <\/a><\/p>",
     "page_terms_conditions": "term-condition",
     "enable_eu_cookie_bar_gdpr": false,
-    "message_cookie": "<p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking <strong>\"Allow cookies\"</strong>, you consent to our use of cookies. <a href=\"/pages/privacy-policy\" target=\"_blank\" title=\"Privacy Policy\"><strong>More infor</strong></a></p>",
+    "message_cookie": "<p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking <strong>\"Allow cookies\"<\/strong>, you consent to our use of cookies. <a href=\"\/pages\/privacy-policy\" target=\"_blank\" title=\"Privacy Policy\"><strong>More infor<\/strong><\/a><\/p>",
     "cookie_button_text": "Allow cookies",
-    "loading_img": "shopify://shop_images/Logo2.gif",
-    "checkout_logo_image": "shopify://shop_images/logo.svg",
+    "loading_img": "shopify:\/\/shop_images\/Logo2.gif",
+    "checkout_logo_image": "shopify:\/\/shop_images\/logo.svg",
     "checkout_logo_size": "small",
     "checkout_accent_color": "#111111",
     "checkout_button_color": "#111111",
@@ -150,26 +141,26 @@
     "container": "full-width",
     "sticky_header": true,
     "sticky_header_mobile": true,
-    "popup_image": "shopify://shop_images/bg_43.jpg",
+    "popup_image": "shopify:\/\/shop_images\/bg_43.jpg",
     "show_newsletter": "hide_newsletter",
     "newsletter_width": 530,
     "show_promotion_mobile": false,
     "promotion_code": "UMINO50",
     "promotion_width": 500,
-    "promotion_banner": "shopify://shop_images/promotion.jpg",
+    "promotion_banner": "shopify:\/\/shop_images\/promotion.jpg",
     "promotion_title": "Cyber Monday",
-    "promotion_sub_title": "<p>Special Offer</p>",
-    "promotion_content": "Up to <span>50% Off</span>\nwhen using code \"[promotion_code]\"",
+    "promotion_sub_title": "<p>Special Offer<\/p>",
+    "promotion_content": "Up to <span>50% Off<\/span>\nwhen using code \"[promotion_code]\"",
     "show_before": true,
-    "bf_banner": "shopify://shop_images/before-you-leave.jpg",
+    "bf_banner": "shopify:\/\/shop_images\/before-you-leave.jpg",
     "bf_collection": "new-arrivals",
     "bf_heading": "Top sale!",
     "bf_sub_heading": "",
-    "bf_desc": "<p>Enter the code below at checkout to get 20% off your first order.</p><p><strong> \"[discount_code]\"</strong></p>",
+    "bf_desc": "<p>Enter the code below at checkout to get 20% off your first order.<\/p><p><strong> \"[discount_code]\"<\/strong><\/p>",
     "bf_label_bb": "Continue Shopping",
-    "bf_link_bb": "shopify://collections/all",
+    "bf_link_bb": "shopify:\/\/collections\/all",
     "footer_layout": "footer-1",
-    "help_chat": "<script type=\"lazyScriptScroll\">window.$crisp=[];window.CRISP_WEBSITE_ID=\"95dcdbc0-bd5b-43ca-8498-d3ee76f4a1e1\";(function(){d=document;s=d.createElement(\"script\");s.src=\"https://client.crisp.chat/l.js\";s.async=1;d.getElementsByTagName(\"head\")[0].appendChild(s);})();</script>",
+    "help_chat": "<script type=\"lazyScriptScroll\">window.$crisp=[];window.CRISP_WEBSITE_ID=\"95dcdbc0-bd5b-43ca-8498-d3ee76f4a1e1\";(function(){d=document;s=d.createElement(\"script\");s.src=\"https:\/\/client.crisp.chat\/l.js\";s.async=1;d.getElementsByTagName(\"head\")[0].appendChild(s);})();<\/script>",
     "show_promotion": false,
     "show_promotion_code": false,
     "global_css": "",
@@ -179,10 +170,10 @@
     "primary_color": "#d73f0f",
     "cart_discount_codes": true,
     "header_full_width": true,
-    "cookie_url": "shopify://pages/term-condition",
+    "cookie_url": "shopify:\/\/pages\/term-condition",
     "cookie_link_text": "Read more",
     "bf_label": "Continue Shopping",
-    "bf_link": "shopify://products/knotted-short-skirt",
+    "bf_link": "shopify:\/\/products\/knotted-short-skirt",
     "colors_solid_button_labels": "#ffffff",
     "colors_accent_1": "#121212",
     "gradient_accent_1": "",
@@ -298,7 +289,7 @@
           "1c680512-e088-43cf-8fee-827076f99874": {
             "type": "announcement",
             "settings": {
-              "text": "<p>Black Friday 50% Off! Limited time only:</p>",
+              "text": "<p>Black Friday 50% Off! Limited time only:<\/p>",
               "countdown_deadline": "11-11-2024"
             }
           }
@@ -339,7 +330,7 @@
           "show_language": true,
           "show_store_page": true,
           "show_message": true,
-          "message": "<p>Sign up for 10% off your first order: <a href=\"/account/\" title=\"/account/\"><span style=\"text-decoration:underline\"><strong>Sign Up</strong></span></a></p>",
+          "message": "<p>Sign up for 10% off your first order: <a href=\"\/account\/\" title=\"\/account\/\"><span style=\"text-decoration:underline\"><strong>Sign Up<\/strong><\/span><\/a><\/p>",
           "menu": ""
         }
       },
@@ -351,6 +342,34 @@
             "settings": {
               "color_name": "Black",
               "color_code": "#000000"
+            }
+          },
+          "color_cwx4Tt": {
+            "type": "color",
+            "settings": {
+              "color_name": "Forest Green",
+              "color_code": "#39616d"
+            }
+          },
+          "color_hNUMpP": {
+            "type": "color",
+            "settings": {
+              "color_name": "Ash Green",
+              "color_code": "#92938d"
+            }
+          },
+          "color_mEkYRE": {
+            "type": "color",
+            "settings": {
+              "color_name": "Grey Blue",
+              "color_code": "#2a3e61"
+            }
+          },
+          "color_KVya8e": {
+            "type": "color",
+            "settings": {
+              "color_name": "Sand Grey",
+              "color_code": "#e5e5e5"
             }
           },
           "color_eiadnm": {
@@ -510,6 +529,10 @@
         },
         "block_order": [
           "color_x9jmGE",
+          "color_cwx4Tt",
+          "color_hNUMpP",
+          "color_mEkYRE",
+          "color_KVya8e",
           "color_eiadnm",
           "color_J47tbb",
           "color_N8kBHc",
@@ -550,7 +573,7 @@
     "content_for_index": [],
     "blocks": {
       "14060646107696862457": {
-        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/judgeme_core\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
       }
