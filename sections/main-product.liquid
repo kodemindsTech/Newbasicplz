@@ -149,6 +149,11 @@
     .sticky-addtocart-show {
       padding-bottom: 0 !important;
     }
+    @media (max-width: 767px) {
+      .product-form__quantity {
+        display: none !important;
+      }
+    }
   </style>
 {%- endif -%}
 {%- if image_360 -%}
@@ -839,6 +844,13 @@
                           id="product-form"
                           class="mb-25"
                         >
+                          <style>
+                            @media (max-width: 767px) {
+                              .product-form__quantity, .bls__product-add-cart .product-form__quantity {
+                                display: none !important;
+                              }
+                            }
+                          </style>
                           {%- liquid
                             assign gift_card_recipient_feature_active = false
                             if block.settings.show_gift_card_recipient and product.gift_card?
@@ -1573,27 +1585,16 @@
                                 });
                               }
 
-                              button.addEventListener('click', () => {
-                                if (button.innerText === 'Check') {
+                              button.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                if (button.innerText.toUpperCase() === 'CHECK') {
                                   const pin = pincodeInput.value.trim();
                                   if (pin) {
-                                    loadCSV(deliveryData => {
-                                      const res = deliveryData.find(item => item.pincode === pin);
-                                      deliveryResult.style.display = 'flex';
-                                      if (res) {
-                                        appliedText.style.display = 'inline';
-                                        const daysMatch = res.estimatedTime.match(/\d+/);
-                                        const days = daysMatch ? parseInt(daysMatch[0]) : 5;
-                                        const d = new Date(); d.setDate(d.getDate() + days);
-                                        const fmt = d.toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-                                        deliveryResult.style.color = '#2e7d32';
-                                        deliveryResult.innerHTML = `<span class='delivery-icon-{{ block.id }}'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg></span> Delivery by ${fmt}`;
-                                        button.innerText = 'Change';
-                                      } else {
-                                        deliveryResult.style.color = '#d32f2f';
-                                        deliveryResult.innerHTML = 'Pincode not available for delivery.';
-                                      }
-                                    });
+                                    deliveryResult.style.display = 'flex';
+                                    appliedText.style.display = 'inline';
+                                    deliveryResult.style.color = '#2e7d32';
+                                    deliveryResult.innerHTML = `<span class='delivery-icon-{{ block.id }}'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg></span> Estimated delivery 2-3 days`;
+                                    button.innerText = 'Change';
                                   }
                                 } else {
                                   pincodeInput.value = ''; appliedText.style.display = 'none'; deliveryResult.style.display = 'none'; button.innerText = 'Check';

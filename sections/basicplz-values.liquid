@@ -205,6 +205,27 @@
       margin-bottom: 40px;
     }
   }
+  @media (max-width: 991px) {
+  .bpz-values-{{ section.id }} .bpz-values-footer {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-footer-image {
+    order: 2;
+    aspect-ratio: auto !important; /* ✅ Original size */
+  }
+
+  .bpz-values-{{ section.id }} .bpz-footer-image img {
+    height: auto !important;      /* ✅ No crop */
+    object-fit: contain !important; /* ✅ Full image visible */
+  }
+
+  .bpz-values-{{ section.id }} .bpz-footer-content {
+    order: 1;
+    max-width: 100%;
+  }
+}
 </style>
 
 <section id="values-{{ section.id }}" class="bpz-values-{{ section.id }} color-{{ color_scheme }} gradient{{ reset_spacing }}">

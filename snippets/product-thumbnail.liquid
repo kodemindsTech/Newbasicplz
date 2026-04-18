@@ -54,7 +54,7 @@
           class="bls__responsive-image product-single__media bls-image-js product-single__media--video product-single__media--{{ media.id }}"
           style="--aspect-ratio: {{ ratio }}"
         >
-          {{ media | video_tag: class: 'media-video', image_size: image_size_model, loop: 'loop', alt: media.alt }}
+          {{ media | video_tag: class: 'media-video', image_size: image_size_model, loop: 'loop', autoplay: true, muted: true, playsinline: true, controls: false, alt: media.alt }}
         </div>
       {% when 'model' %}
         <div class="bls__responsive-image product-single__media bls-image-js" style="--aspect-ratio: {{ ratio }}">

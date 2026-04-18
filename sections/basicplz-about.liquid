@@ -58,14 +58,23 @@
   .about-bpz-{{ section.id }} .content-image {
     background: #f5f5f5;
     border-radius: 20px;
-    aspect-ratio: 4/5;
+    {% if st.image_ratio == 'original' %}
+      aspect-ratio: auto;
+    {% else %}
+      aspect-ratio: 4/5;
+    {% endif %}
     overflow: hidden;
     position: relative;
   }
   .about-bpz-{{ section.id }} .content-image img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    {% if st.image_ratio == 'original' %}
+      height: auto;
+      object-fit: contain;
+    {% else %}
+      height: 100%;
+      object-fit: cover;
+    {% endif %}
   }
   .about-bpz-{{ section.id }} .content-body h3 {
     font-size: 32px;
@@ -207,6 +216,22 @@
       "type": "image_picker",
       "id": "image_1",
       "label": "Supporting Image"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image Ratio",
+      "options": [
+        {
+          "value": "original",
+          "label": "Original (Adopt to image)"
+        },
+        {
+          "value": "4/5",
+          "label": "Standard (4/5)"
+        }
+      ],
+      "default": "4/5"
     },
     {
       "type": "header",
