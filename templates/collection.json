@@ -1,1 +1,282 @@
+<<<<<<< HEAD
 {"sections":{"slideshow_ziPFF6":{"type":"slideshow","blocks":{"slider_item_PUtne8":{"type":"slider_item","settings":{"image":"shopify:\/\/shop_images\/SHOP_NOW_1_49f38dad-ca5c-40b9-89ff-b2c166a505e7.png","content_box":"content_in_container","content_custom_width":true,"content_width":50,"content_background_color":"","content_opacity":100,"horizontal_position":"left_position","vertical_position":"middle_position","slider_effect":"effect_fadeindown","text_alignment":"center","text_alignment_on_mobile":"center","subheading":"","title":"","description":"","image_link":"","button_text":"","button_type":"primary"}}},"block_order":["slider_item_PUtne8"],"name":"t:sections.slideshow.name","settings":{"container":"full-width","slide_height":"custom-height","color_scheme":"","image_behavior":"none","height_dk":200,"height_tb":150,"height_mb":60,"heading_font_size":50,"heading_font_weight":"default","heading_spacing":10,"subheading_font_size":12,"subheading_font_weight":"default","subheading_spacing":10,"description_font_size":24,"description_font_weight":"default","description_spacing":30,"design":"s-text-overlay-image","reset_color_mb":false,"show_arrow_desktop":false,"show_arrow_mobile":false,"show_bullet_desktop":false,"show_bullet_mobile":false,"autoplay":false,"autorotate_speed":5,"padding_top":0,"padding_bottom":0,"reset_spacing":true}},"main-collection-heading":{"type":"main-collection-heading","blocks":{"f06a38ad-a426-42c0-a5ff-48ae0218618e":{"type":"1","settings":{"text_fs":40}}},"block_order":["f06a38ad-a426-42c0-a5ff-48ae0218618e"],"settings":{"container":"container-fluid","color_scheme":"default-color-scheme","show_banner":false,"use_collection_image":false,"min_height":200,"parallax":false,"show_overlay":true,"overlay":10,"design":"text-bellow-image","text_postion":"text-center"}},"8498460c-0376-40d1-bafc-199edbe0edfc":{"type":"collection-list","blocks":{"template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-0":{"type":"collection_item","settings":{"title_collection":"","collection":"womens-bottomwear-for-gym"}},"template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-1":{"type":"collection_item","settings":{"title_collection":"","collection":"sports-bras-for-women"}},"template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-2":{"type":"collection_item","settings":{"title_collection":"SPORTSWEAR","collection":"sportswear"}},"template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-3":{"type":"collection_item","settings":{"title_collection":"SWEATERS","collection":"sweaters"}},"616f3472-abe6-41ef-8d49-4e190d1fc5cc":{"type":"collection_item","settings":{"title_collection":"TOP T-SHIRT","collection":"top-t-shirt"}},"36a53b4a-830c-4660-a410-d73343bf9d7d":{"type":"collection_item","settings":{"title_collection":"WINTER COAT","collection":"winter-coat"}}},"block_order":["template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-0","template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-1","template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-2","template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-3","616f3472-abe6-41ef-8d49-4e190d1fc5cc","36a53b4a-830c-4660-a410-d73343bf9d7d"],"disabled":true,"settings":{"heading":"","heading_border":false,"description":"","text_alignment":"text-center","container":"container-fluid","color_scheme":"scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485","design_layout":"carousel","design_collection":"design-6","hover_effect":"zoom","show_count_product":false,"custom_width_images":false,"width_image":180,"images_style":false,"image_ratio":"custom","custom_ratio":"100:118","custom_column":5,"custom_column_mobile":2,"custom_column_small_mobile":2,"column_gap":30,"collection_font_size":16,"collection_font_weight":400,"collection_spacing":0,"count_font_size":14,"count_font_weight":400,"autoplay":false,"loop":false,"show_arrow":true,"carousel_pagination":"carousel_none","reveal_on_scroll":false,"padding_top":0,"padding_bottom":0,"reset_spacing":false}},"product-grid":{"type":"main-collection-product","blocks":{"35c81196-1f20-4b1d-98e4-1bea284fe6d7":{"type":"categories","settings":{"title":"Collections","menu":"collection"}},"filter_by_dynamic_3hijwq":{"type":"filter_by_dynamic","settings":{}},"2039056a-3cc3-4534-a522-d35bdfbaef6c":{"type":"popular_product","settings":{"title":"Featured Product","collection":"all-activewear-for-women","type_product":"list","maximum":3}}},"block_order":["35c81196-1f20-4b1d-98e4-1bea284fe6d7","filter_by_dynamic_3hijwq","2039056a-3cc3-4534-a522-d35bdfbaef6c"],"settings":{"container":"strecth-width","enable_list_view":false,"products_column":4,"number_products_grid":12,"number_products_list":4,"pagination":"infinit_scrolling","product_page_count":true,"product_sort_options":true,"progress_bar":true,"enable_sidebar":true,"sidebar_position":"left_sidebar","show_count":false}},"sub-collection":{"type":"sub-collection","disabled":true,"settings":{"heading":"","heading_border":false,"description":"","text_alignment":"text-center","container":"container","color_scheme":"","design_layout":"carousel","design_collection":"design-1","hover_effect":"zoom","show_count_product":true,"hide_image_collection":false,"collection_center":false,"custom_width_images":false,"width_image":200,"images_style":"square","image_ratio":"3\/4","custom_ratio":"21:9","custom_column":6,"column_gap":30,"collection_font_size":16,"collection_font_weight":500,"collection_spacing":0,"count_font_size":14,"count_font_weight":400,"autoplay":false,"loop":false,"show_arrow":false,"carousel_pagination":"carousel_none","reveal_on_scroll":false,"padding_top":0,"padding_bottom":0,"reset_spacing":false}}},"order":["slideshow_ziPFF6","main-collection-heading","8498460c-0376-40d1-bafc-199edbe0edfc","product-grid","sub-collection"]}
+=======
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_ziPFF6": {
+      "type": "slideshow",
+      "blocks": {
+        "slider_item_PUtne8": {
+          "type": "slider_item",
+          "settings": {
+            "image": "shopify://shop_images/SHOP_NOW.png",
+            "content_box": "content_in_container",
+            "content_custom_width": true,
+            "content_width": 50,
+            "content_background_color": "",
+            "content_opacity": 100,
+            "horizontal_position": "left_position",
+            "vertical_position": "middle_position",
+            "slider_effect": "effect_fadeindown",
+            "text_alignment": "center",
+            "text_alignment_on_mobile": "center",
+            "subheading": "",
+            "title": "",
+            "description": "",
+            "image_link": "",
+            "button_text": "",
+            "button_type": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "slider_item_PUtne8"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full-width",
+        "slide_height": "custom-height",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "height_dk": 200,
+        "height_tb": 150,
+        "height_mb": 60,
+        "heading_font_size": 50,
+        "heading_font_weight": "default",
+        "heading_spacing": 10,
+        "subheading_font_size": 12,
+        "subheading_font_weight": "default",
+        "subheading_spacing": 10,
+        "description_font_size": 24,
+        "description_font_weight": "default",
+        "description_spacing": 30,
+        "design": "s-text-overlay-image",
+        "reset_color_mb": false,
+        "show_arrow_desktop": false,
+        "show_arrow_mobile": false,
+        "show_bullet_desktop": false,
+        "show_bullet_mobile": false,
+        "autoplay": false,
+        "autorotate_speed": 5,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": true
+      }
+    },
+    "main-collection-heading": {
+      "type": "main-collection-heading",
+      "blocks": {
+        "f06a38ad-a426-42c0-a5ff-48ae0218618e": {
+          "type": "1",
+          "settings": {
+            "text_fs": 40
+          }
+        }
+      },
+      "block_order": [
+        "f06a38ad-a426-42c0-a5ff-48ae0218618e"
+      ],
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "default-color-scheme",
+        "show_banner": false,
+        "use_collection_image": false,
+        "min_height": 200,
+        "parallax": false,
+        "show_overlay": true,
+        "overlay": 10,
+        "design": "text-bellow-image",
+        "text_postion": "text-center"
+      }
+    },
+    "8498460c-0376-40d1-bafc-199edbe0edfc": {
+      "type": "collection-list",
+      "blocks": {
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-0": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "womens-bottomwear-for-gym"
+          }
+        },
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-1": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "sports-bras-for-women"
+          }
+        },
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-2": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "SPORTSWEAR",
+            "collection": "sportswear"
+          }
+        },
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-3": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "SWEATERS",
+            "collection": "sweaters"
+          }
+        },
+        "616f3472-abe6-41ef-8d49-4e190d1fc5cc": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "TOP T-SHIRT",
+            "collection": "top-t-shirt"
+          }
+        },
+        "36a53b4a-830c-4660-a410-d73343bf9d7d": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "WINTER COAT",
+            "collection": "winter-coat"
+          }
+        }
+      },
+      "block_order": [
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-0",
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-1",
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-2",
+        "template--16567751475447__8498460c-0376-40d1-bafc-199edbe0edfc-16665857567f9937b1-3",
+        "616f3472-abe6-41ef-8d49-4e190d1fc5cc",
+        "36a53b4a-830c-4660-a410-d73343bf9d7d"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container-fluid",
+        "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
+        "design_layout": "carousel",
+        "design_collection": "design-6",
+        "hover_effect": "zoom",
+        "show_count_product": false,
+        "custom_width_images": false,
+        "width_image": 180,
+        "images_style": false,
+        "image_ratio": "custom",
+        "custom_ratio": "100:118",
+        "custom_column": 5,
+        "custom_column_mobile": 2,
+        "custom_column_small_mobile": 2,
+        "column_gap": 30,
+        "collection_font_size": 16,
+        "collection_font_weight": 400,
+        "collection_spacing": 0,
+        "count_font_size": 14,
+        "count_font_weight": 400,
+        "autoplay": false,
+        "loop": false,
+        "show_arrow": true,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product",
+      "blocks": {
+        "35c81196-1f20-4b1d-98e4-1bea284fe6d7": {
+          "type": "categories",
+          "settings": {
+            "title": "Collections",
+            "menu": "collection"
+          }
+        },
+        "filter_by_dynamic_3hijwq": {
+          "type": "filter_by_dynamic",
+          "settings": {}
+        },
+        "2039056a-3cc3-4534-a522-d35bdfbaef6c": {
+          "type": "popular_product",
+          "settings": {
+            "title": "Featured Product",
+            "collection": "all-activewear-for-women",
+            "type_product": "list",
+            "maximum": 3
+          }
+        }
+      },
+      "block_order": [
+        "35c81196-1f20-4b1d-98e4-1bea284fe6d7",
+        "filter_by_dynamic_3hijwq",
+        "2039056a-3cc3-4534-a522-d35bdfbaef6c"
+      ],
+      "settings": {
+        "container": "container-fluid",
+        "enable_list_view": false,
+        "products_column": 3,
+        "number_products_grid": 12,
+        "number_products_list": 4,
+        "pagination": "infinit_scrolling",
+        "product_page_count": true,
+        "product_sort_options": true,
+        "progress_bar": true,
+        "enable_sidebar": true,
+        "sidebar_position": "left_sidebar",
+        "show_count": false
+      }
+    },
+    "sub-collection": {
+      "type": "sub-collection",
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "design_layout": "carousel",
+        "design_collection": "design-1",
+        "hover_effect": "zoom",
+        "show_count_product": true,
+        "hide_image_collection": false,
+        "collection_center": false,
+        "custom_width_images": false,
+        "width_image": 200,
+        "images_style": "square",
+        "image_ratio": "3/4",
+        "custom_ratio": "21:9",
+        "custom_column": 6,
+        "column_gap": 30,
+        "collection_font_size": 16,
+        "collection_font_weight": 500,
+        "collection_spacing": 0,
+        "count_font_size": 14,
+        "count_font_weight": 400,
+        "autoplay": false,
+        "loop": false,
+        "show_arrow": false,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    }
+  },
+  "order": [
+    "slideshow_ziPFF6",
+    "main-collection-heading",
+    "8498460c-0376-40d1-bafc-199edbe0edfc",
+    "product-grid",
+    "sub-collection"
+  ]
+}
+>>>>>>> 576923e6082d4905fdcad83500c395c7a6471b23
