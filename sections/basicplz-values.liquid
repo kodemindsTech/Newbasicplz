@@ -20,7 +20,7 @@
 
   .bpz-values-{{ section.id }} .bpz-values-header {
     text-align: {{ text_align | replace: 'text-', '' }};
-    margin-bottom: 60px;
+    margin-bottom: 40px;
     max-width: 800px;
     {% if text_align == 'text-center' %}margin-left: auto; margin-right: auto;{% endif %}
   }
@@ -58,7 +58,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
-    margin-bottom: 60px;
+    margin-bottom: 40px;
   }
 
   .bpz-values-{{ section.id }} .bpz-value-card {
@@ -117,7 +117,7 @@
     grid-template-columns: 1fr 1.2fr;
     gap: 60px;
     align-items: center;
-    padding-top: 60px;
+    padding-top: 40px;
     border-top: 1px solid {{ st.card_border }};
   }
 
@@ -183,14 +183,24 @@
   }
 
   @media (max-width: 991px) {
+    .bpz-values-{{ section.id }} .bpz-values-grid {
+      margin-bottom: 30px;
+    }
     .bpz-values-{{ section.id }} .bpz-values-footer {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 30px;
+      padding-top: 30px;
     }
     .bpz-values-{{ section.id }} .bpz-footer-image {
       order: 2;
-      aspect-ratio: 16/9;
+      aspect-ratio: auto !important; /* ✅ Original size */
     }
+
+    .bpz-values-{{ section.id }} .bpz-footer-image img {
+      height: auto !important;      /* ✅ No crop */
+      object-fit: contain !important; /* ✅ Full image visible */
+    }
+
     .bpz-values-{{ section.id }} .bpz-footer-content {
       order: 1;
       max-width: 100%;
@@ -198,34 +208,20 @@
   }
 
   @media (max-width: 575px) {
+    .bpz-values-{{ section.id }} .bpz-values-grid {
+      margin-bottom: 20px;
+    }
+    .bpz-values-{{ section.id }} .bpz-values-footer {
+      padding-top: 20px;
+      gap: 20px;
+    }
     .bpz-values-{{ section.id }} .bpz-value-card {
       padding: 30px;
     }
     .bpz-values-{{ section.id }} .bpz-values-header {
-      margin-bottom: 40px;
+      margin-bottom: 30px;
     }
   }
-  @media (max-width: 991px) {
-  .bpz-values-{{ section.id }} .bpz-values-footer {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .bpz-values-{{ section.id }} .bpz-footer-image {
-    order: 2;
-    aspect-ratio: auto !important; /* ✅ Original size */
-  }
-
-  .bpz-values-{{ section.id }} .bpz-footer-image img {
-    height: auto !important;      /* ✅ No crop */
-    object-fit: contain !important; /* ✅ Full image visible */
-  }
-
-  .bpz-values-{{ section.id }} .bpz-footer-content {
-    order: 1;
-    max-width: 100%;
-  }
-}
 </style>
 
 <section id="values-{{ section.id }}" class="bpz-values-{{ section.id }} color-{{ color_scheme }} gradient{{ reset_spacing }}">
