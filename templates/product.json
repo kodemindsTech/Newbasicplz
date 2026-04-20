@@ -119,6 +119,16 @@
             "text_align_mobile": "center"
           }
         },
+        "custom_text_8Ypjdy": {
+          "type": "custom_text",
+          "settings": {
+            "content": "<p>INCLUSIVE OF TAXES</p><p></p>",
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "text_align_mobile": "text-center"
+          }
+        },
         "feature_item_wnMqGc": {
           "type": "feature_item",
           "settings": {
@@ -344,6 +354,7 @@
         "custom_text_8MBBKb",
         "836d9723-358d-4023-88a8-2d3b5907093e",
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
+        "custom_text_8Ypjdy",
         "feature_item_wnMqGc",
         "feature_item_ecRNAQ",
         "feature_item_UGJR8t",
