@@ -39,7 +39,7 @@
           {%- for block in blocks -%}
             {%- case block.type -%}
               {%- when '1' -%}
-                <h1 class="heading-title" style="--text-fs: {{ block.settings.text_fs }}px;">
+                <h1 class="heading-title" style="--text-fs: {{ block.settings.text_fs }}px; text-transform: {{ block.settings.text_tf }};">
                   {%- if block.settings.page_title != blank -%}
                     {{ block.settings.page_title }}
                   {%- else -%}
@@ -242,6 +242,30 @@
           "step": 1,
           "unit": "px",
           "default": 36
+        },
+        {
+          "type": "select",
+          "id": "text_tf",
+          "label": "Text Transform",
+          "default": "unset",
+          "options": [
+            {
+              "value": "unset",
+              "label": "None"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            }
+          ]
         }
       ]
     }

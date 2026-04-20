@@ -45,7 +45,7 @@
               {%- when '1' -%}
                 <h1
                   class="heading-title"
-                  style="--text-fs: {{ block.settings.text_fs }}px;"
+                  style="--text-fs: {{ block.settings.text_fs }}px; text-transform: {{ block.settings.text_tf }};"
                 >
                   {{ collection.title }}
                 </h1>
@@ -254,6 +254,30 @@
           "step": 1,
           "unit": "px",
           "default": 45
+        },
+        {
+          "type": "select",
+          "id": "text_tf",
+          "label": "Text Transform",
+          "default": "unset",
+          "options": [
+            {
+              "value": "unset",
+              "label": "None"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase"
+            }
+          ]
         }
       ]
     },
