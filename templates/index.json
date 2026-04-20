@@ -1514,7 +1514,7 @@
         "heading_border": false,
         "description": "",
         "text_align": "text-center",
-        "container": "container",
+        "container": "strecth-width",
         "color_scheme": "",
         "show_rating": true,
         "show_image": false,
