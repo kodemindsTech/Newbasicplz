@@ -60,6 +60,7 @@
     },
     "breadcrumb": {
       "type": "breadcrumb",
+      "disabled": true,
       "settings": {
         "container": "container-fluid",
         "color_scheme": "",
@@ -385,9 +386,9 @@
         "design": "thumbnails-left",
         "product_loading_effect": false,
         "sticky_product_information": true,
-        "image_action": "show_zoom_hover",
-        "zoom_type": "inner-2",
-        "hidden_zoom_mobile": false,
+        "image_action": "show_zoom_button",
+        "zoom_type": "external",
+        "hidden_zoom_mobile": true,
         "enable_video_looping": true,
         "thumbnails_mobile": "1",
         "use_variants_group": true,
