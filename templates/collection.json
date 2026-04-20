@@ -75,7 +75,8 @@
         "f06a38ad-a426-42c0-a5ff-48ae0218618e": {
           "type": "1",
           "settings": {
-            "text_fs": 40
+            "text_fs": 40,
+            "text_tf": "capitalize"
           }
         }
       },
