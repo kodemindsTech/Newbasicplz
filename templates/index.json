@@ -439,10 +439,10 @@
       ],
       "name": "t:sections.shopable-video.name",
       "settings": {
-        "heading": "",
+        "heading": "Shop By Reel",
         "heading_border": false,
         "description": "",
-        "text_alignment": "text-center",
+        "text_alignment": "text-left",
         "container": "strecth-width",
         "color_scheme": "",
         "section_type": "carousel",
