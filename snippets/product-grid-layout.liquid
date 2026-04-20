@@ -51,7 +51,7 @@
     {%- if collection.products.size == 0 -%}
       <div
         class="row row-cols-xl-{{ item_desktop }} "
-        style="--bs-gutter-x: {{ column_gap }}px"
+        style="--bs-gutter-x: {{ column_gap }}px !important; --bs-gutter-y: {{ column_gap }}px !important;"
       >
         {%- for i in (1..product_to_show) -%}
           <div
@@ -119,7 +119,7 @@
       <div
         id="bls__product-grid-{{ id }}"
         class="row row-cols-xl-{{ item_desktop }} {{ more_row }}{{ column_gap_tablet }}{{ column_gap_mobile }} {{ show_load_more }}"
-        style="--bs-gutter-x: {{ column_gap }}px"
+        style="--bs-gutter-x: {{ column_gap }}px !important; --bs-gutter-y: {{ column_gap }}px !important;"
         data-id="{{ section.id }}"
         data-r="{{ number_of_rows }}"
         data-d="{{ item_desktop }}"
@@ -200,7 +200,7 @@
   {%- if collection.products.size == 0 -%}
     <div
       class="row row-cols-xl-{{ item_desktop }}"
-      style="--bs-gutter-x: {{ column_gap }}px"
+      style="--bs-gutter-x: {{ column_gap }}px !important; --bs-gutter-y: {{ column_gap }}px !important;"
     >
       {%- for i in (1..product_to_show) -%}
         <div
@@ -243,7 +243,7 @@
     <div
       id="bls__product-grid-{{ id }}"
       class="row row-cols-xl-{{ item_desktop }} {{ more_row }}{{ column_gap_tablet }}{{ column_gap_mobile }}"
-      style="--bs-gutter-x: {{ column_gap }}px"
+      style="--bs-gutter-x: {{ column_gap }}px !important; --bs-gutter-y: {{ column_gap }}px !important;"
       data-id="{{ section.id }}"
       data-r="{{ number_of_rows }}"
       data-d="{{ item_desktop }}"

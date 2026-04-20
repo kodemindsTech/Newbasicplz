@@ -60,6 +60,18 @@
   class="section-{{ section.id }} section-collection-product"
   data-section-id="{{ section.id }}"
 >
+  {%- style -%}
+    .section-{{ section.id }} .bls__grid {
+      --bs-gutter-x: {{ st.column_gap }}px !important;
+      --bs-gutter-y: {{ st.column_gap }}px !important;
+    }
+    @media (max-width: 767px) {
+      .section-{{ section.id }} .bls__grid {
+        --bs-gutter-x: {{ st.column_gap_mb }}px !important;
+        --bs-gutter-y: {{ st.column_gap_mb }}px !important;
+      }
+    }
+  {%- endstyle -%}
   {%- if enable_sidebar and sidebar_ps == 'filter_canvas' -%}
     {%- render 'collection-sidebar',
       st: st,
@@ -416,6 +428,26 @@
       "max": 4,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column Gap",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "column_gap_mb",
+      "label": "Column Gap (Mobile)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 10
     },
     {
       "type": "range",
