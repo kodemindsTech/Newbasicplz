@@ -78,14 +78,24 @@
                   <img src="{{ section.settings.myntra_logo | img_url: 'x40' }}" alt="Myntra">
                  </a>
                {%- endif -%}
+               {%- if section.settings.ajio_logo != blank -%}
+                 <a href="{{ section.settings.ajio_url | default: '#' }}" target="_blank">
+                  <img src="{{ section.settings.ajio_logo | img_url: 'x40' }}" alt="Ajio">
+                 </a>
+               {%- endif -%}
                {%- if section.settings.nykaa_logo != blank -%}
                  <a href="{{ section.settings.nykaa_url | default: '#' }}" target="_blank">
-                  <img src="{{ section.settings.nykaa_logo | img_url: 'x40' }}" alt="Nykaa">
+                  <img src="{{ section.settings.nykaa_logo | img_url: 'x40' }}" alt="Nykaa Fashion">
                  </a>
                {%- endif -%}
                {%- if section.settings.amazon_logo != blank -%}
                  <a href="{{ section.settings.amazon_url | default: '#' }}" target="_blank">
                   <img src="{{ section.settings.amazon_logo | img_url: 'x40' }}" alt="Amazon">
+                 </a>
+               {%- endif -%}
+               {%- if section.settings.flipkart_logo != blank -%}
+                 <a href="{{ section.settings.flipkart_url | default: '#' }}" target="_blank">
+                  <img src="{{ section.settings.flipkart_logo | img_url: 'x40' }}" alt="Flipkart">
                  </a>
                {%- endif -%}
             </div>
@@ -449,13 +459,23 @@
     },
     {
       "type": "image_picker",
+      "id": "ajio_logo",
+      "label": "Ajio Logo"
+    },
+    {
+      "type": "url",
+      "id": "ajio_url",
+      "label": "Ajio URL"
+    },
+    {
+      "type": "image_picker",
       "id": "nykaa_logo",
-      "label": "Nykaa Logo"
+      "label": "Nykaa Fashion Logo"
     },
     {
       "type": "url",
       "id": "nykaa_url",
-      "label": "Nykaa URL"
+      "label": "Nykaa Fashion URL"
     },
     {
       "type": "image_picker",
@@ -466,6 +486,16 @@
       "type": "url",
       "id": "amazon_url",
       "label": "Amazon URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "flipkart_logo",
+      "label": "Flipkart Logo"
+    },
+    {
+      "type": "url",
+      "id": "flipkart_url",
+      "label": "Flipkart URL"
     }
   ],
   "blocks": [
