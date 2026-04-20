@@ -63,9 +63,11 @@
         "show_marketplaces": true,
         "marketplace_text": "Available On",
         "myntra_logo": "shopify://shop_images/About_us_2_desktop_1.png",
-        "myntra_url": "",
+        "myntra_url": "shopify://collections/new",
+        "ajio_url": "",
         "nykaa_url": "",
-        "amazon_url": ""
+        "amazon_url": "",
+        "flipkart_url": ""
       }
     },
     "footer_1_Q6KFEM": {
