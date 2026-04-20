@@ -65,7 +65,33 @@
 
     <!-- Bottom Bar -->
     <div class="af-bottom">
-      <p>{{ section.settings.copyright | replace: '[year]', '2026' }}</p>
+      <div class="af-bottom-flex">
+        <div class="af-copyright">
+          <p>{{ section.settings.copyright | replace: '[year]', '2026' }}</p>
+        </div>
+        {%- if section.settings.show_marketplaces -%}
+          <div class="af-marketplaces">
+            <span class="af-market-label">{{ section.settings.marketplace_text }}</span>
+            <div class="af-market-icons">
+               {%- if section.settings.myntra_logo != blank -%}
+                 <a href="{{ section.settings.myntra_url | default: '#' }}" target="_blank">
+                  <img src="{{ section.settings.myntra_logo | img_url: 'x40' }}" alt="Myntra">
+                 </a>
+               {%- endif -%}
+               {%- if section.settings.nykaa_logo != blank -%}
+                 <a href="{{ section.settings.nykaa_url | default: '#' }}" target="_blank">
+                  <img src="{{ section.settings.nykaa_logo | img_url: 'x40' }}" alt="Nykaa">
+                 </a>
+               {%- endif -%}
+               {%- if section.settings.amazon_logo != blank -%}
+                 <a href="{{ section.settings.amazon_url | default: '#' }}" target="_blank">
+                  <img src="{{ section.settings.amazon_logo | img_url: 'x40' }}" alt="Amazon">
+                 </a>
+               {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
 
   </div>
@@ -245,9 +271,68 @@
     opacity: 0.8;
   }
 
+  .anas-footer .af-bottom-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .anas-footer .af-copyright {
+    flex: 1;
+    min-width: 300px;
+  }
+
   .anas-footer .af-bottom p {
     margin: 0;
     line-height: 1.5;
+  }
+
+  .anas-footer .af-marketplaces {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .anas-footer .af-market-label {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+  }
+
+  .anas-footer .af-market-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 15px;
+    border-radius: 8px;
+  }
+
+  .anas-footer .af-market-icons img {
+    height: 24px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s;
+  }
+
+  .anas-footer .af-market-icons a:hover img {
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 768px) {
+    .anas-footer .af-bottom-flex {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .anas-footer .af-marketplaces {
+      align-items: center;
+    }
   }
 
   /* Mobile Responsive */
@@ -335,6 +420,52 @@
       "id": "copyright",
       "label": "Copyright Text",
       "default": "© [year] BASICPLZ. BASICPLZ - Promoted by Dreamgazer Private Ltd, A-82, Block A, Sector 83 Noida- 201305 Uttar Pradesh India. All right reserved."
+    },
+    {
+      "type": "header",
+      "content": "Marketplaces (Available On)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_marketplaces",
+      "label": "Show Marketplaces",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "marketplace_text",
+      "label": "Marketplace Heading",
+      "default": "Available On"
+    },
+    {
+      "type": "image_picker",
+      "id": "myntra_logo",
+      "label": "Myntra Logo"
+    },
+    {
+      "type": "url",
+      "id": "myntra_url",
+      "label": "Myntra URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "nykaa_logo",
+      "label": "Nykaa Logo"
+    },
+    {
+      "type": "url",
+      "id": "nykaa_url",
+      "label": "Nykaa URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "amazon_logo",
+      "label": "Amazon Logo"
+    },
+    {
+      "type": "url",
+      "id": "amazon_url",
+      "label": "Amazon URL"
     }
   ],
   "blocks": [
