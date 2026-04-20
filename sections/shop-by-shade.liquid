@@ -1,0 +1,336 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+  assign color_scheme = st.color_scheme
+  assign blocks = section.blocks
+  assign column_gap = st.column_gap
+  assign item_desktop = st.item_desktop
+  assign item_tablet = st.item_tablet
+  assign item_mobile = st.item_mobile
+-%}
+
+<section
+  class="bls__section {{ container }} color-{{ color_scheme }} gradient section-{{ section.id }} {% if st.reset_spacing %}remove_spacing{% endif %}"
+  id="{{ section.id }}"
+  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
+>
+  {%- if st.heading != blank or st.description != blank -%}
+    <div class="bls__section-header text-{{ st.text_alignment }}">
+      {%- if st.heading != blank -%}
+        <h2 class="bls__section-heading mb-5">
+          {{ st.heading }}
+        </h2>
+      {%- endif -%}
+      {%- if st.description != blank -%}
+        <div class="bls__section-des">
+          {{ st.description }}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div
+    id="bls__swiper-{{ section.id }}"
+    class="swiper bls__swiper shop-by-shade-carousel"
+    data-section-id="{{ section.id }}"
+    data-autoplay="{{ st.autoplay }}"
+    data-loop="{{ st.loop }}"
+    data-desktop="{{ item_desktop }}"
+    data-tablet="{{ item_tablet }}"
+    data-mobile="{{ item_mobile }}"
+    data-spacing="{{ column_gap }}"
+  >
+    <div class="swiper-wrapper">
+      {%- for block in blocks -%}
+        <div class="swiper-slide shop-by-shade-item" {{ block.shopify_attributes }}>
+          <div class="shade-card d-flex flex-column h-full">
+            <div class="shade-image overflow-hidden">
+              {%- if block.settings.image != blank -%}
+                <div class="bls__responsive-image bls-image-js" style="--aspect-ratio: {{ st.aspect_ratio }};">
+                  {{
+                    block.settings.image
+                    | image_url: width: 800
+                    | image_tag: loading: 'lazy', class: 'w-full h-full object-fit-cover'
+                  }}
+                </div>
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' | style: '--aspect-ratio: 1/1;' }}
+              {%- endif -%}
+            </div>
+            <div
+              class="shade-content p-20 d-flex flex-column flex-1"
+              style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
+            >
+              <h3 class="shade-title mb-10 uppercase" style="color: {{ block.settings.text_color }};">
+                {{ block.settings.title }}
+              </h3>
+              <div class="shade-desc mb-15 flex-1" style="color: {{ block.settings.text_color }};">
+                {{ block.settings.description }}
+              </div>
+              <a
+                href="{{ block.settings.link | default: '#' }}"
+                class="shade-link underline uppercase font-weight-600"
+                style="color: {{ block.settings.text_color }};"
+              >
+                {{- block.settings.link_label | default: 'Shop Now' -}}
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if st.show_arrows -%}
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    {%- endif -%}
+    {%- if st.show_pagination -%}
+      <div class="swiper-pagination"></div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .section-{{ section.id }} .shade-card {
+    transition: transform 0.3s ease;
+  }
+  .section-{{ section.id }} .shade-title {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    letter-spacing: var(--heading-letter-spacing);
+  }
+  .section-{{ section.id }} .shade-desc {
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+  .section-{{ section.id }} .shade-link {
+    font-size: 12px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .section-{{ section.id }} .swiper-button-next:after,
+  .section-{{ section.id }} .swiper-button-prev:after {
+    font-size: 18px;
+    color: #fff;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Shop by Shade Carousel",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Your Shade"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Standard" },
+        { "value": "container-fluid", "label": "Fluid" },
+        { "value": "full-width", "label": "Full Width" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "default": "1/1",
+      "options": [
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "4/5", "label": "Portrait (4:5)" },
+        { "value": "3/2", "label": "Landscape (3:2)" },
+        { "value": "auto", "label": "Adapt to Image" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Carousel Settings"
+    },
+    {
+      "type": "range",
+      "id": "item_desktop",
+      "label": "Items on Desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "item_tablet",
+      "label": "Items on Tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "item_mobile",
+      "label": "Items on Mobile",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap between items",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Enable Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show Pagination Bullets",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove Default Spacing",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shade",
+      "name": "Shade",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "color",
+          "id": "shade_bg_color",
+          "label": "Shade Background Color",
+          "default": "#7A2E31"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "CHERRY"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Lush, bold, made to leave a lasting impression. Obviously."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link Label",
+          "default": "Shop Cherry"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Shade Carousel",
+      "blocks": [
+        { "type": "shade", "settings": { "title": "CHERRY", "shade_bg_color": "#7A2E31" } },
+        { "type": "shade", "settings": { "title": "WINE", "shade_bg_color": "#4A2B3D" } },
+        { "type": "shade", "settings": { "title": "STEEL BLUE", "shade_bg_color": "#52627A" } },
+        { "type": "shade", "settings": { "title": "BROWN", "shade_bg_color": "#5E4646" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
