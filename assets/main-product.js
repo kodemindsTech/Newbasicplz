@@ -498,7 +498,6 @@ class VariantSelects extends HTMLElement {
       this.updateURL();
       this.updateVariantInput();
       this.renderProductInfo();
-      this.renderProductInfo();
       const sizeFieldset = this.querySelector('fieldset.size-option');
       if (sizeFieldset) {
         const isActive = !!sizeFieldset.querySelector('.bls__option-swatch.active');
