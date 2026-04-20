@@ -448,7 +448,7 @@ class VariantSelects extends HTMLElement {
             e.preventDefault();
             e.stopImmediatePropagation();
           }
-          const errorMsg = this.closest('section').querySelector('.size-error-message');
+          const errorMsg = document.querySelector('.size-error-message') || this.closest('section')?.querySelector('.size-error-message');
           if (errorMsg) {
             errorMsg.style.display = 'block';
             errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -501,7 +501,7 @@ class VariantSelects extends HTMLElement {
       const sizeFieldset = this.querySelector('fieldset.size-option');
       if (sizeFieldset) {
         const isActive = !!sizeFieldset.querySelector('.bls__option-swatch.active');
-        const errorMsg = this.closest('section').querySelector('.size-error-message');
+        const errorMsg = document.querySelector('.size-error-message') || this.closest('section')?.querySelector('.size-error-message');
         if (isActive) {
           if (errorMsg) errorMsg.style.display = 'none';
           if (this.currentVariant && this.currentVariant.available) {

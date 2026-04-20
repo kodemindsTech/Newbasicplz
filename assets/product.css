@@ -410,6 +410,26 @@
   animation: shake 0.4s ease-in-out;
 }
 
+@media (min-width: 768px) {
+  .group_btns, .bls__zoom-external {
+    display: none !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .bls__product-images .bls__responsive-image {
+     max-height: 85vh;
+     display: flex;
+     justify-content: center;
+  }
+  .product-single__media .bls__responsive-image img {
+      object-fit: contain !important;
+      max-height: 85vh !important;
+      width: auto !important;
+      position: relative !important;
+  }
+}
+
 .bls__product-icon:not(.origin-style):hover {
   background-color: var(--heading-color);
   color: var(--color-white);
