@@ -156,6 +156,7 @@
     }
   </style>
 {%- endif -%}
+
 {%- if image_360 -%}
   <script src="{{ 'threesixty.min.js' | asset_url }}" defer></script>
   {{ 'threesixty.min.css' | asset_url | stylesheet_tag }}
@@ -191,7 +192,7 @@
                       }
                     }
                   </style>
-                  <div class="bls__image-bottom-text-{{ block.id }} px-15" style="width: 100%; grid-column: 1 / -1; flex: 0 0 100%; clear: both; font-size: 12px; margin-top: 15px; margin-bottom: 5px; color: #777; text-align: center;" {{ block.shopify_attributes }}>
+                  <div class="bls__image-bottom-text bls__image-bottom-text-{{ block.id }} px-15" style="width: 100%; grid-column: 1 / -1; flex: 0 0 100%; clear: both; font-size: 12px; margin-top: 15px; margin-bottom: 5px; color: #777; text-align: center;" {{ block.shopify_attributes }}>
                     {{ block.settings.text }}
                   </div>
                 {%- endif -%}

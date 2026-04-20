@@ -410,9 +410,10 @@
   animation: shake 0.4s ease-in-out;
 }
 
-/* Hide zoom buttons on Tablet and Desktop */
-@media (min-width: 768px) {
-  .group_btns {
+/* Hide zoom buttons and model text on Desktop */
+@media (min-width: 992px) {
+  .group_btns,
+  .bls__image-bottom-text {
     display: none !important;
   }
 }
