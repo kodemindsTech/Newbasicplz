@@ -69,8 +69,8 @@
 }
 
 .bls__wishlist-page-main .bls__product-wishlist .bls__product-icon.active {
-    background-color: var(--color-white);
-    color: var(--heading-color);
+    background-color: transparent;
+    color: #ff0000;
 }
 
 .bls__wishlist-page-main .bls__product-wishlist .bls__product-icon.active:hover {

@@ -425,6 +425,35 @@ class VariantSelects extends HTMLElement {
         });
       };
     }
+    this.checkInitialSizeSelection();
+    this.initCartValidation();
+  }
+
+  checkInitialSizeSelection() {
+    const sizeFieldset = Array.from(this.querySelectorAll('fieldset')).find(f => f.querySelector('legend')?.textContent.trim().toLowerCase().includes('size'));
+    if (sizeFieldset) {
+      if (!sizeFieldset.querySelector('.bls__option-swatch.active')) {
+        this.toggleAddButton(true, window.variantStrings.addToCart);
+      }
+    }
+  }
+
+  initCartValidation() {
+    const form = document.getElementById(`product-form-${this.dataset.section}`);
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        const sizeFieldset = Array.from(this.querySelectorAll('fieldset')).find(f => f.querySelector('legend')?.textContent.trim().toLowerCase().includes('size'));
+        if (sizeFieldset && !sizeFieldset.querySelector('.bls__option-swatch.active')) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const errorMsg = this.querySelector('.size-error-message') || document.querySelector('.size-error-message');
+          if (errorMsg) {
+            errorMsg.style.display = 'block';
+          }
+          return false;
+        }
+      }, true);
+    }
   }
 
   onVariantChange(event) {
@@ -454,6 +483,12 @@ class VariantSelects extends HTMLElement {
       this.updateURL();
       this.updateVariantInput();
       this.renderProductInfo();
+      const sizeFieldset = Array.from(this.querySelectorAll('fieldset')).find(f => f.querySelector('legend')?.textContent.trim().toLowerCase().includes('size'));
+      if (sizeFieldset && sizeFieldset.querySelector('.bls__option-swatch.active')) {
+        const errorMsg = this.querySelector('.size-error-message') || document.querySelector('.size-error-message');
+        if (errorMsg) errorMsg.style.display = 'none';
+        this.toggleAddButton(false, "Go to Cart");
+      }
     }
   }
 
@@ -808,6 +843,9 @@ class VariantSelects extends HTMLElement {
       addButtonText.textContent = text;
     } else {
       addButtonText.textContent = window.variantStrings.addToCart;
+    }
+    if (text === "Go to Cart") {
+        addButton.removeAttribute("disabled");
     }
     if (!modifyClass) return;
   }

@@ -578,9 +578,15 @@
                                             endif
                                         endcase
                                       endfor
+                                    {%- liquid
+                                      assign is_size = false
+                                      assign opt_name = option.name | downcase
+                                      if opt_name == 'size'
+                                        assign is_size = true
+                                      endif
                                     -%}
                                     <div
-                                      class="bls__product-color-swatches bls-filter-group bls__option-swatch bls_tooltip relative ml-1 mr-10 {{ th_st.color_swatches_size }} {{ th_st.color_swatches_style }} bls__{{ value | downcase | replace: ' ', '-' }} {% if option.selected_value == value %} active{% endif %}"
+                                      class="bls__product-color-swatches bls-filter-group bls__option-swatch bls_tooltip relative ml-1 mr-10 {{ th_st.color_swatches_size }} {{ th_st.color_swatches_style }} bls__{{ value | downcase | replace: ' ', '-' }} {% if option.selected_value == value and is_size == false %} active{% endif %}"
                                       data-value="{{ value }}"
                                       {% if option_disabled %}
                                         data-disabled
@@ -619,11 +625,18 @@
                                       endfor
                                     -%}
                                     {% if selector_type != 'radio' %}
-                                      <div
-                                        {% if option_disabled %}
-                                          data-disabled
-                                        {% endif %}
-                                        class="bls__option-swatch bls_tooltip relative mr-10 {% if option.selected_value == value %} active{% endif %}"
+                                    {%- liquid
+                                      assign is_size = false
+                                      assign opt_name = option.name | downcase
+                                      if opt_name == 'size'
+                                        assign is_size = true
+                                      endif
+                                    -%}
+                                    <div
+                                      {% if option_disabled %}
+                                        data-disabled
+                                      {% endif %}
+                                      class="bls__option-swatch bls_tooltip relative mr-10 {% if option.selected_value == value and is_size == false %} active{% endif %}"
                                         data-value="{{ value | escape }}"
                                       >
                                         <label class="bls__product-swatches bls__{{ value }}">
@@ -632,11 +645,18 @@
                                         </label>
                                       </div>
                                     {% else %}
-                                      <div
-                                        {% if option_disabled %}
-                                          data-disabled
-                                        {% endif %}
-                                        class="bls__product-type-swatches-radio bls__option-swatch ml-1 mr-20 {% if option.selected_value == value %} active{% endif %}"
+                                    {%- liquid
+                                      assign is_size = false
+                                      assign opt_name = option.name | downcase
+                                      if opt_name == 'size'
+                                        assign is_size = true
+                                      endif
+                                    -%}
+                                    <div
+                                      {% if option_disabled %}
+                                        data-disabled
+                                      {% endif %}
+                                      class="bls__product-type-swatches-radio bls__option-swatch ml-1 mr-20 {% if option.selected_value == value and is_size == false %} active{% endif %}"
                                         data-value="{{ value | escape }}"
                                       >
                                         <label class="bls__product-swatches-radio">
@@ -948,9 +968,13 @@
                                   </div>
                                 {%- endif -%}
                                 <div
-                                  class="bls__product-action-inner flex flex-1"
+                                  class="bls__product-action-inner flex flex-1 flex-column"
                                   style="--bls__product-icon-radius: var(--btn-border-radius);"
                                 >
+                                  <div class="size-error-message mb-10" style="color: #ff0000; display: none; font-size: 14px; font-weight: 600;">
+                                    Size Select
+                                  </div>
+                                  <div class="flex flex-1">
                                   {%- if hidden_button_add_to_cart == blank -%}
                                     <button
                                       type="submit"
@@ -1015,6 +1039,7 @@
                                       <span class="bls_tooltip-content">{{ 'products.product.compare' | t }}</span>
                                     </button>
                                   {%- endif -%}
+                                  </div>
                                 </div>
                               </div>
                               {% if product.selected_or_first_available_variant.available

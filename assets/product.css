@@ -378,23 +378,32 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--bls__product-icon-radius, 50%);
-  background-color: var(--color-white);
+  background-color: transparent;
   transition: var(--bls__product-transition, 0.4s);
   cursor: pointer;
   font-size: 18px;
 }
 
-.bls__product-icon:not(.origin-style).active,
+.bls__product-icon:not(.origin-style).active {
+  color: #ff0000;
+}
+
+.bls__product-icon:not(.origin-style).active .picon-heart::before,
+.bls__product-icon:not(.origin-style).active i.picon-heart::before {
+  content: "\e870";
+}
+
+.bls__product-icon:not(.origin-style).active svg path,
+.bls__product-icon:not(.origin-style):hover svg path {
+  fill: #ff0000;
+}
+
 .bls__product-icon:not(.origin-style):hover {
   background-color: var(--heading-color);
   color: var(--color-white);
   border-color: var(--heading-color);
 }
 
-.bls__product-icon:not(.origin-style).active svg path,
-.bls__product-icon:not(.origin-style):hover svg path {
-  fill: var(--color-white);
-}
 
 .bls__wishlist-no-product-text,
 .bls__rvp-no-product-text {
