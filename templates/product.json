@@ -60,7 +60,6 @@
     },
     "breadcrumb": {
       "type": "breadcrumb",
-      "disabled": true,
       "settings": {
         "container": "container-fluid",
         "color_scheme": "",
@@ -382,7 +381,7 @@
         "e3c98e10-4e94-4a55-bf4e-364e68cbe829"
       ],
       "settings": {
-        "container": "full-width",
+        "container": "container-fluid",
         "design": "thumbnails-left",
         "product_loading_effect": false,
         "sticky_product_information": true,
