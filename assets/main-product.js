@@ -831,25 +831,37 @@ class VariantSelects extends HTMLElement {
     const addButtonText = productForm.querySelector('.add-cart-button[name="add"] > span');
     const buttonPayment = productForm.querySelector(options.paymentButton);
     if (!addButton) return;
-    if (disable) {
+    
+    // We only use native disabled if the product is truly sold out or unavailable
+    // For size selection enforcement, we keep it clickable to show the validation message
+    const isSizeRequired = !!this.querySelector('fieldset.size-option');
+    const isSizeSelected = !!this.querySelector('fieldset.size-option .bls__option-swatch.active');
+    
+    if (disable && (text === window.variantStrings.soldOut || text === window.variantStrings.unavailable)) {
       addButton.setAttribute("disabled", "disabled");
-      if (buttonPayment) {
-        buttonPayment.style.display = "none";
-      }
+      if (buttonPayment) buttonPayment.style.display = "none";
     } else {
       addButton.removeAttribute("disabled");
-      if (buttonPayment) {
-        buttonPayment.style.display = "block";
-      }
+      if (buttonPayment) buttonPayment.style.display = "block";
     }
+
     if (text) {
       addButtonText.textContent = text;
     } else {
       addButtonText.textContent = window.variantStrings.addToCart;
     }
+
     if (text === "Go to Cart") {
         addButton.removeAttribute("disabled");
+        if (buttonPayment) buttonPayment.style.display = "block";
     }
+    
+    if (isSizeRequired && !isSizeSelected) {
+        addButton.classList.add('size-not-selected');
+    } else {
+        addButton.classList.remove('size-not-selected');
+    }
+
     if (!modifyClass) return;
   }
   updateVariantStatuses() {
