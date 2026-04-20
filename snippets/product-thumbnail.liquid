@@ -80,7 +80,7 @@
       {% else %}
         <div
           class="bls__responsive-image product-single__media bls-image-js"
-          style="--aspect-ratio: {{ media.preview_image.aspect_ratio }}"
+          style="--aspect-ratio: {% if st.image_action == 'show_zoom_hover' %}{{ media.preview_image.aspect_ratio }}{% else %}{{ ratio }}{% endif %}"
         >
           <img
             srcset="
@@ -135,7 +135,7 @@
     {% endcase %}
     <div
       class="bls__responsive-image bls-image-js"
-      style="--aspect-ratio: {{ media.preview_image.aspect_ratio }}"
+      style="--aspect-ratio: {% if st.image_action == 'show_zoom_hover' %}{{ media.preview_image.aspect_ratio }}{% else %}{{ ratio }}{% endif %}"
     >
       <img
         srcset="
