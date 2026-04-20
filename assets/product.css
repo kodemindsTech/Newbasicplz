@@ -410,23 +410,41 @@
   animation: shake 0.4s ease-in-out;
 }
 
-@media (min-width: 768px) {
-  .group_btns, .bls__zoom-external {
-    display: none !important;
+@media (min-width: 992px) {
+  .bls__image-55 {
+    flex: 0 0 55% !important;
+    max-width: 55% !important;
+  }
+  .bls__info-45 {
+    flex: 0 0 45% !important;
+    max-width: 45% !important;
+    padding-left: 30px;
   }
 }
 
-@media (min-width: 992px) {
-  .bls__product-images .bls__responsive-image {
-     max-height: 85vh;
-     display: flex;
-     justify-content: center;
-  }
-  .product-single__media .bls__responsive-image img {
-      object-fit: contain !important;
-      max-height: 85vh !important;
-      width: auto !important;
-      position: relative !important;
+.bls__product-images .bls__responsive-image {
+     height: 0 !important;
+     max-height: none !important;
+     padding-top: calc(100% / var(--aspect-ratio, 1.5)) !important;
+     overflow: hidden !important;
+}
+
+.bls__product-images .bls__responsive-image::before {
+    display: none !important;
+}
+
+.bls__product-images .bls__responsive-image img {
+    object-fit: contain !important;
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .group_btns, .bls__zoom-external {
+    display: none !important;
   }
 }
 
