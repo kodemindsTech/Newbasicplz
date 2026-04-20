@@ -9,6 +9,81 @@
  */
 {
   "sections": {
+    "shop_by_shade_RkW8jQ": {
+      "type": "shop-by-shade",
+      "blocks": {
+        "shade_QcnjEN": {
+          "type": "shade",
+          "settings": {
+            "shade_bg_color": "#7a2e31",
+            "text_color": "#ffffff",
+            "title": "CHERRY",
+            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
+            "link_label": "Shop Cherry",
+            "link": ""
+          }
+        },
+        "shade_9dRYgR": {
+          "type": "shade",
+          "settings": {
+            "shade_bg_color": "#4a2b3d",
+            "text_color": "#ffffff",
+            "title": "WINE",
+            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
+            "link_label": "Shop Cherry",
+            "link": ""
+          }
+        },
+        "shade_gqAWEy": {
+          "type": "shade",
+          "settings": {
+            "shade_bg_color": "#52627a",
+            "text_color": "#ffffff",
+            "title": "STEEL BLUE",
+            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
+            "link_label": "Shop Cherry",
+            "link": ""
+          }
+        },
+        "shade_dXxxCx": {
+          "type": "shade",
+          "settings": {
+            "shade_bg_color": "#5e4646",
+            "text_color": "#ffffff",
+            "title": "BROWN",
+            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
+            "link_label": "Shop Cherry",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "shade_QcnjEN",
+        "shade_9dRYgR",
+        "shade_gqAWEy",
+        "shade_dXxxCx"
+      ],
+      "name": "Shop by Shade Carousel",
+      "settings": {
+        "heading": "Shop Your Shade",
+        "description": "",
+        "text_alignment": "center",
+        "container": "container",
+        "color_scheme": "",
+        "aspect_ratio": "1/1",
+        "item_desktop": 4,
+        "item_tablet": 2,
+        "item_mobile": 1.5,
+        "column_gap": 0,
+        "autoplay": false,
+        "loop": true,
+        "show_arrows": true,
+        "show_pagination": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "reset_spacing": false
+      }
+    },
     "slideshow_XYYdkn": {
       "type": "slideshow",
       "blocks": {
@@ -1643,6 +1718,7 @@
     "cava_centered_slider_MXkNrx",
     "banner_image_fAp8ab",
     "shopable_video_4yVjtz",
+    "shop_by_shade_RkW8jQ",
     "collection_tab_Uxi4jp",
     "0c521c75-5d82-4dd6-aecc-f519d8907411",
     "banner_with_text_MFqmbz",
