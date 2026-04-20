@@ -441,11 +441,13 @@ class VariantSelects extends HTMLElement {
   initCartValidation() {
     const form = document.getElementById(`product-form-${this.dataset.section}`);
     if (form) {
-      form.addEventListener('submit', (e) => {
+      const validate = (e) => {
         const sizeFieldset = this.querySelector('fieldset.size-option');
         if (sizeFieldset && !sizeFieldset.querySelector('.bls__option-swatch.active')) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
+          if (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
           const errorMsg = this.closest('section').querySelector('.size-error-message');
           if (errorMsg) {
             errorMsg.style.display = 'block';
@@ -453,7 +455,19 @@ class VariantSelects extends HTMLElement {
           }
           return false;
         }
+        return true;
+      };
+
+      form.addEventListener('submit', (e) => {
+        if (!validate(e)) return false;
       }, true);
+      
+      const addButton = form.querySelector('.add-cart-button[name="add"]');
+      if (addButton) {
+          addButton.addEventListener('click', (e) => {
+              if (!validate(e)) return false;
+          }, true);
+      }
     }
   }
 
@@ -484,13 +498,19 @@ class VariantSelects extends HTMLElement {
       this.updateURL();
       this.updateVariantInput();
       this.renderProductInfo();
+      this.renderProductInfo();
       const sizeFieldset = this.querySelector('fieldset.size-option');
-      if (sizeFieldset && sizeFieldset.querySelector('.bls__option-swatch.active')) {
+      if (sizeFieldset) {
+        const isActive = !!sizeFieldset.querySelector('.bls__option-swatch.active');
         const errorMsg = this.closest('section').querySelector('.size-error-message');
-        if (errorMsg) errorMsg.style.display = 'none';
-        this.toggleAddButton(false, "Go to Cart");
-      } else if (sizeFieldset) {
-        this.toggleAddButton(true, window.variantStrings.addToCart);
+        if (isActive) {
+          if (errorMsg) errorMsg.style.display = 'none';
+          if (this.currentVariant && this.currentVariant.available) {
+            this.toggleAddButton(false, "Go to Cart");
+          }
+        } else {
+          this.toggleAddButton(true, window.variantStrings.addToCart);
+        }
       }
     }
   }
