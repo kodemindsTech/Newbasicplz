@@ -218,6 +218,8 @@
         "container": "strecth-width",
         "enable_list_view": false,
         "products_column": 4,
+        "column_gap": 35,
+        "column_gap_mb": 10,
         "number_products_grid": 12,
         "number_products_list": 4,
         "pagination": "infinit_scrolling",
