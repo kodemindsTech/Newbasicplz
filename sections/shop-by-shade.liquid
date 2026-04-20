@@ -10,24 +10,25 @@
 -%}
 
 <section
-  class="bls__section {{ container }} color-{{ color_scheme }} gradient section-{{ section.id }} {% if st.reset_spacing %}remove_spacing{% endif %}"
+  class="bls__section color-{{ color_scheme }} gradient section-{{ section.id }} {% if st.reset_spacing %}remove_spacing{% endif %}"
   id="{{ section.id }}"
   style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
 >
-  {%- if st.heading != blank or st.description != blank -%}
-    <div class="bls__section-header text-{{ st.text_alignment }}">
-      {%- if st.heading != blank -%}
-        <h2 class="bls__section-heading mb-5">
-          {{ st.heading }}
-        </h2>
-      {%- endif -%}
-      {%- if st.description != blank -%}
-        <div class="bls__section-des">
-          {{ st.description }}
-        </div>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
+  <div class="{{ container }} section-full">
+    {%- if st.heading != blank or st.description != blank -%}
+      <div class="bls__section-header text-{{ st.text_alignment }}">
+        {%- if st.heading != blank -%}
+          <h2 class="bls__section-heading mb-5">
+            {{ st.heading }}
+          </h2>
+        {%- endif -%}
+        {%- if st.description != blank -%}
+          <div class="bls__section-des">
+            {{ st.description }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
   <div
     id="bls__swiper-{{ section.id }}"
@@ -90,6 +91,7 @@
     {%- if st.show_pagination -%}
       <div class="swiper-pagination"></div>
     {%- endif -%}
+  </div>
   </div>
 </section>
 
