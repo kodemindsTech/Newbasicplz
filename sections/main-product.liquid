@@ -86,17 +86,17 @@
   assign product_qty_first = current_variant.inventory_quantity
   case design
     when 'grid-1'
-      assign col_images = 'col-lg-6 col-12 bls__image-55'
-      assign col_infors = 'col-lg-6 col-12 bls__info-45'
+      assign col_images = 'col-lg-6 col-12'
+      assign col_infors = 'col-lg-6 col-12'
     when 'grid-2'
-      assign col_images = 'col-lg-6 col-12 bls__image-55'
-      assign col_infors = 'col-lg-6 col-12 bls__info-45'
+      assign col_images = 'col-lg-6 col-12'
+      assign col_infors = 'col-lg-6 col-12'
     when 'slide-full'
       assign col_images = 'col-12'
       assign col_infors = 'col-12 text-center flex flex-column align-items-center'
     else
-      assign col_images = 'col-lg-6 col-12 bls__image-55'
-      assign col_infors = 'col-lg-6 col-12 bls__info-45'
+      assign col_images = 'col-lg-6 col-12'
+      assign col_infors = 'col-lg-6 col-12'
   endcase
   for option in product.options_with_values
     for itemSize in option_name_size

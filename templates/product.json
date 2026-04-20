@@ -383,7 +383,7 @@
       ],
       "settings": {
         "container": "full-width",
-        "design": "thumbnails-left",
+        "design": "grid-2",
         "product_loading_effect": false,
         "sticky_product_information": true,
         "image_action": "show_zoom_button",
