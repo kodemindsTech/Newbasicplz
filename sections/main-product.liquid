@@ -562,6 +562,11 @@
                                         endif
                                       endfor
                                       assign option_disabled = true
+                                      assign is_size = false
+                                      assign opt_name = option.name | downcase
+                                      if opt_name == 'size'
+                                        assign is_size = true
+                                      endif
                                       for option1_name in variants_option1_arr
                                         case option.position
                                           when 1
@@ -578,12 +583,6 @@
                                             endif
                                         endcase
                                       endfor
-                                    {%- liquid
-                                      assign is_size = false
-                                      assign opt_name = option.name | downcase
-                                      if opt_name == 'size'
-                                        assign is_size = true
-                                      endif
                                     -%}
                                     <div
                                       class="bls__product-color-swatches bls-filter-group bls__option-swatch bls_tooltip relative ml-1 mr-10 {{ th_st.color_swatches_size }} {{ th_st.color_swatches_style }} bls__{{ value | downcase | replace: ' ', '-' }} {% if option.selected_value == value and is_size == false %} active{% endif %}"
@@ -606,6 +605,11 @@
                                   {%- for value in option.values -%}
                                     {%- liquid
                                       assign option_disabled = true
+                                      assign is_size = false
+                                      assign opt_name = option.name | downcase
+                                      if opt_name == 'size'
+                                        assign is_size = true
+                                      endif
 
                                       for option1_name in variants_option1_arr
                                         case option.position
@@ -625,13 +629,6 @@
                                       endfor
                                     -%}
                                     {% if selector_type != 'radio' %}
-                                    {%- liquid
-                                      assign is_size = false
-                                      assign opt_name = option.name | downcase
-                                      if opt_name == 'size'
-                                        assign is_size = true
-                                      endif
-                                    -%}
                                     <div
                                       {% if option_disabled %}
                                         data-disabled
@@ -645,13 +642,7 @@
                                         </label>
                                       </div>
                                     {% else %}
-                                    {%- liquid
-                                      assign is_size = false
-                                      assign opt_name = option.name | downcase
-                                      if opt_name == 'size'
-                                        assign is_size = true
-                                      endif
-                                    -%}
+
                                     <div
                                       {% if option_disabled %}
                                         data-disabled
