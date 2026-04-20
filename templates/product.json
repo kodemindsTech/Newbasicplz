@@ -119,6 +119,16 @@
             "text_align_mobile": "center"
           }
         },
+        "custom_text_8Ypjdy": {
+          "type": "custom_text",
+          "settings": {
+            "content": "<p>INCLUSIVE OF TAXES</p><p></p>",
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "text_align_mobile": "text-center"
+          }
+        },
         "feature_item_wnMqGc": {
           "type": "feature_item",
           "settings": {
@@ -344,6 +354,7 @@
         "custom_text_8MBBKb",
         "836d9723-358d-4023-88a8-2d3b5907093e",
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
+        "custom_text_8Ypjdy",
         "feature_item_wnMqGc",
         "feature_item_ecRNAQ",
         "feature_item_UGJR8t",
@@ -418,7 +429,7 @@
           "settings": {
             "title": "Shipping & Returns",
             "tab_content": "content",
-            "content": "<p></p><ul><li>Orders processed within <strong>24 hours (Mon–Sat)</strong></li><li>Sunday/holiday orders processed <strong>next business day</strong></li><li>Delivery time: <strong>2–3 business days</strong></li><li><strong>Free shipping</strong> on all orders</li><li>Tracking link via <strong>Email/SMS after dispatch</strong></li><li>Delays possible due to <strong>external factors</strong></li><li>Contact us if delay exceeds <strong>5 days</strong></li><li>Provide <strong>correct address</strong> (no responsibility for wrong details)</li></ul>",
+            "content": "<h5><strong>Processing Time</strong></h5><p>All orders are processed within <strong>12 working hours</strong>.<br/><br/>Orders placed on <strong>Sundays or public holidays</strong> will be processed on the <strong>next business day</strong>.</p><h5><strong>Shipping Time</strong></h5><p>We offer <strong>fast delivery across India</strong>.</p><ul><li><strong>North India:</strong> 2–3 business days<br/></li><li><strong>Rest of India:</strong> 3–5 business days<br/></li></ul><p><em>Delivery timelines are calculated from the date of dispatch.</em><br/><br/>Metro cities may receive orders sooner, while remote areas may take slightly longer.</p><h5><strong>Shipping Charges</strong></h5><p>We offer <strong>Free Shipping on all orders</strong>.</p><h5><strong>Tracking Your Order</strong></h5><ul><li>Online tracking with updates via <strong>SMS & Email</strong><br/></li><li>You can track your shipment in real-time using the <strong>“Track Order”</strong> option on our website<br/></li></ul><h5><strong>Delays</strong></h5><p>While we aim to deliver within <strong>2–3 days</strong>, unforeseen circumstances such as weather conditions, courier delays, or strikes may affect delivery timelines.</p><p>If your order is delayed beyond <strong>5 days</strong>, please contact us at:<br/><br/>📧 <a><strong>contact@basicplz.com</strong></a></p><h5><strong>Wrong Address Disclaimer</strong></h5><p>Please ensure that you provide the <strong>correct shipping address</strong> at checkout.<br/><br/>We are not responsible for orders shipped to an <strong>incorrect or incomplete address</strong> provided by the customer.</p>",
             "page": ""
           }
         },
