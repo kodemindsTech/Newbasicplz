@@ -1517,7 +1517,7 @@
         "container": "container",
         "color_scheme": "",
         "show_rating": true,
-        "show_image": true,
+        "show_image": false,
         "show_verified": true,
         "img_view": "default",
         "img_position": "position-left",
