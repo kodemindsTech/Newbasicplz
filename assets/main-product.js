@@ -430,7 +430,7 @@ class VariantSelects extends HTMLElement {
   }
 
   checkInitialSizeSelection() {
-    const sizeFieldset = Array.from(this.querySelectorAll('fieldset')).find(f => f.querySelector('legend')?.textContent.trim().toLowerCase().includes('size'));
+    const sizeFieldset = this.querySelector('fieldset.size-option');
     if (sizeFieldset) {
       if (!sizeFieldset.querySelector('.bls__option-swatch.active')) {
         this.toggleAddButton(true, window.variantStrings.addToCart);
@@ -442,13 +442,14 @@ class VariantSelects extends HTMLElement {
     const form = document.getElementById(`product-form-${this.dataset.section}`);
     if (form) {
       form.addEventListener('submit', (e) => {
-        const sizeFieldset = Array.from(this.querySelectorAll('fieldset')).find(f => f.querySelector('legend')?.textContent.trim().toLowerCase().includes('size'));
+        const sizeFieldset = this.querySelector('fieldset.size-option');
         if (sizeFieldset && !sizeFieldset.querySelector('.bls__option-swatch.active')) {
           e.preventDefault();
           e.stopImmediatePropagation();
-          const errorMsg = this.querySelector('.size-error-message') || document.querySelector('.size-error-message');
+          const errorMsg = this.closest('section').querySelector('.size-error-message');
           if (errorMsg) {
             errorMsg.style.display = 'block';
+            errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
           return false;
         }
@@ -483,11 +484,13 @@ class VariantSelects extends HTMLElement {
       this.updateURL();
       this.updateVariantInput();
       this.renderProductInfo();
-      const sizeFieldset = Array.from(this.querySelectorAll('fieldset')).find(f => f.querySelector('legend')?.textContent.trim().toLowerCase().includes('size'));
+      const sizeFieldset = this.querySelector('fieldset.size-option');
       if (sizeFieldset && sizeFieldset.querySelector('.bls__option-swatch.active')) {
-        const errorMsg = this.querySelector('.size-error-message') || document.querySelector('.size-error-message');
+        const errorMsg = this.closest('section').querySelector('.size-error-message');
         if (errorMsg) errorMsg.style.display = 'none';
         this.toggleAddButton(false, "Go to Cart");
+      } else if (sizeFieldset) {
+        this.toggleAddButton(true, window.variantStrings.addToCart);
       }
     }
   }
