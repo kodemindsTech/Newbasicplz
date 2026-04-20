@@ -1,1 +1,997 @@
-{"sections":{"collection_link_tWb6mj":{"type":"collection-link","blocks":{"link_item_fLCtLw":{"type":"link_item","settings":{"title_collection":"Topwear","collection":"womens-topwear-athleisure"}},"link_item_JFqAkC":{"type":"link_item","settings":{"title_collection":"Sport's Bra","collection":"sports-bras-for-women"}},"link_item_EeqUCD":{"type":"link_item","settings":{"title_collection":"BottomWear","collection":"womens-bottomwear-for-gym"}}},"block_order":["link_item_fLCtLw","link_item_JFqAkC","link_item_EeqUCD"],"name":"t:sections.collection-link.name","settings":{"heading":"","heading_border":false,"description":"","text_alignment":"text-center","container":"strecth-width","color_scheme":"scheme-d127e173-a562-42f4-a41e-3483b672d918","show_count_product":false,"content_width_box_link":100,"link_font_size":12,"link_font_weight":300,"collection_type":"secondary","column_gap":15,"padding_top":12,"padding_bottom":0,"reset_spacing":true}},"breadcrumb":{"type":"breadcrumb","settings":{"container":"container-fluid","color_scheme":"","postion":"text-left","next_prev":true}},"main":{"type":"main-product","blocks":{"image_bottom_text_tzbzmX":{"type":"image_bottom_text","settings":{"text":"<p>Miranda is <strong>5'7\"<\/strong> & wearing size <strong>S<\/strong><\/p>","text_align_mobile":"text-center","margin_bottom_mobile":-15}},"82f7102f-e1b6-4eb3-89b7-ee189edc5f76":{"type":"product_title","settings":{"font_size":26,"font_size_mobile":24,"text_align_mobile":"text-center"}},"custom_text_8MBBKb":{"type":"custom_text","settings":{"content":"<p>{{ product.metafields.custom.product_sub_heading.value }}<\/p>","text_color":"#111111","font_size_desktop":16,"font_size_mobile":14,"text_align_mobile":"text-center"}},"836d9723-358d-4023-88a8-2d3b5907093e":{"type":"review_sold","settings":{"show_review":true,"show_sold_product":false,"sold":"8,10,12,15,17,22","hours":"10,12,15,16,17,18,20,24","text_align_mobile":"text-center"}},"7d760b32-e8e4-42d9-8998-91d6fb23aaef":{"type":"product_price","settings":{"sale_price_size_desktop":24,"sale_price_size_mobile":27,"margin_top_desktop":20,"margin_bottom_desktop":20,"margin_top_mobile":15,"margin_bottom_mobile":15,"text_align_desktop":"left","text_align_mobile":"center"}},"feature_item_wnMqGc":{"type":"feature_item","settings":{"text":"ULTRA SOFT","svg":"<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"><\/path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"><\/line><\/svg>"}},"feature_item_ecRNAQ":{"type":"feature_item","disabled":true,"settings":{"text":"HYROX","svg":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 21h18M5 21V9l4 4 4-4 4 4v8\"><\/path><\/svg>"}},"feature_item_UGJR8t":{"type":"feature_item","settings":{"text":"STRETCHABLE","svg":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 3l-6 6M21 3v6M21 3h-6M3 21l6-6M3 21v-6M3 21h6M21 21l-6-6M21 21v-6M21 21h-6M3 3l6 6M3 3v6M3 3h6\"><\/path><\/svg>"}},"feature_item_79yK4r":{"type":"feature_item","settings":{"text":"BREATHABLE","svg":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0M5 16c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0M5 8c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0\"><\/path><\/svg>"}},"feature_item_47FiV8":{"type":"feature_item","disabled":true,"settings":{"text":"WICKS MOISTURE AWAY","svg":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22a5 5 0 0 0 5-5c0-2.5-5-8-5-8s-5 5.5-5 8a5 5 0 0 0 5 5z\"><\/path><path d=\"M7 19c-1.5 0-3-1.5-3-3s3-5 3-5 3 3.5 3 5-1.5 3-3 3z\"><\/path><path d=\"M17 17c-1 0-2-1-2-2s2-3 2-3 2 2 2 3-1 2-2 2z\"><\/path><\/svg>"}},"feature_item_H7nKTd":{"type":"feature_item","settings":{"text":"LIGHTWEIGHT","svg":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"><\/path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"><\/line><\/svg>"}},"dbd063d5-9b87-45d4-9984-deb077fa0e85":{"type":"short_description","settings":{"length":31}},"39f14f5e-3cc5-4645-a921-f071b109d244":{"type":"countdown_timer","settings":{"show_countdown_timer":true,"message":"Hurry Up! Sale ends in:"}},"3870a5bb-fec0-4b82-9405-e324077ed947":{"type":"product_swatch","settings":{}},"bf_size_charts_block_Q9Grcf":{"type":"shopify:\/\/apps\/bf-size-charts\/blocks\/block\/47ee4f2e-eb5e-41af-9beb-e2786646bf2a","settings":{}},"product_detail_jump_DCa3dH":{"type":"product_detail_jump","settings":{"title":"Product Details"}},"f98b666a-7c37-41ed-be7b-4a28f4a1e8b4":{"type":"stock_countdown","disabled":true,"settings":{"message":"Hurry Up! Only [count] left in stock!","qty":13}},"estimate_delivery_NwBjzN":{"type":"estimate_delivery","settings":{"csv_url":"https:\/\/cdn.shopify.com\/s\/files\/1\/0740\/9323\/2408\/files\/delivery_times.csv?v=1731513292"}},"offers_slider_LhUAV6":{"type":"offers_slider","settings":{"title":"BEST OFFERS FOR YOU!","offer_text_1":"EXTRA 50\/- OFF ON PREPAID ORDER","offer_code_1":"","offer_icon_1":"","offer_text_2":"Flat 50\/- Off on first order","offer_code_2":"","offer_icon_2":"","offer_text_3":"Enjoy 5% OFF on orders above ₹2499","offer_code_3":"","offer_icon_3":"","offer_text_4":"","offer_code_4":"","offer_icon_4":"","offer_text_5":"","offer_code_5":"","offer_icon_5":""}},"37f20969-8bae-47ff-89e1-b0be3169e19a":{"type":"product_form","settings":{"button_animation":"flash-move","show_buy_now":false,"show_gift_card_recipient":false,"label_quantity_product_information":false}},"prepaid_offer_NX8PNX":{"type":"prepaid_offer","disabled":true,"settings":{"text":"Prepaid orders get ₹50 off — applied at checkout"}},"icon_row_XBfNJV":{"type":"icon_row","settings":{"icon_1":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 2v6h6\"><\/path><path d=\"M3 13a9 9 0 1 0 3-7.7L3 8\"><\/path><\/svg>","label_1":"15-day returns","icon_2":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"><\/path><path d=\"M3.3 7l8.7 5 8.7-5\"><\/path><path d=\"M12 22V12\"><\/path><\/svg>","label_2":"Free delivery","icon_3":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"><\/path><path d=\"m9 12 2 2 4-4\"><\/path><\/svg>","label_3":"Secure checkout","icon_4":"<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 18a2 2 0 0 0 2-2V7l-4-4-4 4-4-4-4 4v9a2 2 0 0 0 2 2h12Z\"><\/path><path d=\"M7 14h.01\"><\/path><path d=\"M12 14h.01\"><\/path><path d=\"M17 14h.01\"><\/path><path d=\"M7 18h10\"><\/path><\/svg>","label_4":"Made in India"}},"shoppable_reels_wKdwDd":{"type":"shoppable_reels","settings":{"heading":"Watch our Reels","video_1":"shopify:\/\/files\/videos\/SaveGram.App_AQPDdzvLHrRSLqs1TDG9yy-WgJevqToFQHag0qvc6_IcE7-iTqhixA79Ek26uuVqEhoN8mjARCOtHRmFQjkXQYNRlkBOL6r5mdWB4WQ.mp4","title_1":"","link_1":"","video_2":"shopify:\/\/files\/videos\/SaveGram.App_AQMGGE1kiRyfMaIUVuxdSbSObzp9yynKD1z55G_R3exdkQk8Ht8r-ZbkxUtjXFyvNhalfztjEWeQxXSG13Hv8Yklr6RDqZiKEpXCtEw (2).mp4","title_2":"","link_2":"","video_3":"shopify:\/\/files\/videos\/SaveGram.App_AQNKg4tausKRL9KN8B_sR7jN1mGRyS0G0dEcE_xTiKX7rnxqZQpHA7LlNRzWbp-FQoEVFCVedG9_y2sTz0zpi8mw.mp4","title_3":"","link_3":"","video_4":"shopify:\/\/files\/videos\/You weren’t ready.You almost didn’t go.The day felt heavy. Your body felt slow.But you showed up_7a35cbb8-6363-4ad1-bd05-d4e805d2d538.mp4","title_4":"","link_4":"","title_5":"","link_5":"","title_6":"","link_6":"","title_7":"","link_7":"","title_8":"","link_8":"","title_9":"","link_9":"","title_10":"","link_10":""}},"062f7cd6-1265-4c29-a22c-e2bbebc5f2b6":{"type":"product_addons","disabled":true,"settings":{"size_chart":"1","type_size_chart":"1","page":"size-guide","text":"","show_compare_color":false,"show_ask":false,"show_share":true}},"product_group_DebTpa":{"type":"product_group","disabled":true,"settings":{}},"fb4d791a-e332-4dc8-b188-114a9e802869":{"type":"pickup_availability","disabled":true,"settings":{}},"c772ce81-4aa5-415d-8939-631c6d4897ff":{"type":"delivery_return","disabled":true,"settings":{"show_delivery":true,"delivery_text":"<p>Estimate delivery times: <strong>12-26 days<\/strong> (International), <strong>3-6 days<\/strong> (United States).<\/p>","show_return":true,"return_text":"<p>Return within <strong>45 days<\/strong> of purchase. Duties & taxes are non-refundable.<\/p>"}},"84ae25d8-caaa-414c-b983-91812f8c5046":{"type":"product_meta","disabled":true,"settings":{"show_vendors":true,"show_available":true,"show_sku":true,"show_barcode":false,"show_type":true,"show_collection":true}},"e3c98e10-4e94-4a55-bf4e-364e68cbe829":{"type":"trust_badge","settings":{"heading":"<p>Guarantee safe checkout<\/p>","image_width":400,"position":"above"}}},"block_order":["image_bottom_text_tzbzmX","82f7102f-e1b6-4eb3-89b7-ee189edc5f76","custom_text_8MBBKb","836d9723-358d-4023-88a8-2d3b5907093e","7d760b32-e8e4-42d9-8998-91d6fb23aaef","feature_item_wnMqGc","feature_item_ecRNAQ","feature_item_UGJR8t","feature_item_79yK4r","feature_item_47FiV8","feature_item_H7nKTd","dbd063d5-9b87-45d4-9984-deb077fa0e85","39f14f5e-3cc5-4645-a921-f071b109d244","3870a5bb-fec0-4b82-9405-e324077ed947","bf_size_charts_block_Q9Grcf","product_detail_jump_DCa3dH","f98b666a-7c37-41ed-be7b-4a28f4a1e8b4","estimate_delivery_NwBjzN","offers_slider_LhUAV6","37f20969-8bae-47ff-89e1-b0be3169e19a","prepaid_offer_NX8PNX","icon_row_XBfNJV","shoppable_reels_wKdwDd","062f7cd6-1265-4c29-a22c-e2bbebc5f2b6","product_group_DebTpa","fb4d791a-e332-4dc8-b188-114a9e802869","c772ce81-4aa5-415d-8939-631c6d4897ff","84ae25d8-caaa-414c-b983-91812f8c5046","e3c98e10-4e94-4a55-bf4e-364e68cbe829"],"settings":{"container":"full-width","design":"thumbnails-left","product_loading_effect":false,"sticky_product_information":true,"image_action":"show_zoom_hover","zoom_type":"inner-2","hidden_zoom_mobile":false,"enable_video_looping":true,"thumbnails_mobile":"1","use_variants_group":true,"swatch_size":"medium","bought_together":true,"sticky":true,"sticky_mode":"2"}},"information-tabs":{"type":"product-information-tabs","blocks":{"5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5":{"type":"description","settings":{"title":"Description"}},"custom_tab_tqg4j8":{"type":"custom_tab","settings":{"title":"Details","tab_content":"content","content":"<p>{{ product.metafields.custom.details | metafield_tag }}<\/p>","page":""}},"custom_tab_qnBpzy":{"type":"custom_tab","settings":{"title":"Care Information","tab_content":"content","content":"<p>{{ product.metafields.custom.care_information | metafield_tag }}<\/p>","page":""}},"de7d437d-d088-49b0-9426-0e78b2a44fd7":{"type":"custom_tab","settings":{"title":"Shipping & Returns","tab_content":"content","content":"<p><\/p><ul><li>Orders processed within <strong>24 hours (Mon–Sat)<\/strong><\/li><li>Sunday\/holiday orders processed <strong>next business day<\/strong><\/li><li>Delivery time: <strong>2–3 business days<\/strong><\/li><li><strong>Free shipping<\/strong> on all orders<\/li><li>Tracking link via <strong>Email\/SMS after dispatch<\/strong><\/li><li>Delays possible due to <strong>external factors<\/strong><\/li><li>Contact us if delay exceeds <strong>5 days<\/strong><\/li><li>Provide <strong>correct address<\/strong> (no responsibility for wrong details)<\/li><\/ul>","page":""}},"cc1f49b6-1977-4f1f-9ab8-719556bd5832":{"type":"custom_tab","settings":{"title":"Return Policies","tab_content":"content","content":"<p><\/p><ul><li>Returns accepted within <strong>15 days of delivery<\/strong><\/li><li>Items must be <strong>unused, unworn, with tags & original packaging<\/strong><\/li><li>Inform us via <strong>email before returning<\/strong><\/li><\/ul><p>Returns accepted only if:<\/p><ul><li>Wrong item received<\/li><li>Item damaged \/ not as expected<\/li><li>Defective item<\/li><li>Delivery delay<\/li><li>No inspection allowed before payment<\/li><\/ul><p>Pack items <strong>securely in a carton box<\/strong> (preferably original) for safe return<\/p>","page":""}}},"block_order":["5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5","custom_tab_tqg4j8","custom_tab_qnBpzy","de7d437d-d088-49b0-9426-0e78b2a44fd7","cc1f49b6-1977-4f1f-9ab8-719556bd5832"],"settings":{"container":"container-fluid","color_scheme":"","design":"accordition","position":"2","open_first_tab":false,"show_two_column":false,"custom_class":"","reset_spacing":false}},"product-sidebar":{"type":"product-sidebar","blocks":{"categories":{"type":"categories","settings":{"title":"Products category","menu":""}},"shipping":{"type":"shipping","settings":{"title":"Delivery Information","icon_1":"<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M3.96289 9.2998L15.0004 15.6873L25.9629 9.33727\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M15 27.0123V15.6748\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M12.4133 3.1L5.73826 6.81254C4.22576 7.65004 2.98828 9.75001 2.98828 11.475V18.5375C2.98828 20.2625 4.22576 22.3625 5.73826 23.2L12.4133 26.9126C13.8383 27.7001 16.1757 27.7001 17.6007 26.9126L24.2758 23.2C25.7883 22.3625 27.0258 20.2625 27.0258 18.5375V11.475C27.0258 9.75001 25.7883 7.65004 24.2758 6.81254L17.6007 3.1C16.1632 2.3 13.8383 2.3 12.4133 3.1Z\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M21.2492 16.55V11.9751L9.38672 5.125\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<\/svg>","title_1":"Fast Delivery","content_1":"Deliver in 24 hours max!","icon_2":"<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M4.91211 19.8486L19.8496 4.91113\" stroke=\"#111111\" stroke-width=\"2\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M13.877 22.8486L15.377 21.3486\" stroke=\"#111111\" stroke-width=\"2\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M17.2422 19.4855L20.2297 16.498\" stroke=\"#111111\" stroke-width=\"2\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M4.50159 12.7989L12.8016 4.49887C15.4516 1.84887 16.7766 1.83637 19.4016 4.46137L25.5391 10.5989C28.1641 13.2239 28.1516 14.5489 25.5016 17.1989L17.2016 25.4989C14.5516 28.1489 13.2266 28.1614 10.6016 25.5364L4.46409 19.3989C1.83909 16.7739 1.83909 15.4614 4.50159 12.7989Z\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M2.5 27.498H27.5\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<\/svg>","title_2":"Safe Payment","content_2":"Visa, Mastercard, PayPal...","icon_3":"<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\">\n<path d=\"M10.4746 14.9996L13.4871 18.0246L19.5246 11.9746\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<path d=\"M13.4371 3.06289C14.2996 2.32539 15.7121 2.32539 16.5871 3.06289L18.5621 4.76289C18.9371 5.08789 19.6371 5.35039 20.1371 5.35039H22.2621C23.5871 5.35039 24.6746 6.43789 24.6746 7.76289V9.88789C24.6746 10.3754 24.9371 11.0879 25.2621 11.4629L26.9621 13.4379C27.6996 14.3004 27.6996 15.7129 26.9621 16.5879L25.2621 18.5629C24.9371 18.9379 24.6746 19.6379 24.6746 20.1379V22.2629C24.6746 23.5879 23.5871 24.6754 22.2621 24.6754H20.1371C19.6496 24.6754 18.9371 24.9379 18.5621 25.2629L16.5871 26.9629C15.7246 27.7004 14.3121 27.7004 13.4371 26.9629L11.4621 25.2629C11.0871 24.9379 10.3871 24.6754 9.88711 24.6754H7.72461C6.39961 24.6754 5.31211 23.5879 5.31211 22.2629V20.1254C5.31211 19.6379 5.04961 18.9379 4.73711 18.5629L3.04961 16.5754C2.32461 15.7129 2.32461 14.3129 3.04961 13.4504L4.73711 11.4629C5.04961 11.0879 5.31211 10.3879 5.31211 9.90039V7.75039C5.31211 6.42539 6.39961 5.33789 7.72461 5.33789H9.88711C10.3746 5.33789 11.0871 5.07539 11.4621 4.75039L13.4371 3.06289Z\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path>\n<\/svg>","title_3":"Support Online","content_3":"Free returns within 15 days","icon_4":"","title_4":"","content_4":"","icon_5":"","title_5":"","content_5":""}},"instagram_mAHqi9":{"type":"instagram","settings":{"title":"Instagram","ig_ac":"IGQWRPU09zUGpFMktkZAktnQnE4UUNNYUdQVmJ1UnVBanVyMm1WSzZA2YVFZAT0h6MjVkVU43eVN6MDloWjhhRUVXbl8xT1k2b3RYQkdtT1h4U2ttdGVPMTRsY0hvbzE2aUMtcnFHSTJURXpmMlpCMkRVNm8wZAzRySGMZD","ig_num_imgs":9,"space_column":5}}},"block_order":["categories","shipping","instagram_mAHqi9"],"settings":{"enable_sidebar":false,"sidebar_layout":"left"}},"banner_with_text_bDGj6d":{"type":"banner-with-text","blocks":{"heading_DzFBpm":{"type":"heading","disabled":true,"settings":{"title":"","heading_fs":40,"heading_fw":"default","heading_tf":"unset","heading_mt":0,"heading_mb":10}},"text_3mqi9Y":{"type":"text","settings":{"txt_content":"<p>Engineered for performance and comfort, our activewear is designed to move with you. From high-intensity workouts to everyday wear, each piece combines breathable fabrics, supportive fits, and stylish designs to keep you confident and comfortable.<br\/><\/p><p>{{ product.metafields.custom.product_highlights | metafield_text }}<\/p>","txt_fs":16,"txt_fw":"600","txt_tf":"uppercase","txt_mt":31,"txt_mb":25}},"buttons_iRH7xW":{"type":"buttons","disabled":true,"settings":{"btn_content":"Button","button_type":"primary","button_link":"","button_target":false,"b_mt":0,"b_mb":15}}},"block_order":["heading_DzFBpm","text_3mqi9Y","buttons_iRH7xW"],"disabled":true,"name":"t:sections.banner-with-text.name","settings":{"container":"strecth-width","color_scheme":"","image_behavior":"none","banner_type":"video","image":"shopify:\/\/shop_images\/1_7c082f53-4e76-4b4b-8598-c8740bf25b24.jpg","video_url":"https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc","video_local":"{{ product.metafields.custom.video.value }}","link":"","open_link":"_blank","image_position":"left","bn_design":"text_column","text_align":"text-center","text_horizontal_position":"left","text_position":"center","content_bg_color":"","background_gradient":"","content_width":100,"banner_height":"depend-image","height_dk":800,"height_tb":600,"height_mb":360,"height_full":false,"content_box":"content_in_container","bg_opacity":100,"full_box":false,"text_bellow_mobile":false,"img_position":"left","banner_width":"col-md-6","column_gap":30,"hover_effect":"zoom","padding_top":0,"padding_bottom":0,"reset_spacing":false}},"counter_73n6J3":{"type":"counter","blocks":{"counter_xphnjr":{"type":"counter","settings":{"icon":"shopify:\/\/shop_images\/1_1.png","starting_number":"","ending_number":"","unit_number":"","heading":"","description":""}},"counter_r73Ftt":{"type":"counter","settings":{"icon":"shopify:\/\/shop_images\/2_1.png","starting_number":"","ending_number":"","unit_number":"","heading":"","description":""}},"counter_cAhHJG":{"type":"counter","settings":{"icon":"shopify:\/\/shop_images\/4_1.png","starting_number":"","ending_number":"","unit_number":"","heading":"","description":""}},"counter_YrwUta":{"type":"counter","settings":{"icon":"shopify:\/\/shop_images\/5_1.png","starting_number":"","ending_number":"","unit_number":"","heading":"","description":""}}},"block_order":["counter_xphnjr","counter_r73Ftt","counter_cAhHJG","counter_YrwUta"],"disabled":true,"name":"t:sections.counter.name","settings":{"heading":"","heading_border":false,"description":"","text_alignment":"text-center","container":"strecth-width","color_scheme":"","custom_column":4,"columns_mobile":4,"column_gap":30,"icon_width":54,"icon_spacing":20,"img_position":"position-top","content_text_alignment":"text-center","ib_h_font_size":18,"ib_h_font_weight":"600","ib_spacing":10,"ib_number_font_size":36,"ib_number_font_weight":"500","number_spacing":10,"ib_desc_font_size":16,"padding_top":20,"padding_bottom":15,"reset_spacing":true}},"basicplz_aplus_content_8FcpH8":{"type":"basicplz-aplus-content","blocks":{"tech_specs_ETw8qa":{"type":"tech_specs","settings":{"label_1":"Fabric","value_1":"{{ product.metafields.custom.material.value }}","label_2":"Fit","value_2":"{{ product.metafields.custom.fit.value }}","label_3":"Weight","value_3":"Ultra Lightweight","label_4":"Best For","value_4":"{{ product.metafields.shopify.activity | metafield_text: field: 'label' }}"}}},"block_order":["tech_specs_ETw8qa"],"name":"BPZ A+ Product Content","settings":{"container":"full-width","color_scheme":"","padding_top":16,"padding_bottom":12,"reset_spacing":false}},"basicplz_difference_qRiNdw":{"type":"basicplz-difference","name":"The BPZ Difference","settings":{"container":"container-fluid","color_scheme":"","padding_top":80,"padding_bottom":80,"reset_spacing":false}},"177545761579f33294":{"type":"_blocks","blocks":{"ai_gen_block_c66e15e_qVWkNE":{"type":"ai_gen_block_c66e15e","settings":{"title":"","title_alignment":"center","max_width":1360,"padding_top":50,"padding_bottom":50,"desktop_width_percent":100,"columns_desktop":4,"columns_tablet":2,"columns_mobile":"2","grid_gap":50,"grid_gap_tablet":25,"title_font_size":44,"title_font_size_mobile":32,"title_font_weight":400,"title_color":"#000001","title_spacing":48,"title_spacing_mobile":30,"image_aspect_ratio":100,"image_border_radius":0,"image_spacing":24,"max_image_height_mobile":400,"text_font_size":22,"text_font_size_mobile":18,"text_font_weight":400,"text_color":"#000000","step_1_image":"shopify:\/\/shop_images\/1_1.png","step_1_text":"","step_2_image":"shopify:\/\/shop_images\/2_1.png","step_2_text":"","step_3_image":"shopify:\/\/shop_images\/4_1.png","step_3_text":"","step_4_image":"shopify:\/\/shop_images\/5_1.png","step_4_text":""},"blocks":{}}},"block_order":["ai_gen_block_c66e15e_qVWkNE"],"disabled":true,"settings":{}},"banner_with_text_tyVFgm":{"type":"banner-with-text","blocks":{"heading_9n6iw3":{"type":"heading","settings":{"title":"Heading","heading_fs":40,"heading_fw":"default","heading_tf":"unset","heading_mt":0,"heading_mb":10}},"text_ME7RBC":{"type":"text","settings":{"txt_content":"<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review<\/p>","txt_fs":16,"txt_fw":"default","txt_tf":"unset","txt_mt":0,"txt_mb":25}},"buttons_Abhpwc":{"type":"buttons","settings":{"btn_content":"Button","button_type":"primary","button_link":"","button_target":false,"b_mt":0,"b_mb":15}}},"block_order":["heading_9n6iw3","text_ME7RBC","buttons_Abhpwc"],"disabled":true,"name":"t:sections.banner-with-text.name","settings":{"container":"container","color_scheme":"","image_behavior":"none","banner_type":"image","image":"shopify:\/\/shop_images\/6_ff9d2e2b-7c86-4663-8296-8b580e88e81a.jpg","video_url":"https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc","link":"","open_link":"_blank","image_position":"left","bn_design":"text_column","text_align":"text-center","text_horizontal_position":"left","text_position":"center","content_bg_color":"","background_gradient":"","content_width":100,"banner_height":"depend-image","height_dk":800,"height_tb":600,"height_mb":360,"height_full":false,"content_box":"content_in_container","bg_opacity":100,"full_box":false,"text_bellow_mobile":false,"img_position":"left","banner_width":"col-md-6","column_gap":30,"hover_effect":"zoom","padding_top":0,"padding_bottom":0,"reset_spacing":false}},"faq_fWTqm3":{"type":"faq","blocks":{"faq_parent_Yzxdy6":{"type":"faq_parent","settings":{"title":"Support","heading_border":false,"text_alignment":"text-left","h_font_size":36,"h_font_weight":"default"}},"faq_RHTeap":{"type":"faq","settings":{"title":"{{ product.metafields.custom.q_1.value }}","content":"<p>{{ product.metafields.custom.a_1 | metafield_tag }}<\/p>"}},"faq_fwxedg":{"type":"faq","settings":{"title":"{{ product.metafields.custom.q_2.value }}","content":"<p>{{ product.metafields.custom.a_2 | metafield_tag }}<\/p>"}},"faq_waTUeB":{"type":"faq","settings":{"title":"{{ product.metafields.custom.q_3.value }}","content":"<p>{{ product.metafields.custom.a_3 | metafield_tag }}<\/p>"}}},"block_order":["faq_parent_Yzxdy6","faq_RHTeap","faq_fwxedg","faq_waTUeB"],"custom_css":["h2,.bls__section {font-size: 22px;}",".bls__page-faq-title {font-size: 14px;}"],"name":"t:sections.faq.name","settings":{"heading":"Frequently Asked Questions","heading_border":false,"description":"","text_alignment":"text-center","container":"container","color_scheme":"","padding_top":0,"padding_bottom":0,"reset_spacing":false}},"loox-product-reviews-app-section":{"type":"apps","blocks":{"judge_me_reviews_review_widget_tkTHKK":{"type":"shopify:\/\/apps\/judge-me-reviews\/blocks\/review_widget\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8","settings":{"review_data":"sample_data","max_width":1200,"show_shop_reviews":true,"empty_state":"empty_widget"}}},"block_order":["judge_me_reviews_review_widget_tkTHKK"],"settings":{"container":"strecth-width"}},"b85c568e-3b8d-48c8-ac89-c45b5bb72dc6":{"type":"products-recently-viewed","settings":{"heading":"Recently Viewed","heading_border":false,"description":"<p>Don't forget! The products that you viewed. Add it to cart now.<\/p>","text_alignment":"text-center","container":"container-fluid","color_scheme":"","limit_products":6,"item_desktop":4,"column_gap":30,"carousel_autoplay":false,"carousel_loop":false,"carousel_arrows":true,"carousel_pagination":"carousel_none","padding_top":0,"padding_bottom":0,"reset_spacing":false}},"product-complementary":{"type":"product-complementary","disabled":true,"settings":{"heading":"Pairs well with","heading_border":true,"description":"<p>Enhance your selection with perfectly matched accessories and complementary products..<\/p>","text_alignment":"text-center","container":"container-fluid","product_recommendations_background_color":"#ffffff","limit_products":4,"item_desktop":4,"column_gap":30,"carousel_autoplay":false,"carousel_loop":false,"carousel_arrows":true,"carousel_pagination":"carousel_none","padding_top":0,"padding_bottom":0,"reset_spacing":false}},"product-recommendations":{"type":"product-recommendations","settings":{"heading":"People Also Bought","heading_border":false,"description":"<p>Here’s some of our most similar products people are buying. Click to discover trending style.<\/p>","text_alignment":"text-center","container":"container-fluid","product_recommendations_background_color":"#ffffff","limit_products":4,"item_desktop":4,"column_gap":30,"carousel_autoplay":false,"carousel_loop":false,"carousel_arrows":true,"carousel_pagination":"carousel_none","padding_top":0,"padding_bottom":0,"reset_spacing":true}}},"order":["collection_link_tWb6mj","breadcrumb","main","information-tabs","product-sidebar","banner_with_text_bDGj6d","counter_73n6J3","basicplz_aplus_content_8FcpH8","basicplz_difference_qRiNdw","177545761579f33294","banner_with_text_tyVFgm","faq_fWTqm3","loox-product-reviews-app-section","b85c568e-3b8d-48c8-ac89-c45b5bb72dc6","product-complementary","product-recommendations"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection_link_tWb6mj": {
+      "type": "collection-link",
+      "blocks": {
+        "link_item_fLCtLw": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "Topwear",
+            "collection": "womens-topwear-athleisure"
+          }
+        },
+        "link_item_JFqAkC": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "Sport's Bra",
+            "collection": "sports-bras-for-women"
+          }
+        },
+        "link_item_EeqUCD": {
+          "type": "link_item",
+          "settings": {
+            "title_collection": "BottomWear",
+            "collection": "womens-bottomwear-for-gym"
+          }
+        }
+      },
+      "block_order": [
+        "link_item_fLCtLw",
+        "link_item_JFqAkC",
+        "link_item_EeqUCD"
+      ],
+      "name": "t:sections.collection-link.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "strecth-width",
+        "color_scheme": "scheme-d127e173-a562-42f4-a41e-3483b672d918",
+        "show_count_product": false,
+        "content_width_box_link": 100,
+        "link_font_size": 12,
+        "link_font_weight": 300,
+        "collection_type": "secondary",
+        "column_gap": 15,
+        "padding_top": 12,
+        "padding_bottom": 0,
+        "reset_spacing": true
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "",
+        "postion": "text-left",
+        "next_prev": true
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "image_bottom_text_tzbzmX": {
+          "type": "image_bottom_text",
+          "settings": {
+            "text": "<p>Miranda is <strong>5'7\"</strong> & wearing size <strong>S</strong></p>",
+            "text_align_mobile": "text-center",
+            "margin_bottom_mobile": -15
+          }
+        },
+        "82f7102f-e1b6-4eb3-89b7-ee189edc5f76": {
+          "type": "product_title",
+          "settings": {
+            "font_size": 26,
+            "font_size_mobile": 24,
+            "text_align_mobile": "text-center"
+          }
+        },
+        "custom_text_8MBBKb": {
+          "type": "custom_text",
+          "settings": {
+            "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>",
+            "text_color": "#111111",
+            "font_size_desktop": 16,
+            "font_size_mobile": 14,
+            "text_align_mobile": "text-center"
+          }
+        },
+        "836d9723-358d-4023-88a8-2d3b5907093e": {
+          "type": "review_sold",
+          "settings": {
+            "show_review": true,
+            "show_sold_product": false,
+            "sold": "8,10,12,15,17,22",
+            "hours": "10,12,15,16,17,18,20,24",
+            "text_align_mobile": "text-center"
+          }
+        },
+        "7d760b32-e8e4-42d9-8998-91d6fb23aaef": {
+          "type": "product_price",
+          "settings": {
+            "sale_price_size_desktop": 24,
+            "sale_price_size_mobile": 27,
+            "margin_top_desktop": 20,
+            "margin_bottom_desktop": 20,
+            "margin_top_mobile": 15,
+            "margin_bottom_mobile": 15,
+            "text_align_desktop": "left",
+            "text_align_mobile": "center"
+          }
+        },
+        "feature_item_wnMqGc": {
+          "type": "feature_item",
+          "settings": {
+            "text": "ULTRA SOFT",
+            "svg": "<svg width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
+          }
+        },
+        "feature_item_ecRNAQ": {
+          "type": "feature_item",
+          "disabled": true,
+          "settings": {
+            "text": "HYROX",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 21h18M5 21V9l4 4 4-4 4 4v8\"></path></svg>"
+          }
+        },
+        "feature_item_UGJR8t": {
+          "type": "feature_item",
+          "settings": {
+            "text": "STRETCHABLE",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 3l-6 6M21 3v6M21 3h-6M3 21l6-6M3 21v-6M3 21h6M21 21l-6-6M21 21v-6M21 21h-6M3 3l6 6M3 3v6M3 3h6\"></path></svg>"
+          }
+        },
+        "feature_item_79yK4r": {
+          "type": "feature_item",
+          "settings": {
+            "text": "BREATHABLE",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0M5 16c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0M5 8c1.5-2 4-2 5 0s3 2 5 0 4-2 5 0\"></path></svg>"
+          }
+        },
+        "feature_item_47FiV8": {
+          "type": "feature_item",
+          "disabled": true,
+          "settings": {
+            "text": "WICKS MOISTURE AWAY",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22a5 5 0 0 0 5-5c0-2.5-5-8-5-8s-5 5.5-5 8a5 5 0 0 0 5 5z\"></path><path d=\"M7 19c-1.5 0-3-1.5-3-3s3-5 3-5 3 3.5 3 5-1.5 3-3 3z\"></path><path d=\"M17 17c-1 0-2-1-2-2s2-3 2-3 2 2 2 3-1 2-2 2z\"></path></svg>"
+          }
+        },
+        "feature_item_H7nKTd": {
+          "type": "feature_item",
+          "settings": {
+            "text": "LIGHTWEIGHT",
+            "svg": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"></line></svg>"
+          }
+        },
+        "dbd063d5-9b87-45d4-9984-deb077fa0e85": {
+          "type": "short_description",
+          "settings": {
+            "length": 31
+          }
+        },
+        "39f14f5e-3cc5-4645-a921-f071b109d244": {
+          "type": "countdown_timer",
+          "settings": {
+            "show_countdown_timer": true,
+            "message": "Hurry Up! Sale ends in:"
+          }
+        },
+        "3870a5bb-fec0-4b82-9405-e324077ed947": {
+          "type": "product_swatch",
+          "settings": {}
+        },
+        "bf_size_charts_block_Q9Grcf": {
+          "type": "shopify://apps/bf-size-charts/blocks/block/47ee4f2e-eb5e-41af-9beb-e2786646bf2a",
+          "settings": {}
+        },
+        "product_detail_jump_DCa3dH": {
+          "type": "product_detail_jump",
+          "settings": {
+            "title": "Product Details"
+          }
+        },
+        "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4": {
+          "type": "stock_countdown",
+          "disabled": true,
+          "settings": {
+            "message": "Hurry Up! Only [count] left in stock!",
+            "qty": 13
+          }
+        },
+        "estimate_delivery_NwBjzN": {
+          "type": "estimate_delivery",
+          "settings": {
+            "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
+          }
+        },
+        "offers_slider_LhUAV6": {
+          "type": "offers_slider",
+          "settings": {
+            "title": "BEST OFFERS FOR YOU!",
+            "offer_text_1": "EXTRA 50/- OFF ON PREPAID ORDER",
+            "offer_code_1": "",
+            "offer_icon_1": "",
+            "offer_text_2": "Flat 50/- Off on first order",
+            "offer_code_2": "",
+            "offer_icon_2": "",
+            "offer_text_3": "Enjoy 5% OFF on orders above ₹2499",
+            "offer_code_3": "",
+            "offer_icon_3": "",
+            "offer_text_4": "",
+            "offer_code_4": "",
+            "offer_icon_4": "",
+            "offer_text_5": "",
+            "offer_code_5": "",
+            "offer_icon_5": ""
+          }
+        },
+        "37f20969-8bae-47ff-89e1-b0be3169e19a": {
+          "type": "product_form",
+          "settings": {
+            "button_animation": "flash-move",
+            "show_buy_now": false,
+            "show_gift_card_recipient": false,
+            "label_quantity_product_information": false
+          }
+        },
+        "prepaid_offer_NX8PNX": {
+          "type": "prepaid_offer",
+          "disabled": true,
+          "settings": {
+            "text": "Prepaid orders get ₹50 off — applied at checkout"
+          }
+        },
+        "icon_row_XBfNJV": {
+          "type": "icon_row",
+          "settings": {
+            "icon_1": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 2v6h6\"></path><path d=\"M3 13a9 9 0 1 0 3-7.7L3 8\"></path></svg>",
+            "label_1": "15-day returns",
+            "icon_2": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"M3.3 7l8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>",
+            "label_2": "Free delivery",
+            "icon_3": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+            "label_3": "Secure checkout",
+            "icon_4": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 18a2 2 0 0 0 2-2V7l-4-4-4 4-4-4-4 4v9a2 2 0 0 0 2 2h12Z\"></path><path d=\"M7 14h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M17 14h.01\"></path><path d=\"M7 18h10\"></path></svg>",
+            "label_4": "Made in India"
+          }
+        },
+        "shoppable_reels_wKdwDd": {
+          "type": "shoppable_reels",
+          "settings": {
+            "heading": "Watch our Reels",
+            "video_1": "shopify://files/videos/SaveGram.App_AQPDdzvLHrRSLqs1TDG9yy-WgJevqToFQHag0qvc6_IcE7-iTqhixA79Ek26uuVqEhoN8mjARCOtHRmFQjkXQYNRlkBOL6r5mdWB4WQ.mp4",
+            "title_1": "",
+            "link_1": "",
+            "video_2": "shopify://files/videos/SaveGram.App_AQMGGE1kiRyfMaIUVuxdSbSObzp9yynKD1z55G_R3exdkQk8Ht8r-ZbkxUtjXFyvNhalfztjEWeQxXSG13Hv8Yklr6RDqZiKEpXCtEw (2).mp4",
+            "title_2": "",
+            "link_2": "",
+            "video_3": "shopify://files/videos/SaveGram.App_AQNKg4tausKRL9KN8B_sR7jN1mGRyS0G0dEcE_xTiKX7rnxqZQpHA7LlNRzWbp-FQoEVFCVedG9_y2sTz0zpi8mw.mp4",
+            "title_3": "",
+            "link_3": "",
+            "video_4": "shopify://files/videos/You weren’t ready.You almost didn’t go.The day felt heavy. Your body felt slow.But you showed up_7a35cbb8-6363-4ad1-bd05-d4e805d2d538.mp4",
+            "title_4": "",
+            "link_4": "",
+            "title_5": "",
+            "link_5": "",
+            "title_6": "",
+            "link_6": "",
+            "title_7": "",
+            "link_7": "",
+            "title_8": "",
+            "link_8": "",
+            "title_9": "",
+            "link_9": "",
+            "title_10": "",
+            "link_10": ""
+          }
+        },
+        "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6": {
+          "type": "product_addons",
+          "disabled": true,
+          "settings": {
+            "size_chart": "1",
+            "type_size_chart": "1",
+            "page": "size-guide",
+            "text": "",
+            "show_compare_color": false,
+            "show_ask": false,
+            "show_share": true
+          }
+        },
+        "product_group_DebTpa": {
+          "type": "product_group",
+          "disabled": true,
+          "settings": {}
+        },
+        "fb4d791a-e332-4dc8-b188-114a9e802869": {
+          "type": "pickup_availability",
+          "disabled": true,
+          "settings": {}
+        },
+        "c772ce81-4aa5-415d-8939-631c6d4897ff": {
+          "type": "delivery_return",
+          "disabled": true,
+          "settings": {
+            "show_delivery": true,
+            "delivery_text": "<p>Estimate delivery times: <strong>12-26 days</strong> (International), <strong>3-6 days</strong> (United States).</p>",
+            "show_return": true,
+            "return_text": "<p>Return within <strong>45 days</strong> of purchase. Duties & taxes are non-refundable.</p>"
+          }
+        },
+        "84ae25d8-caaa-414c-b983-91812f8c5046": {
+          "type": "product_meta",
+          "disabled": true,
+          "settings": {
+            "show_vendors": true,
+            "show_available": true,
+            "show_sku": true,
+            "show_barcode": false,
+            "show_type": true,
+            "show_collection": true
+          }
+        },
+        "e3c98e10-4e94-4a55-bf4e-364e68cbe829": {
+          "type": "trust_badge",
+          "settings": {
+            "heading": "<p>Guarantee safe checkout</p>",
+            "image_width": 400,
+            "position": "above"
+          }
+        }
+      },
+      "block_order": [
+        "image_bottom_text_tzbzmX",
+        "82f7102f-e1b6-4eb3-89b7-ee189edc5f76",
+        "custom_text_8MBBKb",
+        "836d9723-358d-4023-88a8-2d3b5907093e",
+        "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
+        "feature_item_wnMqGc",
+        "feature_item_ecRNAQ",
+        "feature_item_UGJR8t",
+        "feature_item_79yK4r",
+        "feature_item_47FiV8",
+        "feature_item_H7nKTd",
+        "dbd063d5-9b87-45d4-9984-deb077fa0e85",
+        "39f14f5e-3cc5-4645-a921-f071b109d244",
+        "3870a5bb-fec0-4b82-9405-e324077ed947",
+        "bf_size_charts_block_Q9Grcf",
+        "product_detail_jump_DCa3dH",
+        "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
+        "estimate_delivery_NwBjzN",
+        "offers_slider_LhUAV6",
+        "37f20969-8bae-47ff-89e1-b0be3169e19a",
+        "prepaid_offer_NX8PNX",
+        "icon_row_XBfNJV",
+        "shoppable_reels_wKdwDd",
+        "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
+        "product_group_DebTpa",
+        "fb4d791a-e332-4dc8-b188-114a9e802869",
+        "c772ce81-4aa5-415d-8939-631c6d4897ff",
+        "84ae25d8-caaa-414c-b983-91812f8c5046",
+        "e3c98e10-4e94-4a55-bf4e-364e68cbe829"
+      ],
+      "settings": {
+        "container": "full-width",
+        "design": "thumbnails-left",
+        "product_loading_effect": false,
+        "sticky_product_information": true,
+        "image_action": "show_zoom_hover",
+        "zoom_type": "inner-2",
+        "hidden_zoom_mobile": false,
+        "enable_video_looping": true,
+        "thumbnails_mobile": "1",
+        "use_variants_group": true,
+        "swatch_size": "medium",
+        "bought_together": true,
+        "sticky": true,
+        "sticky_mode": "2"
+      }
+    },
+    "information-tabs": {
+      "type": "product-information-tabs",
+      "blocks": {
+        "5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5": {
+          "type": "description",
+          "settings": {
+            "title": "Description"
+          }
+        },
+        "custom_tab_tqg4j8": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Details",
+            "tab_content": "content",
+            "content": "<p>{{ product.metafields.custom.details | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "custom_tab_qnBpzy": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Care Information",
+            "tab_content": "content",
+            "content": "<p>{{ product.metafields.custom.care_information | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "de7d437d-d088-49b0-9426-0e78b2a44fd7": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Shipping & Returns",
+            "tab_content": "content",
+            "content": "<p></p><ul><li>Orders processed within <strong>24 hours (Mon–Sat)</strong></li><li>Sunday/holiday orders processed <strong>next business day</strong></li><li>Delivery time: <strong>2–3 business days</strong></li><li><strong>Free shipping</strong> on all orders</li><li>Tracking link via <strong>Email/SMS after dispatch</strong></li><li>Delays possible due to <strong>external factors</strong></li><li>Contact us if delay exceeds <strong>5 days</strong></li><li>Provide <strong>correct address</strong> (no responsibility for wrong details)</li></ul>",
+            "page": ""
+          }
+        },
+        "cc1f49b6-1977-4f1f-9ab8-719556bd5832": {
+          "type": "custom_tab",
+          "settings": {
+            "title": "Easy Return & Exchange Policy",
+            "tab_content": "content",
+            "content": "<p>At <strong>BASICPLZ</strong>, we want you to love what you ordered. If something isn’t right, we’ve made returns, exchanges, and refunds <strong>easy, simple, and stress-free</strong>—because we truly value our customers.</p><h5><strong>Easy Return & Exchange Window</strong></h5><p>You can request a return or exchange within <strong>15 days</strong> of receiving your order.</p><h5><strong>Eligibility</strong></h5><p>To qualify for a return or exchange:</p><ul><li>Items must be <strong>unused, unworn, and in original condition</strong><br/></li><li>All <strong>tags and labels must be attached</strong><br/></li><li>Products must be returned in their <strong>original packaging</strong><br/></li></ul><h5><strong>How to Start an Exchange</strong></h5><p>Need a different size, color, or product?</p><ul><li>Submit an exchange request via the <strong>Easy Return & Exchange</strong> tab<br/></li><li>We’ll arrange a <strong>reverse pickup</strong><br/></li><li>Once verified, your replacement will be shipped to the <strong>same address</strong><br/></li></ul><h5><strong>How to Start a Return</strong></h5><ol><li>Visit the <strong>Easy Return & Exchange</strong> tab in the header (Quick Links)<br/></li><li>Submit your request with your <strong>Order ID</strong><br/></li><li>Receive updates via your <strong>registered mobile number or email</strong><br/></li><li>We will arrange a <strong>reverse pickup from your address</strong><br/></li><li>After the product reaches our warehouse and passes quality check, your refund will be processed</li></ol><p></p><h5><strong>Refunds</strong></h5><ul><li>Once your return is received and inspected, we’ll notify you<br/></li><li>If approved, your refund will be processed to your <strong>original payment method within 3–5 business days</strong><br/></li><li>Banks or card issuers may take additional time to reflect the refund<br/></li><li>If more than 5 business days have passed, contact us—we’ll help track it<br/></li></ul><h5><strong>Damaged or Incorrect Items</strong></h5><p>Please check your order upon delivery.<br/><br/>If you receive a <strong>damaged, defective, or incorrect product</strong>, contact us immediately—we’ll resolve it within <strong>24 hours</strong>.</p><h5><strong>Need Help?</strong></h5><p>We’re here to make your shopping experience smooth and worry-free.<br/><br/>📧 Email: <a><strong>contact@basicplz.com</strong></a></p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "5ff6a4f5-c591-4a3f-bb68-b1efa1c91ab5",
+        "custom_tab_tqg4j8",
+        "custom_tab_qnBpzy",
+        "de7d437d-d088-49b0-9426-0e78b2a44fd7",
+        "cc1f49b6-1977-4f1f-9ab8-719556bd5832"
+      ],
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "",
+        "design": "accordition",
+        "position": "2",
+        "open_first_tab": false,
+        "show_two_column": false,
+        "custom_class": "",
+        "reset_spacing": false
+      }
+    },
+    "product-sidebar": {
+      "type": "product-sidebar",
+      "blocks": {
+        "categories": {
+          "type": "categories",
+          "settings": {
+            "title": "Products category",
+            "menu": ""
+          }
+        },
+        "shipping": {
+          "type": "shipping",
+          "settings": {
+            "title": "Delivery Information",
+            "icon_1": "<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M3.96289 9.2998L15.0004 15.6873L25.9629 9.33727\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M15 27.0123V15.6748\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M12.4133 3.1L5.73826 6.81254C4.22576 7.65004 2.98828 9.75001 2.98828 11.475V18.5375C2.98828 20.2625 4.22576 22.3625 5.73826 23.2L12.4133 26.9126C13.8383 27.7001 16.1757 27.7001 17.6007 26.9126L24.2758 23.2C25.7883 22.3625 27.0258 20.2625 27.0258 18.5375V11.475C27.0258 9.75001 25.7883 7.65004 24.2758 6.81254L17.6007 3.1C16.1632 2.3 13.8383 2.3 12.4133 3.1Z\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M21.2492 16.55V11.9751L9.38672 5.125\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n</svg>",
+            "title_1": "Fast Delivery",
+            "content_1": "Deliver in 24 hours max!",
+            "icon_2": "<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M4.91211 19.8486L19.8496 4.91113\" stroke=\"#111111\" stroke-width=\"2\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M13.877 22.8486L15.377 21.3486\" stroke=\"#111111\" stroke-width=\"2\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M17.2422 19.4855L20.2297 16.498\" stroke=\"#111111\" stroke-width=\"2\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M4.50159 12.7989L12.8016 4.49887C15.4516 1.84887 16.7766 1.83637 19.4016 4.46137L25.5391 10.5989C28.1641 13.2239 28.1516 14.5489 25.5016 17.1989L17.2016 25.4989C14.5516 28.1489 13.2266 28.1614 10.6016 25.5364L4.46409 19.3989C1.83909 16.7739 1.83909 15.4614 4.50159 12.7989Z\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M2.5 27.498H27.5\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n</svg>",
+            "title_2": "Safe Payment",
+            "content_2": "Visa, Mastercard, PayPal...",
+            "icon_3": "<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10.4746 14.9996L13.4871 18.0246L19.5246 11.9746\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n<path d=\"M13.4371 3.06289C14.2996 2.32539 15.7121 2.32539 16.5871 3.06289L18.5621 4.76289C18.9371 5.08789 19.6371 5.35039 20.1371 5.35039H22.2621C23.5871 5.35039 24.6746 6.43789 24.6746 7.76289V9.88789C24.6746 10.3754 24.9371 11.0879 25.2621 11.4629L26.9621 13.4379C27.6996 14.3004 27.6996 15.7129 26.9621 16.5879L25.2621 18.5629C24.9371 18.9379 24.6746 19.6379 24.6746 20.1379V22.2629C24.6746 23.5879 23.5871 24.6754 22.2621 24.6754H20.1371C19.6496 24.6754 18.9371 24.9379 18.5621 25.2629L16.5871 26.9629C15.7246 27.7004 14.3121 27.7004 13.4371 26.9629L11.4621 25.2629C11.0871 24.9379 10.3871 24.6754 9.88711 24.6754H7.72461C6.39961 24.6754 5.31211 23.5879 5.31211 22.2629V20.1254C5.31211 19.6379 5.04961 18.9379 4.73711 18.5629L3.04961 16.5754C2.32461 15.7129 2.32461 14.3129 3.04961 13.4504L4.73711 11.4629C5.04961 11.0879 5.31211 10.3879 5.31211 9.90039V7.75039C5.31211 6.42539 6.39961 5.33789 7.72461 5.33789H9.88711C10.3746 5.33789 11.0871 5.07539 11.4621 4.75039L13.4371 3.06289Z\" stroke=\"#111111\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n</svg>",
+            "title_3": "Support Online",
+            "content_3": "Free returns within 15 days",
+            "icon_4": "",
+            "title_4": "",
+            "content_4": "",
+            "icon_5": "",
+            "title_5": "",
+            "content_5": ""
+          }
+        },
+        "instagram_mAHqi9": {
+          "type": "instagram",
+          "settings": {
+            "title": "Instagram",
+            "ig_ac": "IGQWRPU09zUGpFMktkZAktnQnE4UUNNYUdQVmJ1UnVBanVyMm1WSzZA2YVFZAT0h6MjVkVU43eVN6MDloWjhhRUVXbl8xT1k2b3RYQkdtT1h4U2ttdGVPMTRsY0hvbzE2aUMtcnFHSTJURXpmMlpCMkRVNm8wZAzRySGMZD",
+            "ig_num_imgs": 9,
+            "space_column": 5
+          }
+        }
+      },
+      "block_order": [
+        "categories",
+        "shipping",
+        "instagram_mAHqi9"
+      ],
+      "settings": {
+        "enable_sidebar": false,
+        "sidebar_layout": "left"
+      }
+    },
+    "banner_with_text_bDGj6d": {
+      "type": "banner-with-text",
+      "blocks": {
+        "heading_DzFBpm": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "heading_fs": 40,
+            "heading_fw": "default",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 10
+          }
+        },
+        "text_3mqi9Y": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>Engineered for performance and comfort, our activewear is designed to move with you. From high-intensity workouts to everyday wear, each piece combines breathable fabrics, supportive fits, and stylish designs to keep you confident and comfortable.<br/></p><p>{{ product.metafields.custom.product_highlights | metafield_text }}</p>",
+            "txt_fs": 16,
+            "txt_fw": "600",
+            "txt_tf": "uppercase",
+            "txt_mt": 31,
+            "txt_mb": 25
+          }
+        },
+        "buttons_iRH7xW": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "btn_content": "Button",
+            "button_type": "primary",
+            "button_link": "",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 15
+          }
+        }
+      },
+      "block_order": [
+        "heading_DzFBpm",
+        "text_3mqi9Y",
+        "buttons_iRH7xW"
+      ],
+      "disabled": true,
+      "name": "t:sections.banner-with-text.name",
+      "settings": {
+        "container": "strecth-width",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "banner_type": "video",
+        "image": "shopify://shop_images/1_7c082f53-4e76-4b4b-8598-c8740bf25b24.jpg",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_local": "{{ product.metafields.custom.video.value }}",
+        "link": "",
+        "open_link": "_blank",
+        "image_position": "left",
+        "bn_design": "text_column",
+        "text_align": "text-center",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_bg_color": "",
+        "background_gradient": "",
+        "content_width": 100,
+        "banner_height": "depend-image",
+        "height_dk": 800,
+        "height_tb": 600,
+        "height_mb": 360,
+        "height_full": false,
+        "content_box": "content_in_container",
+        "bg_opacity": 100,
+        "full_box": false,
+        "text_bellow_mobile": false,
+        "img_position": "left",
+        "banner_width": "col-md-6",
+        "column_gap": 30,
+        "hover_effect": "zoom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "counter_73n6J3": {
+      "type": "counter",
+      "blocks": {
+        "counter_xphnjr": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/1_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "counter_r73Ftt": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/2_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "counter_cAhHJG": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/4_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "counter_YrwUta": {
+          "type": "counter",
+          "settings": {
+            "icon": "shopify://shop_images/5_1.png",
+            "starting_number": "",
+            "ending_number": "",
+            "unit_number": "",
+            "heading": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "counter_xphnjr",
+        "counter_r73Ftt",
+        "counter_cAhHJG",
+        "counter_YrwUta"
+      ],
+      "disabled": true,
+      "name": "t:sections.counter.name",
+      "settings": {
+        "heading": "",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "strecth-width",
+        "color_scheme": "",
+        "custom_column": 4,
+        "columns_mobile": 4,
+        "column_gap": 30,
+        "icon_width": 54,
+        "icon_spacing": 20,
+        "img_position": "position-top",
+        "content_text_alignment": "text-center",
+        "ib_h_font_size": 18,
+        "ib_h_font_weight": "600",
+        "ib_spacing": 10,
+        "ib_number_font_size": 36,
+        "ib_number_font_weight": "500",
+        "number_spacing": 10,
+        "ib_desc_font_size": 16,
+        "padding_top": 20,
+        "padding_bottom": 15,
+        "reset_spacing": true
+      }
+    },
+    "basicplz_aplus_content_8FcpH8": {
+      "type": "basicplz-aplus-content",
+      "blocks": {
+        "tech_specs_ETw8qa": {
+          "type": "tech_specs",
+          "settings": {
+            "label_1": "Fabric",
+            "value_1": "{{ product.metafields.custom.material.value }}",
+            "label_2": "Fit",
+            "value_2": "{{ product.metafields.custom.fit.value }}",
+            "label_3": "Weight",
+            "value_3": "Ultra Lightweight",
+            "label_4": "Best For",
+            "value_4": "{{ product.metafields.shopify.activity | metafield_text: field: 'label' }}"
+          }
+        }
+      },
+      "block_order": [
+        "tech_specs_ETw8qa"
+      ],
+      "name": "BPZ A+ Product Content",
+      "settings": {
+        "container": "full-width",
+        "color_scheme": "",
+        "padding_top": 16,
+        "padding_bottom": 12,
+        "reset_spacing": false
+      }
+    },
+    "basicplz_difference_qRiNdw": {
+      "type": "basicplz-difference",
+      "name": "The BPZ Difference",
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "reset_spacing": false
+      }
+    },
+    "177545761579f33294": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c66e15e_qVWkNE": {
+          "type": "ai_gen_block_c66e15e",
+          "settings": {
+            "title": "",
+            "title_alignment": "center",
+            "max_width": 1360,
+            "padding_top": 50,
+            "padding_bottom": 50,
+            "desktop_width_percent": 100,
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": "2",
+            "grid_gap": 50,
+            "grid_gap_tablet": 25,
+            "title_font_size": 44,
+            "title_font_size_mobile": 32,
+            "title_font_weight": 400,
+            "title_color": "#000001",
+            "title_spacing": 48,
+            "title_spacing_mobile": 30,
+            "image_aspect_ratio": 100,
+            "image_border_radius": 0,
+            "image_spacing": 24,
+            "max_image_height_mobile": 400,
+            "text_font_size": 22,
+            "text_font_size_mobile": 18,
+            "text_font_weight": 400,
+            "text_color": "#000000",
+            "step_1_image": "shopify://shop_images/1_1.png",
+            "step_1_text": "",
+            "step_2_image": "shopify://shop_images/2_1.png",
+            "step_2_text": "",
+            "step_3_image": "shopify://shop_images/4_1.png",
+            "step_3_text": "",
+            "step_4_image": "shopify://shop_images/5_1.png",
+            "step_4_text": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c66e15e_qVWkNE"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "banner_with_text_tyVFgm": {
+      "type": "banner-with-text",
+      "blocks": {
+        "heading_9n6iw3": {
+          "type": "heading",
+          "settings": {
+            "title": "Heading",
+            "heading_fs": 40,
+            "heading_fw": "default",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 10
+          }
+        },
+        "text_ME7RBC": {
+          "type": "text",
+          "settings": {
+            "txt_content": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review</p>",
+            "txt_fs": 16,
+            "txt_fw": "default",
+            "txt_tf": "unset",
+            "txt_mt": 0,
+            "txt_mb": 25
+          }
+        },
+        "buttons_Abhpwc": {
+          "type": "buttons",
+          "settings": {
+            "btn_content": "Button",
+            "button_type": "primary",
+            "button_link": "",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 15
+          }
+        }
+      },
+      "block_order": [
+        "heading_9n6iw3",
+        "text_ME7RBC",
+        "buttons_Abhpwc"
+      ],
+      "disabled": true,
+      "name": "t:sections.banner-with-text.name",
+      "settings": {
+        "container": "container",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "banner_type": "image",
+        "image": "shopify://shop_images/6_ff9d2e2b-7c86-4663-8296-8b580e88e81a.jpg",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "link": "",
+        "open_link": "_blank",
+        "image_position": "left",
+        "bn_design": "text_column",
+        "text_align": "text-center",
+        "text_horizontal_position": "left",
+        "text_position": "center",
+        "content_bg_color": "",
+        "background_gradient": "",
+        "content_width": 100,
+        "banner_height": "depend-image",
+        "height_dk": 800,
+        "height_tb": 600,
+        "height_mb": 360,
+        "height_full": false,
+        "content_box": "content_in_container",
+        "bg_opacity": 100,
+        "full_box": false,
+        "text_bellow_mobile": false,
+        "img_position": "left",
+        "banner_width": "col-md-6",
+        "column_gap": 30,
+        "hover_effect": "zoom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "faq_fWTqm3": {
+      "type": "faq",
+      "blocks": {
+        "faq_parent_Yzxdy6": {
+          "type": "faq_parent",
+          "settings": {
+            "title": "Support",
+            "heading_border": false,
+            "text_alignment": "text-left",
+            "h_font_size": 36,
+            "h_font_weight": "default"
+          }
+        },
+        "faq_RHTeap": {
+          "type": "faq",
+          "settings": {
+            "title": "{{ product.metafields.custom.q_1.value }}",
+            "content": "<p>{{ product.metafields.custom.a_1 | metafield_tag }}</p>"
+          }
+        },
+        "faq_fwxedg": {
+          "type": "faq",
+          "settings": {
+            "title": "{{ product.metafields.custom.q_2.value }}",
+            "content": "<p>{{ product.metafields.custom.a_2 | metafield_tag }}</p>"
+          }
+        },
+        "faq_waTUeB": {
+          "type": "faq",
+          "settings": {
+            "title": "{{ product.metafields.custom.q_3.value }}",
+            "content": "<p>{{ product.metafields.custom.a_3 | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_parent_Yzxdy6",
+        "faq_RHTeap",
+        "faq_fwxedg",
+        "faq_waTUeB"
+      ],
+      "custom_css": [
+        "h2,.bls__section {font-size: 22px;}",
+        ".bls__page-faq-title {font-size: 14px;}"
+      ],
+      "name": "t:sections.faq.name",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_border": false,
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "loox-product-reviews-app-section": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_tkTHKK": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_tkTHKK"
+      ],
+      "settings": {
+        "container": "strecth-width"
+      }
+    },
+    "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6": {
+      "type": "products-recently-viewed",
+      "settings": {
+        "heading": "Recently Viewed",
+        "heading_border": false,
+        "description": "<p>Don't forget! The products that you viewed. Add it to cart now.</p>",
+        "text_alignment": "text-center",
+        "container": "container-fluid",
+        "color_scheme": "",
+        "limit_products": 6,
+        "item_desktop": 4,
+        "column_gap": 30,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": true,
+        "carousel_pagination": "carousel_none",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "product-complementary": {
+      "type": "product-complementary",
+      "disabled": true,
+      "settings": {
+        "heading": "Pairs well with",
+        "heading_border": true,
+        "description": "<p>Enhance your selection with perfectly matched accessories and complementary products..</p>",
+        "text_alignment": "text-center",
+        "container": "container-fluid",
+        "product_recommendations_background_color": "#ffffff",
+        "limit_products": 4,
+        "item_desktop": 4,
+        "column_gap": 30,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": true,
+        "carousel_pagination": "carousel_none",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "People Also Bought",
+        "heading_border": false,
+        "description": "<p>Here’s some of our most similar products people are buying. Click to discover trending style.</p>",
+        "text_alignment": "text-center",
+        "container": "container-fluid",
+        "product_recommendations_background_color": "#ffffff",
+        "limit_products": 4,
+        "item_desktop": 4,
+        "column_gap": 30,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": true,
+        "carousel_pagination": "carousel_none",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": true
+      }
+    }
+  },
+  "order": [
+    "collection_link_tWb6mj",
+    "breadcrumb",
+    "main",
+    "information-tabs",
+    "product-sidebar",
+    "banner_with_text_bDGj6d",
+    "counter_73n6J3",
+    "basicplz_aplus_content_8FcpH8",
+    "basicplz_difference_qRiNdw",
+    "177545761579f33294",
+    "banner_with_text_tyVFgm",
+    "faq_fWTqm3",
+    "loox-product-reviews-app-section",
+    "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
+    "product-complementary",
+    "product-recommendations"
+  ]
+}

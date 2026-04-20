@@ -113,6 +113,7 @@
     "text_sale_font_size": 13,
     "text_sale_font_weight": 600,
     "text_sale_time": 30,
+    "text_sale_spacing": 10,
     "text_sale_tf": "uppercase",
     "enable_sw_only_product_detail": false,
     "color_swatches_size": "large",
