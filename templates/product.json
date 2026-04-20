@@ -381,8 +381,8 @@
         "e3c98e10-4e94-4a55-bf4e-364e68cbe829"
       ],
       "settings": {
-        "container": "full-width",
-        "design": "thumbnails-left",
+        "container": "container-fluid",
+        "design": "thumbnails-bottom",
         "product_loading_effect": false,
         "sticky_product_information": true,
         "image_action": "show_zoom_button",
