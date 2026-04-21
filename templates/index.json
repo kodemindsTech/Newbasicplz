@@ -410,23 +410,25 @@
             "link": ""
           }
         },
-        "shade_gqAWEy": {
+        "shade_dXxxCx": {
           "type": "shade",
           "settings": {
-            "shade_bg_color": "#52627a",
+            "image": "shopify://shop_images/3_2.png",
+            "shade_bg_color": "#5e4646",
             "text_color": "#ffffff",
-            "title": "STEEL BLUE",
+            "title": "BROWN",
             "description": "Lush, bold, made to leave a lasting impression. Obviously.",
             "link_label": "Shop Cherry",
             "link": ""
           }
         },
-        "shade_dXxxCx": {
+        "shade_gqAWEy": {
           "type": "shade",
           "settings": {
-            "shade_bg_color": "#5e4646",
+            "image": "shopify://shop_images/4_2.png",
+            "shade_bg_color": "#52627a",
             "text_color": "#ffffff",
-            "title": "BROWN",
+            "title": "STEEL BLUE",
             "description": "Lush, bold, made to leave a lasting impression. Obviously.",
             "link_label": "Shop Cherry",
             "link": ""
@@ -436,8 +438,8 @@
       "block_order": [
         "shade_QcnjEN",
         "shade_9dRYgR",
-        "shade_gqAWEy",
-        "shade_dXxxCx"
+        "shade_dXxxCx",
+        "shade_gqAWEy"
       ],
       "name": "Shop by Shade Carousel",
       "settings": {
@@ -446,7 +448,7 @@
         "text_alignment": "center",
         "container": "strecth-width",
         "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
-        "aspect_ratio": "1/1",
+        "aspect_ratio": "4/5",
         "item_desktop": 4,
         "item_tablet": 2,
         "item_mobile": 1.5,
