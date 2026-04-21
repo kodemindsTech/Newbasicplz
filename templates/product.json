@@ -426,6 +426,7 @@
         },
         "de7d437d-d088-49b0-9426-0e78b2a44fd7": {
           "type": "custom_tab",
+          "disabled": true,
           "settings": {
             "title": "Shipping & Returns",
             "tab_content": "content",
@@ -435,6 +436,7 @@
         },
         "cc1f49b6-1977-4f1f-9ab8-719556bd5832": {
           "type": "custom_tab",
+          "disabled": true,
           "settings": {
             "title": "Easy Return & Exchange Policy",
             "tab_content": "content",
