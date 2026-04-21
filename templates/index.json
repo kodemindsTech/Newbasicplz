@@ -390,7 +390,7 @@
           "type": "shade",
           "settings": {
             "image": "shopify://shop_images/1_2.png",
-            "shade_bg_color": "#7a2e31",
+            "shade_bg_color": "#a84c4b",
             "text_color": "#ffffff",
             "title": "CHERRY",
             "description": "Lush, bold, made to leave a lasting impression. Obviously.",
@@ -402,7 +402,7 @@
           "type": "shade",
           "settings": {
             "image": "shopify://shop_images/2_2.png",
-            "shade_bg_color": "#4a2b3d",
+            "shade_bg_color": "#182f31",
             "text_color": "#ffffff",
             "title": "WINE",
             "description": "Lush, bold, made to leave a lasting impression. Obviously.",
@@ -414,7 +414,7 @@
           "type": "shade",
           "settings": {
             "image": "shopify://shop_images/3_2.png",
-            "shade_bg_color": "#5e4646",
+            "shade_bg_color": "#3368aa",
             "text_color": "#ffffff",
             "title": "BROWN",
             "description": "Lush, bold, made to leave a lasting impression. Obviously.",
@@ -426,7 +426,7 @@
           "type": "shade",
           "settings": {
             "image": "shopify://shop_images/4_2.png",
-            "shade_bg_color": "#52627a",
+            "shade_bg_color": "#0b0d13",
             "text_color": "#ffffff",
             "title": "STEEL BLUE",
             "description": "Lush, bold, made to leave a lasting impression. Obviously.",
