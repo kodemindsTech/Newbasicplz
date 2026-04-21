@@ -445,9 +445,9 @@
       "settings": {
         "heading": "Shop Your Shade",
         "description": "",
-        "text_alignment": "center",
+        "text_alignment": "left",
         "container": "strecth-width",
-        "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
+        "color_scheme": "default-color-scheme",
         "aspect_ratio": "4/5",
         "item_desktop": 4,
         "item_tablet": 2,
