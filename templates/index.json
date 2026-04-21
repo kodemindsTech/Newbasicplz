@@ -513,7 +513,6 @@
         "shade_gqAWEy",
         "shade_dXxxCx"
       ],
-      "disabled": true,
       "name": "Shop by Shade Carousel",
       "settings": {
         "heading": "Shop Your Shade",
@@ -881,7 +880,7 @@
         "heading_color": "#111111",
         "text_color": "#444444",
         "text_alignment": "text-left",
-        "eyebrow": "OUR CORE VALUES",
+        "eyebrow": "",
         "heading": "OUR VALUES",
         "intro_text": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns. Every piece is thoughtfully developed to move with you, offering zero-distraction comfort with no chafe, no sag, and no see-through, so you can focus on what truly matters: your fitness, health, and overall well-being.",
         "card_bg": "#f9f9f9",
@@ -1718,8 +1717,8 @@
     "products_carousel_NyQg33",
     "cava_centered_slider_MXkNrx",
     "banner_image_fAp8ab",
-    "shopable_video_4yVjtz",
     "shop_by_shade_RkW8jQ",
+    "shopable_video_4yVjtz",
     "collection_tab_Uxi4jp",
     "0c521c75-5d82-4dd6-aecc-f519d8907411",
     "banner_with_text_MFqmbz",
