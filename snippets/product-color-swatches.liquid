@@ -31,6 +31,7 @@
       {%- if isColorOption -%}
         {%- for value in option.values -%}
           {%- liquid
+            assign current_variant_swatch = selected_variant | default: product.selected_or_first_available_variant
             assign op = 'option' | append: option.position
             assign variant = product.variants | where: op, value
             assign img = ''
@@ -40,9 +41,14 @@
                 break
               endif
             endfor
+            assign active = ''
+            assign color_index_swatch = option.position | minus: 1
+            if current_variant_swatch.options[color_index_swatch] == value
+               assign active = 'active'
+            endif
           -%}
           <div
-            class="bls__product-color-swatches bls__option-swatch-js {{ color_swatches_style }} {{ color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if option.selected_value == value %} active{% endif %}"
+            class="bls__product-color-swatches bls__option-swatch-js {{ color_swatches_style }} {{ color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {{ active }}"
             data-value="{{ value }}"
             data-color="{{ value | downcase }}"
             data-position="{{ option.position }}"

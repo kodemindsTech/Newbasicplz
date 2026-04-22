@@ -1,6 +1,7 @@
 {{ 'scrolling-text.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
+  assign current_variant = selected_variant | default: product.selected_or_first_available_variant
   assign sold_out = false
   assign th_st = settings
   assign option_name = 'Color'
@@ -38,7 +39,6 @@
   assign enable_preorder = th_st.enable_preorder
   assign product_label_style = th_st.product_label_style
   assign hidden_button_add_to_cart = th_st.hidden_button_add_to_cart
-  assign current_variant = card_variant | default: product.selected_or_first_available_variant
   assign compare_at_price = current_variant.compare_at_price
   assign remove_wishlist = th_st.remove_wishlist
   assign sale_type = th_st.product_label_sale_type
@@ -47,8 +47,8 @@
   if compare_at_price > price and compare_at_price != blank
     assign sale = true
   endif
-  assign product_avail = false
-  assign product_qty = 0
+  assign product_avail = current_variant.available
+  assign product_qty = current_variant.inventory_quantity
   assign pre_order = false
   if product.has_only_default_variant == false
     for itemColor in option_name
@@ -181,16 +181,6 @@
     assign pre_order = false
     assign sold_out = false
   endif
-  if card_variant != blank
-    assign sold_out = false
-    if card_variant.available == false
-      assign sold_out = true
-    endif
-    assign pre_order = false
-    if card_variant.inventory_policy == 'continue' and card_variant.inventory_quantity <= 0 and card_variant.available
-      assign pre_order = true
-    endif
-  endif
   assign enabled_animations = th_st.animations_enabled
 -%}
 
@@ -268,51 +258,15 @@
 
     <a
       class="bls__img-url{% if enable_hover_image %} bls__hover-image{% endif %}"
-      href="{{ current_variant.url | default: product.url | within: collection }}"
+      href="{{ current_variant.url | within: collection }}"
     >
       <div class="bls__product-main-img">
-        {%- if card_variant != blank -%}
-          {%- if card_variant.featured_image != blank -%}
-            {%- render 'responsive-image' | image: card_variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
-          {%- elsif img[0] != blank -%}
-            {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
-          {%- else -%}
-            {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
-          {%- endif -%}
-        {%- elsif product.has_only_default_variant -%}
-          {%- if img[0] != blank -%}
-            {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
-          {%- else -%}
-            {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
-          {%- endif -%}
+        {%- if current_variant.featured_image != blank -%}
+          {%- render 'responsive-image' | image: current_variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+        {%- elsif img[0] != blank -%}
+          {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
         {%- else -%}
-          {%- assign hasColor = false -%}
-          {%- for o in product.options_with_values -%}
-            {%- for itemColor in option_name -%}
-              {%- if o.name == itemColor -%}
-                {%- assign hasColor = true -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endfor -%}
-          {%- if hasColor -%}
-            {%- for variant in product.variants limit: 1 -%}
-              {%- if variant.featured_image != blank -%}
-                {%- render 'responsive-image' | image: variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
-              {%- else -%}
-                {%- if img[0] != blank -%}
-                  {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
-                {%- else -%}
-                  {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
-                {%- endif -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- else -%}
-            {%- if img[0] != blank -%}
-              {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
-            {%- else -%}
-              {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
-            {%- endif -%}
-          {%- endif -%}
+          {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
         {%- endif -%}
       </div>
       {%- if enable_hover_image -%}
@@ -541,7 +495,7 @@
   <div class="bls__product-details pt-15 relative" style="text-align: left; padding: 12px 5px 0;">
     {%- if color_type != 'radio' and color_type != 'dropdown' and th_st.enable_sw_only_product_detail == false -%}
       <div style="margin-bottom: 8px;">
-        {%- render 'product-color-swatches' | product: product -%}
+        {%- render 'product-color-swatches' | product: product, selected_variant: current_variant -%}
       </div>
     {%- endif -%}
 
@@ -565,10 +519,10 @@
       <a
         class="limited-line {{ product_name_t_transfrom }}"
         style="--line-clamp: 2;"
-        href="{{ card_variant.url | default: product.url | within: collection }}"
+        href="{{ current_variant.url | within: collection }}"
       >
         {%- assign limit = settings.product_name_limit | default: 40 -%}
-        {{ product.title | truncate: limit }}{% if card_variant != blank %} - {{ card_variant.title }}{% endif %}
+        {{ product.title | truncate: limit }}
       </a>
     </div>
 
@@ -660,7 +614,7 @@
     
     {% if hidden_price == false %}
       <div class="bls__product-price mb-4" style="font-size: 13px; font-weight: 500;">
-        {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
+        {%- render 'price', product: product, selected_variant: current_variant, use_variant: true, price_class: 'price--large' -%}
       </div>
     {% endif %}
     
