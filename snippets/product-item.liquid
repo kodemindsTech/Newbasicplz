@@ -550,7 +550,7 @@
   <div class="bls__product-details pt-15 relative" style="text-align: left; padding: 12px 5px 0;">
     {%- if color_type != 'radio' and color_type != 'dropdown' and th_st.enable_sw_only_product_detail == false -%}
       <div style="margin-bottom: 8px;">
-        {%- render 'product-color-swatches' | product: product -%}
+        {%- render 'product-color-swatches' | product: product, color_to_show: color_to_show -%}
       </div>
     {%- endif -%}
 
@@ -595,7 +595,11 @@
         endfor
       -%}
       {%- if isColorOption -%}
-        {%- assign initialColorName = option.selected_value -%}
+        {%- if color_to_show != blank -%}
+          {%- assign initialColorName = color_to_show -%}
+        {%- else -%}
+          {%- assign initialColorName = option.selected_value -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
 
@@ -669,7 +673,7 @@
     
     {% if hidden_price == false %}
       <div class="bls__product-price mb-4" style="font-size: 13px; font-weight: 500;">
-        {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
+        {%- render 'price', product: product, use_variant: true, price_class: 'price--large', variant: target_variant -%}
       </div>
     {% endif %}
     

@@ -42,7 +42,7 @@
             endfor
           -%}
           <div
-            class="bls__product-color-swatches bls__option-swatch-js {{ color_swatches_style }} {{ color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if option.selected_value == value %} active{% endif %}"
+            class="bls__product-color-swatches bls__option-swatch-js {{ color_swatches_style }} {{ color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if color_to_show != blank %}{% if color_to_show == value %} active{% endif %}{% else %}{% if option.selected_value == value %} active{% endif %}{% endif %}"
             data-value="{{ value }}"
             data-color="{{ value | downcase }}"
             data-position="{{ option.position }}"
