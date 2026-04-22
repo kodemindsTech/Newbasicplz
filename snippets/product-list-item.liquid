@@ -248,8 +248,15 @@
           {%- if isColorOption -%}
             <div class="bls__product-option option_color flex">
               {%- for value in option.values -%}
+                {%- liquid
+                  assign current_value = option.selected_value
+                  if current_variant != blank
+                    assign op_index = option.position | minus: 1
+                    assign current_value = current_variant.options[op_index]
+                  endif
+                -%}
                 <div
-                  class="bls__product-color-swatches bls__option-swatch-js {{ settings.color_swatches_style }} {{ settings.color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if current_variant != blank %}{% if current_variant.options contains value %} active{% endif %}{% else %}{% if option.selected_value == value %} active{% endif %}{% endif %}"
+                  class="bls__product-color-swatches bls__option-swatch-js {{ settings.color_swatches_style }} {{ settings.color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if current_value == value %} active{% endif %}"
                   data-value="{{ value }}"
                   data-color="{{ value | downcase }}"
                   data-position="{{ option.position }}"
