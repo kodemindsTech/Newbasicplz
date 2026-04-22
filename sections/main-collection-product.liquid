@@ -374,7 +374,8 @@
                           assign filter_label_handle = filter.label | handle
                           if filter_label_handle == 'color' or filter_label_handle == 'colour'
                             for value in filter.active_values
-                              assign active_color_filters = active_color_filters | append: value.label | append: "||"
+                              assign value_handle = value.label | handle
+                              assign active_color_filters = active_color_filters | append: value_handle | append: "||"
                             endfor
                           endif
                         endfor
@@ -382,7 +383,8 @@
                       {%- assign displayed_colors = "" -%}
                       {%- for variant in product.variants -%}
                         {%- assign color_value = variant.options[color_index] -%}
-                        {%- assign color_check = color_value | append: '||' -%}
+                        {%- assign color_handle = color_value | handle -%}
+                        {%- assign color_check = color_handle | append: '||' -%}
                         
                         {%- if active_color_filters != "" -%}
                           {%- unless active_color_filters contains color_check -%}
