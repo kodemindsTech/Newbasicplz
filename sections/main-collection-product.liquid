@@ -347,16 +347,85 @@
                   class="{% if view == 'list' %}list product-list{% else %}grid product-grid {{ product_style }}{% endif %} container-products-switch bls__grid row row-cols-2 row-cols-lg-{{ products_column }}"
                   data-view-mode="{{ products_column }}"
                 >
+                  {%- liquid
+                    assign color_options = th_st.option_name_color | split: ','
+                    assign active_color_filters = ""
+                    for filter in collection.filters
+                      assign filter_label_down = filter.label | downcase
+                      for color_opt in color_options
+                        assign color_opt_down = color_opt | downcase | strip
+                        if filter_label_down == color_opt_down
+                          for value in filter.active_values
+                            assign active_color_filters = active_color_filters | append: value.label | append: ","
+                          endfor
+                        endif
+                      endfor
+                    endfor
+
+                    if active_color_filters == "" and current_tags.size > 0
+                       for tag in current_tags
+                         assign active_color_filters = active_color_filters | append: tag | append: ","
+                       endfor
+                    endif
+                  -%}
+
                   {%- for product in collection.products -%}
-                    <div
-                      class="bls__grid__item"
-                    >
-                      {%- if view == 'list' -%}
-                        {%- render 'product-list-item', product: product -%}
-                      {%- else -%}
-                        {%- render 'product-item', product: product -%}
-                      {%- endif -%}
-                    </div>
+                    {%- liquid
+                      assign color_option_index = -1
+                      for option in product.options_with_values
+                        for color_opt in color_options
+                          assign color_opt_down = color_opt | downcase | strip
+                          assign opt_name_down = option.name | downcase
+                          if opt_name_down == color_opt_down
+                            assign color_option_index = forloop.parentloop.index0
+                            break
+                          endif
+                        endfor
+                      endfor
+                    -%}
+
+                    {%- if color_option_index != -1 -%}
+                      {%- assign printed_colors = "" -%}
+                      {%- for variant in product.variants -%}
+                        {%- assign color_value = variant.options[color_option_index] -%}
+                        {%- unless printed_colors contains color_value -%}
+                          {%- liquid
+                            assign should_show = true
+                            if active_color_filters != ""
+                              assign should_show = false
+                              assign active_color_array = active_color_filters | split: ','
+                              for active_color in active_color_array
+                                assign active_color_down = active_color | downcase | strip
+                                assign color_value_down = color_value | downcase | strip
+                                if active_color_down == color_value_down
+                                  assign should_show = true
+                                  break
+                                endif
+                              endfor
+                            endif
+                          -%}
+
+                          {%- if should_show -%}
+                            <div class="bls__grid__item">
+                              {%- if view == 'list' -%}
+                                {%- render 'product-list-item', product: product, color_to_show: color_value -%}
+                              {%- else -%}
+                                {%- render 'product-item', product: product, color_to_show: color_value -%}
+                              {%- endif -%}
+                            </div>
+                          {%- endif -%}
+                          {%- assign printed_colors = printed_colors | append: color_value | append: "," -%}
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    {%- else -%}
+                      <div class="bls__grid__item">
+                        {%- if view == 'list' -%}
+                          {%- render 'product-list-item', product: product -%}
+                        {%- else -%}
+                          {%- render 'product-item', product: product -%}
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
                   {%- endfor -%}
                 </div>
                 {%- if paginate.pages > 1 -%}
