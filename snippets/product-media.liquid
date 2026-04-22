@@ -22,10 +22,10 @@
   <div
     class="gallery-viewer-{{ section.id }}"
     {% if st.use_variants_group %}
-      data-variant-group
+      data-variant-group="true"
     {% endif %}
     data-product-single-media-group
-    data-variant-selected="{{ current_selected }}"
+    data-variant-selected="{{ current_selected | escape }}"
   >
     <div class="product__media-desktop d-none d-lg-block">
       {% if design == 'grid-1' or design == 'grid-2' %}

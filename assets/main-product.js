@@ -1226,38 +1226,38 @@ var BlsEventMainProductShopify = (function () {
           .querySelector("[data-variant-group]")
           ?.getAttribute("data-variant-group");
       });
-      if (checkGroup === "true") {
+      if (checkGroup === "true" || checkGroup === "") {
         let mainItem = [],
           navItem = [],
           mainItemMobile = [],
           navItemMobile = [];
         arrSlideMain.forEach((items) => {
           var exist = items.getAttribute("data-alt");
-          if (exist === colorSelected) {
+          if (exist && colorSelected && exist.trim().toLowerCase() === colorSelected.trim().toLowerCase()) {
             mainItem.push(items);
           }
         });
         arrSlide.forEach((items) => {
           var exist = items.getAttribute("data-alt");
-          if (exist === colorSelected) {
+          if (exist && colorSelected && exist.trim().toLowerCase() === colorSelected.trim().toLowerCase()) {
             navItem.push(items);
           }
         });
         arrSlideMainMobile.forEach((items) => {
           var exist = items.getAttribute("data-alt");
-          if (exist === colorSelected) {
+          if (exist && colorSelected && exist.trim().toLowerCase() === colorSelected.trim().toLowerCase()) {
             mainItemMobile.push(items);
           }
         });
         arrSlideMobile.forEach((items) => {
           var exist = items.getAttribute("data-alt");
-          if (exist === colorSelected) {
+          if (exist && colorSelected && exist.trim().toLowerCase() === colorSelected.trim().toLowerCase()) {
             navItemMobile.push(items);
           }
         });
         arrGalleryImg.forEach((items) => {
           var exist = items.getAttribute("data-alt");
-          if (exist === colorSelected) {
+          if (exist && colorSelected && exist.trim().toLowerCase() === colorSelected.trim().toLowerCase()) {
             items.classList.add("media-active");
             items.classList.remove("media-hidden");
           } else {
@@ -1268,11 +1268,11 @@ var BlsEventMainProductShopify = (function () {
         if (gallery_slide) {
           gallery_slide.removeAllSlides();
           gallery_slide.appendSlide(mainItem);
-          gallery_slide.slideToLoop(0);
+          gallery_slide.slideTo(0);
           mainItem.forEach((items, index) => {
             items.classList.add("media-active");
             items.setAttribute('data-position', index + 1);
-            items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+            items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
           });
           gallery_slide.update();
           this.productMedia();
@@ -1280,11 +1280,11 @@ var BlsEventMainProductShopify = (function () {
         if (thumbnails) {
           thumbnails.removeAllSlides();
           thumbnails.appendSlide(navItem);
-          thumbnails.slideToLoop(0);
+          thumbnails.slideTo(0);
           navItem.forEach((items, index) => {
             items.classList.add("media-active");
             items.setAttribute('data-position', index + 1);
-            items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+            items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
           });
           thumbnails.update();
           this.productMedia();
@@ -1292,11 +1292,11 @@ var BlsEventMainProductShopify = (function () {
         if (gallery_slide_mobile) {
           gallery_slide_mobile.removeAllSlides();
           gallery_slide_mobile.appendSlide(mainItemMobile);
-          gallery_slide_mobile.slideToLoop(0);
+          gallery_slide_mobile.slideTo(0);
           mainItemMobile.forEach((items, index) => {
             items.classList.add("media-active");
             items.setAttribute('data-position', index + 1);
-            items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+            items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
           });
           gallery_slide_mobile.update();
           this.productMedia();
@@ -1304,11 +1304,11 @@ var BlsEventMainProductShopify = (function () {
         if (thumbnails_mobile) {
           thumbnails_mobile.removeAllSlides();
           thumbnails_mobile.appendSlide(navItemMobile);
-          thumbnails_mobile.slideToLoop(0);
+          thumbnails_mobile.slideTo(0);
           navItemMobile.forEach((items, index) => {
             items.classList.add("media-active");
             items.setAttribute('data-position', index + 1);
-            items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+            items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
           });
           thumbnails_mobile.update();
           this.productMedia();
@@ -1336,16 +1336,16 @@ var BlsEventMainProductShopify = (function () {
                 mainItemMobile = [],
                 navItemMobile = [],
                 exist;
-              if (checkGroup === "true") {
+              if (checkGroup === "true" || checkGroup === "") {
                 arrSlideMain.forEach((items) => {
                   exist = items.getAttribute("data-alt");
-                  if (exist === variantColor) {
+                  if (exist && variantColor && exist.trim().toLowerCase() === variantColor.trim().toLowerCase()) {
                     mainItem.push(items);
                   }
                 });
                 arrSlide.forEach((items) => {
                   exist = items.getAttribute("data-alt");
-                  if (exist === variantColor) {
+                  if (exist && variantColor && exist.trim().toLowerCase() === variantColor.trim().toLowerCase()) {
                     if (items.dataset.swiperSlideIndex === "0")
                       items.classList.add("swiper-slide-thumb-active");
                     navItem.push(items);
@@ -1353,19 +1353,19 @@ var BlsEventMainProductShopify = (function () {
                 });
                 arrSlideMainMobile.forEach((items) => {
                   exist = items.getAttribute("data-alt");
-                  if (exist === variantColor) {
+                  if (exist && variantColor && exist.trim().toLowerCase() === variantColor.trim().toLowerCase()) {
                     mainItemMobile.push(items);
                   }
                 });
                 arrSlideMobile.forEach((items) => {
                   exist = items.getAttribute("data-alt");
-                  if (exist === variantColor) {
+                  if (exist && variantColor && exist.trim().toLowerCase() === variantColor.trim().toLowerCase()) {
                     navItemMobile.push(items);
                   }
                 });
                 arrGalleryImg.forEach((items) => {
                   exist = items.getAttribute("data-alt");
-                  if (exist === variantColor) {
+                  if (exist && variantColor && exist.trim().toLowerCase() === variantColor.trim().toLowerCase()) {
                     items.classList.add("media-active");
                     items.classList.remove("media-hidden");
                   } else {
@@ -1379,8 +1379,8 @@ var BlsEventMainProductShopify = (function () {
                   gallery_slide.slideTo(0);
                   mainItem.forEach((items, index) => {
                     items.classList.add("media-active");
-                    items.setAttribute('data-position', index);
-                    items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+                    items.setAttribute('data-position', index + 1);
+                    items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
                   });
                   gallery_slide.update();
                   this.productMedia();
@@ -1392,7 +1392,7 @@ var BlsEventMainProductShopify = (function () {
                   navItem.forEach((items, index) => {
                     items.classList.add("media-active");
                     items.setAttribute('data-position', index + 1);
-                    items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+                    items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
                   });
                   thumbnails.update();
                 }
@@ -1403,7 +1403,7 @@ var BlsEventMainProductShopify = (function () {
                   mainItemMobile.forEach((items, index) => {
                     items.classList.add("media-active");
                     items.setAttribute('data-position', index + 1);
-                    items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+                    items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
                   });
                   gallery_slide_mobile.update();
                   this.productMedia();
@@ -1415,7 +1415,7 @@ var BlsEventMainProductShopify = (function () {
                   navItemMobile.forEach((items, index) => {
                     items.classList.add("media-active");
                     items.setAttribute('data-position', index + 1);
-                    items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
+                    items.querySelector('.gallery-img')?.setAttribute('data-position', index + 1);
                   });
                   thumbnails_mobile.update();
                 }
@@ -1423,7 +1423,7 @@ var BlsEventMainProductShopify = (function () {
                 BlsZoomThumbsnail.init();
               }
               //end
-              if (checkGroup != "true") {
+              if (checkGroup !== "true" && checkGroup !== "") {
                 setTimeout(function () {
                   var options = Array.from(
                     target
