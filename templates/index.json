@@ -39,7 +39,7 @@
         "slider_item_LmqchK": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/Banner_Desktop_size.png",
+            "image": "shopify://shop_images/1_3.png",
             "image_mobile": "shopify://shop_images/Banner_1_Mobile_size.png",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
