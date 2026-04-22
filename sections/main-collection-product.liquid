@@ -284,7 +284,7 @@
           class="product-grid-container"
         >
           {%- liquid
-            assign number_products = section.settings.number_products_grid
+        assign number_products = section.settings.number_products_grid
             if view == 'list'
               assign number_products = section.settings.number_products_list
             endif
@@ -299,6 +299,7 @@
                 <div
                   class="title-wrapper"
                 >
+
                   <p
                     class="title title--primary"
                   >
@@ -372,11 +373,20 @@
                         {%- assign color_value = variant.options[color_index] -%}
                         {%- assign color_check = color_value | append: '||' -%}
                         {%- unless displayed_colors contains color_check -%}
+                          {%- assign variant_to_render = variant -%}
+                          {%- if variant.featured_image == blank -%}
+                            {%- for v in product.variants -%}
+                              {%- if v.options[color_index] == color_value and v.featured_image != blank -%}
+                                {%- assign variant_to_render = v -%}
+                                {%- break -%}
+                              {%- endif -%}
+                            {%- endfor -%}
+                          {%- endif -%}
                           <div class="bls__grid__item">
                             {%- if view == 'list' -%}
-                              {%- render 'product-list-item', product: product, selected_variant: variant -%}
+                              {%- render 'product-list-item', product: product, selected_variant: variant_to_render -%}
                             {%- else -%}
-                              {%- render 'product-item', product: product, selected_variant: variant -%}
+                              {%- render 'product-item', product: product, selected_variant: variant_to_render -%}
                             {%- endif -%}
                           </div>
                           {%- assign displayed_colors = displayed_colors | append: color_check -%}

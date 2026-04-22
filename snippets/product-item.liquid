@@ -15,7 +15,7 @@
   assign show_wishlist = th_st.show_wishlist
   assign show_compare = th_st.show_compare
   assign show_review = th_st.show_review
-  assign enable_hover_image = th_st.enable_hover_image
+  assign enable_hover_image = false
   assign enable_text_sale_scrolling = th_st.enable_text_sale_scrolling
   assign text_scrolling_sale = th_st.text_scrolling_sale
   assign color_text_sale_scrolling = th_st.color_text_sale_scrolling
@@ -515,6 +515,14 @@
       <div class="flex flex-wrap align-items-center gap-10">
     {%- endif -%}
     
+    {%- assign color_title = "" -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign option_name_handle = option.name | handle -%}
+      {%- if option_name_handle == 'color' or option_name_handle == 'colour' -%}
+        {%- assign color_title = current_variant.options[forloop.index0] -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
     <div class="h3 bls__product-name regular mb-5 {% if product_style == 'bls__product-style-4' %}flex-1{% endif %}" style="font-weight: 700; font-size: 14px; margin-bottom: 3px;">
       <a
         class="limited-line {{ product_name_t_transfrom }}"
@@ -522,7 +530,7 @@
         href="{{ current_variant.url | within: collection }}"
       >
         {%- assign limit = settings.product_name_limit | default: 40 -%}
-        {{ product.title | truncate: limit }}
+        {{ product.title | truncate: limit }}{% if color_title != "" %} - {{ color_title }}{% endif %}
       </a>
     </div>
 

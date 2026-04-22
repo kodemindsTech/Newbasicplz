@@ -11,7 +11,7 @@
   assign show_compare = th_st.show_compare
   assign show_review = th_st.show_review
   assign show_product_type = th_st.show_product_type
-  assign enable_hover_image = th_st.enable_hover_image
+  assign enable_hover_image = false
   assign show_action = true
   if show_add_to_cart != true and show_compare != true and show_wishlist != true and show_quick_view != true
     assign show_action = false
@@ -132,13 +132,21 @@
         {{ product.vendor | link_to_vendor }}
       </div>
     {%- endif -%}
+    {%- assign color_title = "" -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign option_name_handle = option.name | handle -%}
+      {%- if option_name_handle == 'color' or option_name_handle == 'colour' -%}
+        {%- assign color_title = current_variant.options[forloop.index0] -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
     <h3 class="bls__product-name regular mb-5">
       <a
         class="limited-line {{ product_name_t_transfrom }}"
         style="--line-clamp: {{ product_name_line }}"
         href="{{ current_variant.url | within: collection }}"
       >
-        {{ product.title }}
+        {{ product.title }}{% if color_title != "" %} - {{ color_title }}{% endif %}
       </a>
     </h3>
     {%- if show_review -%}
