@@ -13,10 +13,6 @@
   --input-color: var(--heading-color);
 }
 
-.media-hidden {
-  display: none !important;
-}
-
 .sticky-product-information .bls__product-details-infor {
   position: sticky;
   top: calc(var(--height-header) + 10px);
