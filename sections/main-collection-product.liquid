@@ -368,10 +368,28 @@
                     {%- endfor -%}
 
                     {%- if color_index != -1 -%}
+                      {%- liquid
+                        assign active_color_filters = ""
+                        for filter in collection.filters
+                          assign filter_label_handle = filter.label | handle
+                          if filter_label_handle == 'color' or filter_label_handle == 'colour'
+                            for value in filter.active_values
+                              assign active_color_filters = active_color_filters | append: value.label | append: "||"
+                            endfor
+                          endif
+                        endfor
+                      -%}
                       {%- assign displayed_colors = "" -%}
                       {%- for variant in product.variants -%}
                         {%- assign color_value = variant.options[color_index] -%}
                         {%- assign color_check = color_value | append: '||' -%}
+                        
+                        {%- if active_color_filters != "" -%}
+                          {%- unless active_color_filters contains color_check -%}
+                            {%- continue -%}
+                          {%- endunless -%}
+                        {%- endif -%}
+
                         {%- unless displayed_colors contains color_check -%}
                           {%- assign variant_to_render = variant -%}
                           {%- if variant.featured_image == blank -%}
