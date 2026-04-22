@@ -416,9 +416,9 @@
             "image": "shopify://shop_images/3_2.png",
             "shade_bg_color": "#3368aa",
             "text_color": "#ffffff",
-            "title": "BROWN",
-            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
-            "link_label": "Shop Cherry",
+            "title": "Ice Blue",
+            "description": "It is associated with a cinematic, moody, and energetic aesthetic that bridges casual comfort with modern, edgy style.",
+            "link_label": "Shop Ice Blue",
             "link": ""
           }
         },
@@ -428,9 +428,9 @@
             "image": "shopify://shop_images/4_2.png",
             "shade_bg_color": "#0b0d13",
             "text_color": "#ffffff",
-            "title": "STEEL BLUE",
-            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
-            "link_label": "Shop Cherry",
+            "title": "Midnight Luxe",
+            "description": "an intense, deep shade of black,mimicking the darkness,seriousness, tenacity, or power or attitude",
+            "link_label": "Shop Midnight Luxe",
             "link": ""
           }
         }
