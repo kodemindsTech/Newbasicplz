@@ -1342,77 +1342,33 @@ var BlsEventMainProductShopify = (function () {
           items.querySelector('.gallery-img').setAttribute('data-position', index + 1);
         });
         this.thumbnails_mobile.update();
-      }
-      this.productMedia();
-    },
-              //end
-              if (checkGroup != "true") {
-                setTimeout(function () {
-                  var options = Array.from(
-                    target
-                      .closest("variant-selects")
-                      .querySelectorAll(".bls__option-swatch.active"),
-                    (select) => select.getAttribute("data-value")
-                  );
-                  var variantData = JSON.parse(
-                    target
-                      .closest("variant-selects")
-                      .querySelector('[type="application/json"]').textContent
-                  );
-                  var currentVariant = variantData.find((variant) => {
-                    return !variant.options
-                      .map((option, index) => {
-                        return options[index] === option;
-                      })
-                      .includes(false);
-                  });
-                  if (!currentVariant) return;
-                  if (!currentVariant.featured_media) return;
-                  var featured_media_id = currentVariant.featured_media.id;
-                  var position = target
-                    .closest(".bls__template-product")
-                    .querySelector(
-                      `.product__media-gallery [data-media-id="${featured_media_id}"]`
-                    )
-                    .getAttribute("data-position");
-                  if (gallery_slide) {
-                    gallery_slide.slideTo(position - 1, 600);
-                  }
-                  if (gallery_slide_mobile) {
-                    gallery_slide_mobile.slideTo(position - 1, 600);
-                  }
-                }, 100);
-              }
-            },
-            false
-          );
-        });
-
-      if (gallery_slide) {
-        gallery_slide.on("slideChange", function () {
-          var index = gallery_slide.realIndex + 1;
+      if (this.gallery_slide) {
+        this.gallery_slide.on("slideChange", () => {
+          var index = this.gallery_slide.realIndex + 1;
           var slide = gallery.querySelector(
             `.gallery-img[data-position="${index}"]`
           );
           if (slide?.classList.contains("model")) {
-            gallery_slide.allowTouchMove = false;
+            this.gallery_slide.allowTouchMove = false;
           } else {
-            gallery_slide.allowTouchMove = true;
+            this.gallery_slide.allowTouchMove = true;
           }
         });
       }
 
-      gallery_slide_mobile.on("slideChange", function () {
-        var index = gallery_slide_mobile.realIndex + 1;
-        var slide = gallery_mobile.querySelector(
-          `.gallery-img[data-position="${index}"]`
-        );
-        if (slide?.classList.contains("model")) {
-          gallery_slide_mobile.allowTouchMove = false;
-        } else {
-          gallery_slide_mobile.allowTouchMove = true;
-        }
-      });
+      if (this.gallery_slide_mobile) {
+        this.gallery_slide_mobile.on("slideChange", () => {
+          var index = this.gallery_slide_mobile.realIndex + 1;
+          var slide = gallery_mobile.querySelector(
+            `.gallery-img[data-position="${index}"]`
+          );
+          if (slide?.classList.contains("model")) {
+            this.gallery_slide_mobile.allowTouchMove = false;
+          } else {
+            this.gallery_slide_mobile.allowTouchMove = true;
+          }
+        });
+      }
     },
 
     productMedia: function () {
