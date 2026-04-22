@@ -348,15 +348,17 @@
                   data-view-mode="{{ products_column }}"
                 >
                   {%- for product in collection.products -%}
-                    <div
-                      class="bls__grid__item"
-                    >
-                      {%- if view == 'list' -%}
-                        {%- render 'product-list-item', product: product -%}
-                      {%- else -%}
-                        {%- render 'product-item', product: product -%}
-                      {%- endif -%}
-                    </div>
+                    {%- for variant in product.variants -%}
+                      <div
+                        class="bls__grid__item"
+                      >
+                        {%- if view == 'list' -%}
+                          {%- render 'product-list-item', product: product, card_variant: variant -%}
+                        {%- else -%}
+                          {%- render 'product-item', product: product, card_variant: variant -%}
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
                   {%- endfor -%}
                 </div>
                 {%- if paginate.pages > 1 -%}
