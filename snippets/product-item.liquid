@@ -398,7 +398,7 @@
               {%- if show_add_to_cart and sold_out == false and tpl == blank and hidden_button_add_to_cart == false -%}
                 <quick-buy
                   class="bls__product-addtocart bls__product-addtocart-js {{ d_none }}"
-                  data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                  data-product-variant-id="{{ target_variant.id | default: product.selected_or_first_available_variant.id }}"
                 >
                   <button
                     class="bls__js-addtocart btn-secondary border-none button bls_tooltip button--full-width"
@@ -443,7 +443,7 @@
                   -%}
                     <quick-buy
                       class="bls__product-addtocart bls__product-addtocart-js {{ d_none }}"
-                      data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                      data-product-variant-id="{{ target_variant.id | default: product.selected_or_first_available_variant.id }}"
                     >
                       <button
                         class="bls__js-addtocart btn-secondary border-none button bls_tooltip button--full-width"
@@ -682,7 +682,7 @@
         {%- if show_add_to_cart and sold_out == false and tpl == blank -%}
           <quick-buy
             class="bls__product-addtocart bls__product-addtocart-js {{ d_none }}"
-            data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
+            data-product-variant-id="{{ target_variant.id | default: product.selected_or_first_available_variant.id }}"
           >
             <button
               class="bls__js-addtocart  {% if lookbook == true %} btn-primary {% else %} btn-reset {% endif %} bls_tooltip w-full"
