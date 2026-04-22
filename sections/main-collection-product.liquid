@@ -377,7 +377,7 @@
                           assign downcase_label = filter.label | downcase
                           if downcase_label contains 'color' or downcase_label contains 'colour'
                             for value in filter.active_values
-                              assign active_color_filters = active_color_filters | append: "|" | append: value.label | append: "|"
+                              assign active_color_filters = active_color_filters | append: "|" | append: value.label | downcase | append: "|"
                             endfor
                           endif
                         endfor
@@ -387,7 +387,18 @@
                         {%- assign color_value = variant.options[color_index] -%}
                         {%- assign color_check = "|" | append: color_value | append: "|" -%}
                         {%- if active_color_filters != blank -%}
-                           {%- unless active_color_filters contains color_check -%}
+                           {%- assign color_value_downcase = color_value | downcase -%}
+                           {%- assign match_found = false -%}
+                           {%- assign filter_parts = active_color_filters | split: "|" -%}
+                           {%- for part in filter_parts -%}
+                             {%- if part != blank -%}
+                               {%- if color_value_downcase contains part -%}
+                                 {%- assign match_found = true -%}
+                                 {%- break -%}
+                               {%- endif -%}
+                             {%- endif -%}
+                           {%- endfor -%}
+                           {%- unless match_found -%}
                              {%- continue -%}
                            {%- endunless -%}
                         {%- endif -%}
