@@ -392,9 +392,9 @@
             "image": "shopify://shop_images/1_2.png",
             "shade_bg_color": "#a84c4b",
             "text_color": "#ffffff",
-            "title": "CHERRY",
-            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
-            "link_label": "Shop Cherry",
+            "title": "Power Coral",
+            "description": "Earth pigment, famously used since the Renaissance. It is deep, rich brown-orange ideal for skin tones in art, or as a cozy, grounding color",
+            "link_label": "Shop Power Coral",
             "link": ""
           }
         },
@@ -404,9 +404,9 @@
             "image": "shopify://shop_images/2_2.png",
             "shade_bg_color": "#182f31",
             "text_color": "#ffffff",
-            "title": "WINE",
-            "description": "Lush, bold, made to leave a lasting impression. Obviously.",
-            "link_label": "Shop Cherry",
+            "title": "Matcha",
+            "description": "grounded color that represents stability, resilience, and a connection to nature. It is key, earthy neutral , offering a sophisticated alternative to traditional green or brown shades.",
+            "link_label": "Shop Matcha",
             "link": ""
           }
         },
