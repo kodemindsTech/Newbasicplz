@@ -41,15 +41,8 @@
               endif
             endfor
           -%}
-          {%- liquid
-            assign current_value = option.selected_value
-            if current_variant != blank
-              assign op_index = option.position | minus: 1
-              assign current_value = current_variant.options[op_index]
-            endif
-          -%}
           <div
-            class="bls__product-color-swatches bls__option-swatch-js {{ color_swatches_style }} {{ color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if current_value == value %} active{% endif %}"
+            class="bls__product-color-swatches bls__option-swatch-js {{ color_swatches_style }} {{ color_swatches_size }} bls_tooltip mr-5 bls__{{ value | downcase | replace: ' ', '-' }} {% if option.selected_value == value %} active{% endif %}"
             data-value="{{ value }}"
             data-color="{{ value | downcase }}"
             data-position="{{ option.position }}"
