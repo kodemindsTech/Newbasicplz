@@ -370,7 +370,7 @@
                       {%- assign displayed_colors = "" -%}
                       {%- for variant in product.variants -%}
                         {%- assign color_value = variant.options[color_index] -%}
-                        {%- assign color_check = color_value | append: '||' -%}
+                        {%- assign color_check = "||" | append: color_value | append: "||" -%}
                         {%- unless displayed_colors contains color_check -%}
                           <div class="bls__grid__item">
                             {%- if view == 'list' -%}
