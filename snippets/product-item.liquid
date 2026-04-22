@@ -534,7 +534,7 @@
   <div class="bls__product-details pt-15 relative" style="text-align: left; padding: 12px 5px 0;">
     {%- if color_type != 'radio' and color_type != 'dropdown' and th_st.enable_sw_only_product_detail == false -%}
       <div style="margin-bottom: 8px;">
-        {%- render 'product-color-swatches' | product: product -%}
+        {%- render 'product-color-swatches' | product: product, current_variant: current_variant -%}
       </div>
     {%- endif -%}
 
@@ -579,20 +579,24 @@
         endfor
       -%}
       {%- if isColorOption -%}
-        {%- assign initialColorName = option.selected_value -%}
+        {%- if variant != blank -%}
+          {%- assign initialColorName = current_variant.options[forloop.index0] -%}
+        {%- else -%}
+          {%- assign initialColorName = option.selected_value -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
 
     {%- if hasColor and initialColorName != blank -%}
       <div class="bls__product-color-name" style="font-size: 12px; color: #555; margin-bottom: 5px;">
-        <span class="dynamic-color-text-{{ product.id }}">{{ initialColorName }}</span>
+        <span class="dynamic-color-text-{{ current_variant.id }}">{{ initialColorName }}</span>
       </div>
       <script>
         document.addEventListener('DOMContentLoaded', function() {
-          var container = document.querySelector('.bls__product-item[data-product-handle="{{ product.handle }}"]');
+          var container = document.querySelector('.bls__product-item[data-variant-id="{{ current_variant.id }}"]');
           if (container) {
             var swatches = container.querySelectorAll('.bls__product-color-swatches');
-            var colorText = container.querySelector('.dynamic-color-text-{{ product.id }}');
+            var colorText = container.querySelector('.dynamic-color-text-{{ current_variant.id }}');
             swatches.forEach(function(swatch) {
               swatch.addEventListener('click', function(e) {
                 if (colorText) {

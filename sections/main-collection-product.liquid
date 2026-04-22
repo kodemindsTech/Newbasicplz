@@ -371,10 +371,26 @@
                     -%}
 
                     {%- if color_index != -1 -%}
+                      {%- liquid
+                        assign active_color_filters = ""
+                        for filter in collection.filters
+                          assign downcase_label = filter.label | downcase
+                          if downcase_label contains 'color' or downcase_label contains 'colour'
+                            for value in filter.active_values
+                              assign active_color_filters = active_color_filters | append: "|" | append: value.label | append: "|"
+                            endfor
+                          endif
+                        endfor
+                      -%}
                       {%- assign displayed_colors = "" -%}
                       {%- for variant in product.variants -%}
                         {%- assign color_value = variant.options[color_index] -%}
                         {%- assign color_check = "|" | append: color_value | append: "|" -%}
+                        {%- if active_color_filters != blank -%}
+                           {%- unless active_color_filters contains color_check -%}
+                             {%- continue -%}
+                           {%- endunless -%}
+                        {%- endif -%}
                         {%- unless displayed_colors contains color_check -%}
                           <div class="bls__grid__item">
                             {%- if view == 'list' -%}
