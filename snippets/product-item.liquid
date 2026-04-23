@@ -258,9 +258,11 @@
     {%- liquid
       assign target_variant = null
       if color_to_show != blank
+        assign color_to_show_down = color_to_show | downcase | strip
         for variant in product.variants
           for option in variant.options
-            if option == color_to_show
+            assign option_down = option | downcase | strip
+            if option_down == color_to_show_down or option_down contains color_to_show_down or color_to_show_down contains option_down
               assign target_variant = variant
               break
             endif

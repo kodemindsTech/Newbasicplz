@@ -352,14 +352,20 @@
                     assign active_color_filters = ""
                     for filter in collection.filters
                       assign filter_label_down = filter.label | downcase
+                      assign is_color_filter = false
                       for color_opt in color_options
                         assign color_opt_down = color_opt | downcase | strip
-                        if filter_label_down == color_opt_down
-                          for value in filter.active_values
-                            assign active_color_filters = active_color_filters | append: value.label | append: ","
-                          endfor
+                        if filter_label_down contains color_opt_down
+                          assign is_color_filter = true
+                          break
                         endif
                       endfor
+
+                      if is_color_filter
+                        for value in filter.active_values
+                          assign active_color_filters = active_color_filters | append: value.label | append: ","
+                        endfor
+                      endif
                     endfor
 
                     if active_color_filters == "" and current_tags.size > 0
@@ -385,10 +391,12 @@
                     -%}
 
                     {%- if color_option_index != -1 -%}
-                      {%- assign printed_colors = "" -%}
+                      {%- assign printed_colors = "," -%}
                       {%- for variant in product.variants -%}
                         {%- assign color_value = variant.options[color_option_index] -%}
-                        {%- unless printed_colors contains color_value -%}
+                        {%- assign color_value_check = "," | append: color_value | append: "," -%}
+                        {%- unless printed_colors contains color_value_check -%}
+                          {%- assign printed_colors = printed_colors | append: color_value | append: "," -%}
                           {%- liquid
                             assign should_show = true
                             if active_color_filters != ""
@@ -397,7 +405,7 @@
                               for active_color in active_color_array
                                 assign active_color_down = active_color | downcase | strip
                                 assign color_value_down = color_value | downcase | strip
-                                if active_color_down == color_value_down
+                                if color_value_down == active_color_down or color_value_down contains active_color_down or active_color_down contains color_value_down
                                   assign should_show = true
                                   break
                                 endif
@@ -414,7 +422,6 @@
                               {%- endif -%}
                             </div>
                           {%- endif -%}
-                          {%- assign printed_colors = printed_colors | append: color_value | append: "," -%}
                         {%- endunless -%}
                       {%- endfor -%}
                     {%- else -%}

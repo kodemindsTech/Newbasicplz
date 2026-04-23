@@ -99,13 +99,39 @@
       </div>
     {%- endif -%}
     {%- assign img = product.media -%}
+    {%- liquid
+      assign target_variant = null
+      if color_to_show != blank
+        assign color_to_show_down = color_to_show | downcase | strip
+        for variant in product.variants
+          for option in variant.options
+            assign option_down = option | downcase | strip
+            if option_down == color_to_show_down or option_down contains color_to_show_down or color_to_show_down contains option_down
+              assign target_variant = variant
+              break
+            endif
+          endfor
+          if target_variant != null
+            break
+          endif
+        endfor
+      endif
+    -%}
     {%- if enable_hover_image -%}
       <a
         class="bls__img-url bls__hover-image overflow-hidden relative d-block"
-        href="{{ product.url | within: collection }}"
+        href="{% if target_variant != null %}{{ target_variant.url }}{% else %}{{ product.url | within: collection }}{% endif %}"
       >
         <div class="bls__product-main-img">
-          {%- if product.has_only_default_variant -%}
+          {%- if target_variant != null -%}
+            {%- if target_variant.featured_image != blank -%}
+              {%- render 'responsive-image' | image: target_variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+            {%- elsif img[0] != blank -%}
+              {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+            {%- else -%}
+              {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+            {%- endif -%}
+          {%- elsif product.has_only_default_variant -%}
             {%- if img[0] != blank -%}
               {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
             {%- else -%}
@@ -148,9 +174,17 @@
         {%- endif -%}
       </a>
     {%- else -%}
-      <a class="bls__img-url" href="{{ product.url | within: collection }}">
+      <a class="bls__img-url" href="{% if target_variant != null %}{{ target_variant.url }}{% else %}{{ product.url | within: collection }}{% endif %}">
         <div class="bls__product-main-img">
-          {%- if product.has_only_default_variant -%}
+          {%- if target_variant != null -%}
+            {%- if target_variant.featured_image != blank -%}
+              {%- render 'responsive-image' | image: target_variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+            {%- elsif img[0] != blank -%}
+              {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+            {%- else -%}
+              {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+            {%- endif -%}
+          {%- elsif product.has_only_default_variant -%}
             {%- if product.featured_image != blank -%}
               {%- render 'responsive-image' | image: product.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
             {%- else -%}
