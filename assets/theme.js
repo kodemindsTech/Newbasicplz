@@ -1019,14 +1019,16 @@ var BlsColorSwatchesShopify = (function () {
 
     updateMedia(currentVariant, productTarget) {
       if (!currentVariant) return;
-      if (!currentVariant.featured_media) return;
+      var media = currentVariant.featured_media || currentVariant.featured_image;
+      if (!media) return;
       setTimeout(() => {
-        productTarget
-          .querySelector(".bls__product-main-img img")
-          .removeAttribute("srcset");
-        productTarget
-          .querySelector(".bls__product-main-img img")
-          .setAttribute("src", currentVariant.featured_media.preview_image.src);
+        var src = media.preview_image ? media.preview_image.src : media.src;
+        if (!src) return;
+        var imgElement = productTarget.querySelector(".bls__product-main-img img");
+        if (imgElement) {
+          imgElement.removeAttribute("srcset");
+          imgElement.setAttribute("src", src);
+        }
       }, 200);
     },
 

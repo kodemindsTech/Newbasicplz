@@ -1510,17 +1510,18 @@ class VariantSelectsQuickEdit extends HTMLElement {
 
   updateMedia() {
     if (!this.currentVariant) return;
-    if (!this.currentVariant.featured_media) return;
+    var media = this.currentVariant.featured_media || this.currentVariant.featured_image;
+    if (!media) return;
     const form = document.getElementById(
       `product-form-quick-edit-${this.dataset.section}`
     );
-    form.querySelector(".product__media img").removeAttribute("srcset");
-    form
-      .querySelector(".product__media img")
-      .setAttribute(
-        "src",
-        this.currentVariant.featured_media.preview_image.src
-      );
+    var src = media.preview_image ? media.preview_image.src : media.src;
+    if (!src) return;
+    const imgElement = form.querySelector(".product__media img");
+    if (imgElement) {
+      imgElement.removeAttribute("srcset");
+      imgElement.setAttribute("src", src);
+    }
   }
 
   updateVariantInput() {
