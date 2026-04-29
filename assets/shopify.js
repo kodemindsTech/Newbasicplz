@@ -361,12 +361,14 @@ Shopify.bind = function (fn, scope) {
                 .includes(false);
             });
             if (!currentVariant) return;
-            if (!currentVariant.featured_media) return;
-            var featured_media_id = currentVariant.featured_media.id;
-            var position = target
+            var qvMedia = currentVariant.featured_media || currentVariant.featured_image;
+            if (!qvMedia) return;
+            var featured_media_id = qvMedia.id;
+            var qvMediaEl = target
               .closest(".bls__product-quickview")
-              .querySelector(`[data-media-id="${featured_media_id}"]`)
-              .getAttribute("data-position");
+              .querySelector(`[data-media-id="${featured_media_id}"]`);
+            if (!qvMediaEl) return;
+            var position = qvMediaEl.getAttribute("data-position");
             swiper_qickview.slideTo(position, 1000);
           },
           false

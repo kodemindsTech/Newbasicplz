@@ -142,10 +142,16 @@ class VariantRadiosProductSingle extends HTMLElement {
             })
         }
 
-        if (this.currentVariant.featured_media) {
+        var _media = this.currentVariant.featured_media || this.currentVariant.featured_image;
+        if (_media) {
             setTimeout(() => {
-                product.querySelector('.bls__product-main-img img').removeAttribute('srcset');
-                product.querySelector('.bls__product-main-img img').setAttribute('src', this.currentVariant.featured_media.preview_image.src);
+                var _src = _media.preview_image ? _media.preview_image.src : _media.src;
+                if (!_src) return;
+                var _img = product.querySelector('.bls__product-main-img img');
+                if (_img) {
+                    _img.removeAttribute('srcset');
+                    _img.setAttribute('src', _src);
+                }
             }, 500);
         }
         if (product.querySelector('.bls__product-sku-value')) {

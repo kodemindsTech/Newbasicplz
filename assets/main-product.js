@@ -536,7 +536,8 @@ class VariantSelects extends HTMLElement {
 
   updateMedia() {
     if (!this.currentVariant) return;
-    if (!this.currentVariant.featured_media) return;
+    var media = this.currentVariant.featured_media || this.currentVariant.featured_image;
+    if (!media) return;
 
     if (
       document
@@ -548,7 +549,7 @@ class VariantSelects extends HTMLElement {
     ) {
       var target = document.querySelector(
         '.bls__media-image[data-media-id="' +
-        `${this.currentVariant.featured_media.id}` +
+        `${media.id}` +
         '"]'
       );
       var scrollContainer = target;
@@ -1444,8 +1445,9 @@ var BlsEventMainProductShopify = (function () {
                       .includes(false);
                   });
                   if (!currentVariant) return;
-                  if (!currentVariant.featured_media) return;
-                  var featured_media_id = currentVariant.featured_media.id;
+                  var media = currentVariant.featured_media || currentVariant.featured_image;
+                  if (!media) return;
+                  var featured_media_id = media.id;
                   var position = target
                     .closest(".bls__template-product")
                     .querySelector(
