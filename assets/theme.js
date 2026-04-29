@@ -3487,3 +3487,32 @@ document.addEventListener("shopify:section:load", function (event) {
     BlsLazyloadImg.init();
   }
 });
+
+// ── Random shuffle for collection grid variant cards ──────────────────────────
+// Shuffles .bls__grid__item cards inside #bls__product-grid so variant cards
+// from different products appear interleaved (abc1, xyz2, abc3…) instead of
+// grouped by product (abc1, abc2, abc3, xyz1, xyz2…).
+(function () {
+  function shuffleProductGrid() {
+    var grid = document.getElementById("bls__product-grid");
+    if (!grid) return;
+    if (grid.classList.contains("list")) return; // skip list view
+    var items = Array.from(grid.querySelectorAll(":scope > .bls__grid__item"));
+    if (items.length < 2) return;
+    // Fisher-Yates shuffle
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      grid.insertBefore(items[j], items[i]);
+    }
+    if (typeof BlsLazyloadImg !== "undefined") {
+      BlsLazyloadImg.init();
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", shuffleProductGrid);
+  } else {
+    shuffleProductGrid();
+  }
+})();
+// ─────────────────────────────────────────────────────────────────────────────
+
