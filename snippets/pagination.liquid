@@ -90,9 +90,9 @@
       </nav>
     </div>
   {%- else -%}
-    {%- if paginate.next -%}
-      <div class="pagination-load-more mt-20">
-        <div class="pagination">
+    <div class="pagination-load-more mt-20">
+      <div class="pagination">
+        <div class="load-more-bar">
           {%- liquid
             assign paginate_size = paginate.parts.size | times: 1
             assign cur_page = paginate.current_page | times: 1
@@ -114,6 +114,14 @@
             endif
             assign percent = amount | times: 100 | divided_by: count | round
           -%}
+          <span class="load-more-amount">
+            {{- 'collections.pagination.load_more_amount' | t: amount: amount, count: count -}}
+          </span>
+          <div class="load-more-bar">
+            <span class="load-more-percent" style="width: {{ percent }}%"> </span>
+          </div>
+        </div>
+        {%- if paginate.next -%}
           <a
             href="{{ paginate.next.url }}{{ pagination_ps }}&section_id={{ section.id }}"
             class="collections-load-more relative btn-secondary action primary{% if pagination == 'infinit_scrolling' %} infinit-scrolling{% endif %}"
@@ -121,8 +129,8 @@
             <span class="hidden-loading">{{ 'collections.pagination.load_more' | t }}</span>
             <span class="loader-icon absolute"></span>
           </a>
-        </div>
+        {%- endif -%}
       </div>
-    {%- endif -%}
+    </div>
   {%- endif -%}
 {%- endif -%}
