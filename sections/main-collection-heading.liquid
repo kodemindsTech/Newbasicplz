@@ -47,7 +47,26 @@
                   class="heading-title"
                   style="--text-fs: {{ block.settings.text_fs }}px; text-transform: {{ block.settings.text_tf }};"
                 >
-                  {{ collection.title }}
+                  {%- liquid
+                    assign active_heading = ''
+                    for filter in collection.filters
+                      for fv in filter.active_values
+                        assign active_heading = fv.label
+                        break
+                      endfor
+                      if active_heading != ''
+                        break
+                      endif
+                    endfor
+                    if active_heading == '' and current_tags.size > 0
+                      assign active_heading = current_tags[0]
+                    endif
+                  -%}
+                  {%- if active_heading != '' -%}
+                    {{ active_heading }}
+                  {%- else -%}
+                    {{ collection.title }}
+                  {%- endif -%}
                 </h1>
               {%- when '2' -%}
                 <div
