@@ -3487,32 +3487,3 @@ document.addEventListener("shopify:section:load", function (event) {
     BlsLazyloadImg.init();
   }
 });
-
-// ── Collection grid: shuffle cards randomly on every page load ──────────────
-// Products are rendered grouped by title (all ABC colors, then all XYZ colors).
-// This shuffles them so different-product variant cards are interleaved.
-(function () {
-  function shuffleGrid() {
-    var grid = document.getElementById("bls__product-grid");
-    if (!grid) return;
-    var items = Array.from(grid.querySelectorAll(":scope > .bls__grid__item"));
-    if (items.length < 2) return;
-    // Fisher-Yates shuffle
-    for (var i = items.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var temp = items[i];
-      items[i] = items[j];
-      items[j] = temp;
-    }
-    // Re-append in shuffled order (no DOM clone needed)
-    items.forEach(function (item) {
-      grid.appendChild(item);
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", shuffleGrid);
-  } else {
-    shuffleGrid();
-  }
-})();
