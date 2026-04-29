@@ -924,6 +924,19 @@ var BlsColorSwatchesShopify = (function () {
           }
         });
       }
+
+      // On page load: swap image for every card that already has an active swatch
+      // (e.g. set via color_to_show or selected_value from Liquid)
+      document.querySelectorAll(".bls__product-item").forEach((productTarget) => {
+        const activeSwatch = productTarget.querySelector(".bls__option-swatch-js.active");
+        if (activeSwatch) {
+          try {
+            _this.swapProduct(productTarget);
+          } catch (err) {
+            // silently skip if variant data is missing for this card
+          }
+        }
+      });
     },
 
     listenerColor: function (e, productTarget) {
