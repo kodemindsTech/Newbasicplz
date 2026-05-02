@@ -54,14 +54,7 @@
                 href="{{ filter_value.url_to_remove }}"
                 class="bls__link-filter"
               >
-                {%- liquid
-                  assign current_label = filter_value.label
-                  assign lower_label = current_label | downcase
-                  if lower_label == 'maroon' or lower_label == 'mulled wine' or lower_label == 'peach' or lower_label == 'red'
-                    assign current_label = 'Power Coral'
-                  endif
-                -%}
-                {{- current_label -}}
+                {{- filter_value.label -}}
               </a>
             </li>
           {%- endfor -%}

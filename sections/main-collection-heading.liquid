@@ -51,18 +51,19 @@
                     assign all_active_labels = ''
                     for filter in collection.filters
                       for fv in filter.active_values
-                        assign current_label = fv.label
-                        assign lower_label = current_label | downcase
-                        if lower_label == 'maroon' or lower_label == 'mulled wine' or lower_label == 'peach' or lower_label == 'red'
-                          assign current_label = 'Power Coral'
+                        assign filter_label = fv.label
+                        assign label_downcase = filter_label | downcase
+                        
+                        if label_downcase == 'marron' or label_downcase == 'maroon'
+                          assign filter_label = 'Power Coral'
+                        elsif label_downcase == 'a' or label_downcase == 'b' or label_downcase == 'c' or label_downcase == 'd'
+                          assign filter_label = 'xyz'
                         endif
 
                         if all_active_labels == ''
-                          assign all_active_labels = current_label
+                          assign all_active_labels = filter_label
                         else
-                          unless all_active_labels contains current_label
-                            assign all_active_labels = all_active_labels | append: ', ' | append: current_label
-                          endunless
+                          assign all_active_labels = all_active_labels | append: ', ' | append: filter_label
                         endif
                       endfor
                     endfor

@@ -293,13 +293,6 @@
                                   <div
                                     class="bls_tooltip swatch-option{{ attribute }}{% if value.active %} current-filter{% endif %}"
                                   >
-                                    {%- liquid
-                                      assign current_label = value.label
-                                      assign lower_label = current_label | downcase
-                                      if lower_label == 'maroon' or lower_label == 'mulled wine' or lower_label == 'peach' or lower_label == 'red'
-                                        assign current_label = 'Power Coral'
-                                      endif
-                                    -%}
                                     {% if iscolor %}
                                       <span
                                         class="bls__product-color-swatches {{ color_swatches_style }} {{ color_swatches_size }} bls__{{ value.label | handleize }} clrbox"
@@ -308,12 +301,12 @@
                                         style="background-color:{{ value.label | downcase }};"
                                       ></span>
                                     {% else %}
-                                      {{ current_label | escape }}
+                                      {{ value.label | escape }}
                                     {% endif %}
                                     <span
                                       class="bls_tooltip-content "
                                     >
-                                      {{- current_label -}}
+                                      {{- value.label -}}
                                     </span>
                                   </div>
                                 </a>
