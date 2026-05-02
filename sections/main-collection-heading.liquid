@@ -56,8 +56,6 @@
                         
                         if label_downcase == 'marron' or label_downcase == 'maroon'
                           assign filter_label = 'Power Coral'
-                        elsif label_downcase == 'a' or label_downcase == 'b' or label_downcase == 'c' or label_downcase == 'd'
-                          assign filter_label = 'xyz'
                         endif
 
                         if all_active_labels == ''
@@ -69,6 +67,11 @@
                     endfor
                     if all_active_labels == '' and current_tags.size > 0
                       assign all_active_labels = current_tags | join: ', '
+                    endif
+
+                    assign check_labels = all_active_labels | downcase
+                    if check_labels contains 'power coral' and check_labels contains 'mulled wine' and check_labels contains 'peach' and check_labels contains 'red'
+                      assign all_active_labels = 'xyz'
                     endif
                   -%}
                   {%- if all_active_labels != '' -%}
