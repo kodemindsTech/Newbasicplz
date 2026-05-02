@@ -45,13 +45,13 @@
                 ><i class="lnr lnr-chevron-right fs-10"></i
               ></span>
               <span class="bls__breadcrumb-link" aria-current="page">
-                {{- current_tags | join: ' + ' | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+                {{- current_tags | join: ' + ' -}}
               </span>
             </li>
           {%- else -%}
             <li class="bls__breadcrumb-item d-inline-flex">
               <span class="bls__breadcrumb-link" aria-current="page">
-                {{- collection.title | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+                {{- collection.title -}}
               </span>
             </li>
           {%- endif -%}

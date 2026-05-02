@@ -177,12 +177,12 @@
                                       style="background-color:{{ tag | downcase }};"
                                     ></span>
                                   {% else %}
-                                    {{ tag | escape | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' }}
+                                    {{ tag | escape }}
                                   {% endif %}
                                   <span
                                     class="bls_tooltip-content"
                                   >
-                                    {{- tag | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+                                    {{- tag -}}
                                   </span>
                                 </div>
                               </a>
@@ -222,11 +222,11 @@
                               <span
                                 class="checkbox{% if new_current_tags contains tag_handle %} checked{% endif %}"
                               ></span>
-                              {{ tag | escape | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' }}
+                              {{ tag | escape }}
                               <span
                                 class="bls_tooltip-content visually-hidden"
                               >
-                                {{- tag | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+                                {{- tag -}}
                               </span>
                             </a>
                           </li>
@@ -301,12 +301,12 @@
                                         style="background-color:{{ value.label | downcase }};"
                                       ></span>
                                     {% else %}
-                                      {{ value.label | escape | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' }}
+                                      {{ value.label | escape }}
                                     {% endif %}
                                     <span
                                       class="bls_tooltip-content "
                                     >
-                                      {{- value.label | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+                                      {{- value.label -}}
                                     </span>
                                   </div>
                                 </a>
@@ -329,7 +329,7 @@
                                 <span
                                   class="checkbox{% if value.active %} checked{% endif %}"
                                 ></span>
-                                {{ value.label | escape | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' }}
+                                {{ value.label | escape }}
                                 {%- if show_count -%}
                                   <span
                                     class="count"

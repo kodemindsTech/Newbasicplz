@@ -63,7 +63,7 @@
                     endif
                   -%}
                   {%- if all_active_labels != '' -%}
-                    {{ all_active_labels | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' }}
+                    {{ all_active_labels }}
                   {%- else -%}
                     {{ collection.title }}
                   {%- endif -%}

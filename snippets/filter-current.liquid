@@ -54,7 +54,7 @@
                 href="{{ filter_value.url_to_remove }}"
                 class="bls__link-filter"
               >
-                {{- filter_value.label | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+                {{- filter_value.label -}}
               </a>
             </li>
           {%- endfor -%}
@@ -73,7 +73,7 @@
             href="{{ tag_link }}"
             class="bls__link-filter"
           >
-            {{- tag | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' -}}
+            {{- tag -}}
           </a>
         </li>
       {%- endfor -%}
