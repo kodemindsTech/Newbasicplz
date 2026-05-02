@@ -48,22 +48,22 @@
                   style="--text-fs: {{ block.settings.text_fs }}px; text-transform: {{ block.settings.text_tf }};"
                 >
                   {%- liquid
-                    assign active_heading = ''
+                    assign all_active_labels = ''
                     for filter in collection.filters
                       for fv in filter.active_values
-                        assign active_heading = fv.label
-                        break
+                        if all_active_labels == ''
+                          assign all_active_labels = fv.label
+                        else
+                          assign all_active_labels = all_active_labels | append: ', ' | append: fv.label
+                        endif
                       endfor
-                      if active_heading != ''
-                        break
-                      endif
                     endfor
-                    if active_heading == '' and current_tags.size > 0
-                      assign active_heading = current_tags[0]
+                    if all_active_labels == '' and current_tags.size > 0
+                      assign all_active_labels = current_tags | join: ', '
                     endif
                   -%}
-                  {%- if active_heading != '' -%}
-                    {{ active_heading }}
+                  {%- if all_active_labels != '' -%}
+                    {{ all_active_labels | replace: 'Maroon', 'Power Coral' | replace: 'maroon', 'Power Coral' }}
                   {%- else -%}
                     {{ collection.title }}
                   {%- endif -%}
