@@ -67,6 +67,10 @@
                       assign all_active_labels = 'Power Coral'
                     elsif check_labels contains 'ash green' and check_labels contains 'dark green' and check_labels contains 'forest green'
                       assign all_active_labels = 'Power Matcha'
+                    elsif check_labels contains 'airforce' and check_labels contains 'grey blue' and check_labels contains 'navy' and check_labels contains 'pitch blue' and check_labels contains 'sky blue' and check_labels contains 'violet'
+                      assign all_active_labels = 'Ice blue'
+                    elsif check_labels contains 'black' and check_labels contains 'sand grey'
+                      assign all_active_labels = 'Midnight luxe'
                     endif
                   -%}
                   {%- if all_active_labels != '' -%}
