@@ -73,8 +73,8 @@
                       assign all_active_labels = 'Midnight luxe'
                     endif
                   -%}
-                  {%- if all_active_labels != '' -%}
-                    {{ all_active_labels }}
+                  {% comment %} {%- if all_active_labels != '' -%}
+                    {{ all_active_labels }} {% endcomment %}
                   {%- else -%}
                     {{ collection.title }}
                   {%- endif -%}
