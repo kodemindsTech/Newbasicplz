@@ -65,6 +65,8 @@
                     assign check_labels = all_active_labels | downcase
                     if check_labels contains 'maroon' and check_labels contains 'mulled wine' and check_labels contains 'peach' and check_labels contains 'red'
                       assign all_active_labels = 'Power Coral'
+                    elsif check_labels contains 'ash green' and check_labels contains 'dark green' and check_labels contains 'forest green'
+                      assign all_active_labels = 'Power Matcha'
                     endif
                   -%}
                   {%- if all_active_labels != '' -%}
