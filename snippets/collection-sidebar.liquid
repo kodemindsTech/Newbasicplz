@@ -282,20 +282,13 @@
                             class="items list-none p-0 m-0"
                           >
                             {%- for value in filter.values -%}
-                              {%- liquid
-                                assign filter_label = value.label
-                                assign label_downcase = filter_label | downcase
-                                if label_downcase == 'marron' or label_downcase == 'maroon'
-                                  assign filter_label = 'Power Coral'
-                                endif
-                              -%}
                               <li
                                 class="item mb-10 last-0"
                               >
                                 <a
                                   href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
                                   class="bls__link-filter{% if value.count == 0 and value.active == false %} disabled{% endif %}"
-                                  aria-label="{{ filter_label }}"
+                                  aria-label="{{ value.label }}"
                                 >
                                   <div
                                     class="bls_tooltip swatch-option{{ attribute }}{% if value.active %} current-filter{% endif %}"
@@ -308,12 +301,12 @@
                                         style="background-color:{{ value.label | downcase }};"
                                       ></span>
                                     {% else %}
-                                      {{ filter_label | escape }}
+                                      {{ value.label | escape }}
                                     {% endif %}
                                     <span
                                       class="bls_tooltip-content "
                                     >
-                                      {{- filter_label -}}
+                                      {{- value.label -}}
                                     </span>
                                   </div>
                                 </a>
@@ -326,13 +319,6 @@
                           class="items list-none p-0 m-0"
                         >
                           {%- for value in filter.values -%}
-                            {%- liquid
-                              assign filter_label = value.label
-                              assign label_downcase = filter_label | downcase
-                              if label_downcase == 'marron' or label_downcase == 'maroon'
-                                assign filter_label = 'Power Coral'
-                              endif
-                            -%}
                             <li
                               class="item mb-10 last-0{% if value.count == 0 and value.active == false %} disabled{% endif %}{% if value.active %} current-filter{% endif %}"
                             >
@@ -343,7 +329,7 @@
                                 <span
                                   class="checkbox{% if value.active %} checked{% endif %}"
                                 ></span>
-                                {{ filter_label | escape }}
+                                {{ value.label | escape }}
                                 {%- if show_count -%}
                                   <span
                                     class="count"

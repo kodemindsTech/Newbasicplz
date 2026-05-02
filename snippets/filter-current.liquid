@@ -47,14 +47,6 @@
           {%- endif -%}
         {%- else -%}
           {%- for filter_value in filter.active_values -%}
-            {%- liquid
-              assign filter_label = filter_value.label
-              assign label_downcase = filter_label | downcase
-              
-              if label_downcase == 'marron' or label_downcase == 'maroon'
-                assign filter_label = 'Power Coral'
-              endif
-            -%}
             <li
               class="bls__filter_remove_item"
             >
@@ -62,7 +54,7 @@
                 href="{{ filter_value.url_to_remove }}"
                 class="bls__link-filter"
               >
-                {{- filter_label -}}
+                {{- filter_value.label -}}
               </a>
             </li>
           {%- endfor -%}
