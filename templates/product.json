@@ -92,7 +92,7 @@
             "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>",
             "text_color": "#111111",
             "font_size_desktop": 16,
-            "font_size_mobile": 14,
+            "font_size_mobile": 10,
             "text_align_mobile": "text-center"
           }
         },
