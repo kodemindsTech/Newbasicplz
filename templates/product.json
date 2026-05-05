@@ -110,11 +110,11 @@
           "type": "product_price",
           "settings": {
             "sale_price_size_desktop": 24,
-            "sale_price_size_mobile": 27,
+            "sale_price_size_mobile": 17,
             "margin_top_desktop": 20,
             "margin_bottom_desktop": 20,
             "margin_top_mobile": 15,
-            "margin_bottom_mobile": 15,
+            "margin_bottom_mobile": 0,
             "text_align_desktop": "left",
             "text_align_mobile": "center"
           }
@@ -125,7 +125,7 @@
             "content": "<p>INCLUSIVE OF TAXES</p><p></p>",
             "text_color": "#111111",
             "font_size_desktop": 16,
-            "font_size_mobile": 14,
+            "font_size_mobile": 11,
             "text_align_mobile": "text-center"
           }
         },
