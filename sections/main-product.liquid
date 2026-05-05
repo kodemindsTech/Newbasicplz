@@ -1686,6 +1686,37 @@
                         {{ bk_st.text | default: 'Built for: morning walks · gym sessions · WFH days' }}
                       </p>
                     </div>
+                  {%- when 'offer_list' -%}
+                    <div class="bls__offer-list mb-25" {{ block.shopify_attributes }}>
+                      <style>
+                        .bls__offer-list-{{ block.id }} .offer-heading {
+                          font-size: 14px;
+                          font-weight: 600;
+                          color: {{ bk_st.heading_color | default: '#111' }};
+                          margin-bottom: 8px;
+                          display: block;
+                        }
+                        .bls__offer-list-{{ block.id }} ul {
+                          list-style: disc;
+                          padding-left: 20px;
+                          margin: 0;
+                        }
+                        .bls__offer-list-{{ block.id }} li {
+                          font-size: {{ bk_st.font_size | default: 14 }}px;
+                          color: #111;
+                          margin-bottom: 5px;
+                          line-height: 1.4;
+                        }
+                      </style>
+                      <div class="bls__offer-list-{{ block.id }}">
+                        {% if bk_st.heading != blank %}
+                          <span class="offer-heading">{{ bk_st.heading }}</span>
+                        {% endif %}
+                        <div class="offer-content">
+                          {{ bk_st.offers }}
+                        </div>
+                      </div>
+                    </div>
                   {%- when 'offers_slider' -%}
                     <div class="bls__offers-slider mb-25" {{ block.shopify_attributes }}>
                       <style>
@@ -3138,6 +3169,40 @@
         { "type": "text", "id": "offer_text_5", "label": "Offer Text 5" },
         { "type": "text", "id": "offer_code_5", "label": "Coupon Code 5" },
         { "type": "html", "id": "offer_icon_5", "label": "Icon SVG 5" }
+      ]
+    },
+    {
+      "type": "offer_list",
+      "name": "Offer List (Bullets)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "OFFERS:"
+        },
+        {
+          "type": "richtext",
+          "id": "offers",
+          "label": "Offers List",
+          "default": "<ul><li>Extra ₹50 off on prepaid orders — use at checkout</li><li>Flat ₹100 off on First orders — use at checkout</li><li>Enjoy 5% off on order above ₹2499 — use at checkout</li></ul>"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#111111"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Font Size",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        }
       ]
     }
   ]
