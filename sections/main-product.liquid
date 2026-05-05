@@ -202,6 +202,23 @@
           <div class="{{ col_infors }}">
             <div class="bls__zoom-external"></div>
             <div class="bls__product-details-infor {{ product_label_style }}">
+              <style>
+                @media (max-width: 767px) {
+                  .bls__feature-item {
+                    margin-right: 5px !important;
+                    margin-bottom: 8px !important;
+                    white-space: nowrap;
+                  }
+                  .bls__feature-item .feature-text {
+                    font-size: 10px !important;
+                  }
+                  .bls__feature-item .feature-icon {
+                    width: 12px !important;
+                    height: 12px !important;
+                    margin-right: 4px !important;
+                  }
+                }
+              </style>
               {%- for block in section.blocks %}
                 {% assign bk_st = block.settings %}
 
