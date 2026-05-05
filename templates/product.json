@@ -111,6 +111,10 @@
           "settings": {
             "sale_price_size_desktop": 24,
             "sale_price_size_mobile": 17,
+            "compare_price_size_desktop": 16,
+            "compare_price_size_mobile": 14,
+            "discount_size_desktop": 10,
+            "discount_size_mobile": 10,
             "margin_top_desktop": 20,
             "margin_bottom_desktop": 20,
             "margin_top_mobile": 15,
@@ -217,12 +221,6 @@
             "qty": 13
           }
         },
-        "estimate_delivery_NwBjzN": {
-          "type": "estimate_delivery",
-          "settings": {
-            "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
-          }
-        },
         "offers_slider_LhUAV6": {
           "type": "offers_slider",
           "disabled": true,
@@ -272,6 +270,12 @@
             "label_3": "Secure checkout",
             "icon_4": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 18a2 2 0 0 0 2-2V7l-4-4-4 4-4-4-4 4v9a2 2 0 0 0 2 2h12Z\"></path><path d=\"M7 14h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M17 14h.01\"></path><path d=\"M7 18h10\"></path></svg>",
             "label_4": "Made in India"
+          }
+        },
+        "estimate_delivery_NwBjzN": {
+          "type": "estimate_delivery",
+          "settings": {
+            "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
           }
         },
         "shoppable_reels_wKdwDd": {
@@ -379,11 +383,11 @@
         "bf_size_charts_block_Q9Grcf",
         "product_detail_jump_DCa3dH",
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
-        "estimate_delivery_NwBjzN",
         "offers_slider_LhUAV6",
         "37f20969-8bae-47ff-89e1-b0be3169e19a",
         "prepaid_offer_NX8PNX",
         "icon_row_XBfNJV",
+        "estimate_delivery_NwBjzN",
         "shoppable_reels_wKdwDd",
         "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
         "product_group_DebTpa",
