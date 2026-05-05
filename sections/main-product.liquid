@@ -388,6 +388,12 @@
                         .bls__product-price-{{ block.id }} .price__regular {
                           font-size: {{ bk_st.sale_price_size_desktop }}px !important;
                         }
+                        .bls__product-price-{{ block.id }} .compare-price {
+                          font-size: {{ bk_st.compare_price_size_desktop | default: 16 }}px !important;
+                        }
+                        .bls__product-price-{{ block.id }} .price-save-badge {
+                          font-size: {{ bk_st.discount_size_desktop | default: 10 }}px !important;
+                        }
                         @media (max-width: 767px) {
                           .bls__product-price-{{ block.id }} {
                             margin-top: {{ bk_st.margin_top_mobile }}px !important;
@@ -398,6 +404,12 @@
                           }
                           .bls__product-price-{{ block.id }} .price__regular {
                             font-size: {{ bk_st.sale_price_size_mobile }}px !important;
+                          }
+                          .bls__product-price-{{ block.id }} .compare-price {
+                            font-size: {{ bk_st.compare_price_size_mobile | default: 14 }}px !important;
+                          }
+                          .bls__product-price-{{ block.id }} .price-save-badge {
+                            font-size: {{ bk_st.discount_size_mobile | default: 10 }}px !important;
                           }
                         }
                       </style>
@@ -2377,6 +2389,46 @@
           "step": 1,
           "unit": "px",
           "default": 20
+        },
+        {
+          "type": "range",
+          "id": "compare_price_size_desktop",
+          "label": "Compare Price Size (Desktop)",
+          "min": 10,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "compare_price_size_mobile",
+          "label": "Compare Price Size (Mobile)",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "discount_size_desktop",
+          "label": "Discount Size (Desktop)",
+          "min": 8,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "discount_size_mobile",
+          "label": "Discount Size (Mobile)",
+          "min": 8,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 10
         },
         {
           "type": "range",
