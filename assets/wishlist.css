@@ -29,53 +29,53 @@
 
 @media (min-width: 992px) {
 
-    .bls__wishlist-page-main.bls__product-style-2 .bls__product-item .bls__product-action-inner,
-    .bls__wishlist-page-main.bls__product-style-3 .bls__product-item .bls__product-action-inner {
+    .bls__wishlist-page-main .bls__product-item .bls__product-action-inner {
         opacity: 1 !important;
-        right: 1.5rem !important;
-        position: absolute;
-    }
-
-    .bls__wishlist-page-main.bls__product-style-2 .bls__product-item .bls__product-compare,
-    .bls__wishlist-page-main.bls__product-style-2 .bls__product-item .bls__product-quickview,
-    .bls__wishlist-page-main.bls__product-style-3 .bls__product-item .bls__product-compare,
-    .bls__wishlist-page-main.bls__product-style-3 .bls__product-item .bls__product-quickview {
-        transform: translateX(1.5rem);
-        transition: var(--bls__product-transition);
-        opacity: 0;
-
-    }
-
-    .bls__wishlist-page-main.bls__product-style-2 .bls__product-item:hover .bls__product-compare,
-    .bls__wishlist-page-main.bls__product-style-2 .bls__product-item:hover .bls__product-quickview,
-    .bls__wishlist-page-main.bls__product-style-3 .bls__product-item:hover .bls__product-compare,
-    .bls__wishlist-page-main.bls__product-style-3 .bls__product-item:hover .bls__product-quickview {
-        transform: translateX(0);
-        opacity: 1;
-
+        right: 5px !important;
+        top: 5px !important;
+        bottom: auto !important;
+        position: absolute !important;
+        transform: none !important;
     }
 }
 
 @media (max-width: 575px) {
-
-    .bls__wishlist-page-main.bls__product-style-2 .bls__product-item .bls__product-action-inner,
-    .bls__wishlist-page-main.bls__product-style-3 .bls__product-item .bls__product-action-inner {
-        right: 1rem !important;
+    .bls__wishlist-page-main .bls__product-item .bls__product-action-inner {
+        right: 5px !important;
+        top: 5px !important;
+        bottom: auto !important;
+        position: absolute !important;
+        transform: none !important;
     }
+}
 }
 
 .bls__wishlist-page-main .bls__product-wishlist .bls__product-icon.active i {
     display: none;
 }
 
+.bls__wishlist-page-main .bls__product-wishlist {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-height: auto !important;
+}
+
 .bls__wishlist-page-main .bls__product-wishlist .bls__product-icon.active {
-    background-color: transparent;
-    color: #ff0000;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.6));
+    font-size: 22px !important;
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
 }
 
 .bls__wishlist-page-main .bls__product-wishlist .bls__product-icon.active:hover {
-    background-color: var(--heading-color);
-    color: var(--color-white);
+    background-color: transparent !important;
+    color: #ff0000 !important;
 }
 
 .bls__wishlist-page-main .bls__product-wishlist .bls__product-icon.active::before {
@@ -92,13 +92,13 @@
 }
 
 @media (max-width: 991px) {
-    .bls__wishlist-page-main.bls__product-action {
+    .bls__wishlist-page-main .bls__product-action {
         display: block !important;
     }
 
-    .bls__wishlist-page-main.bls__product-compare,
-    .bls__wishlist-page-main.bls__product-quickview,
-    .bls__wishlist-page-main.bls__product-addtocart {
+    .bls__wishlist-page-main .bls__product-compare,
+    .bls__wishlist-page-main .bls__product-quickview,
+    .bls__wishlist-page-main .bls__product-addtocart {
         display: none !important;
     }
 
