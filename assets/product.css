@@ -388,11 +388,6 @@
   color: #ff0000;
 }
 
-.bls__product-icon:not(.origin-style).active.picon-heart::before,
-.bls__product-icon:not(.origin-style).active .picon-heart::before,
-.bls__product-icon:not(.origin-style).active i.picon-heart::before {
-  content: "\e870";
-}
 
 .bls__product-icon:not(.origin-style).active svg path,
 .bls__product-icon:not(.origin-style):hover svg path {
