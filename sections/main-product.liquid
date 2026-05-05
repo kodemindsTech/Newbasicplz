@@ -1571,8 +1571,18 @@
                       {% endif %}
                     {% endif %}
                   {%- when 'estimate_delivery' -%}
-                    <div class="bls__estimate-delivery bls__estimate-delivery-{{ block.id }} mb-20" {{ block.shopify_attributes }}>
+                    <div class="bls__estimate-delivery bls__estimate-delivery-{{ block.id }}" {{ block.shopify_attributes }}>
                       <style>
+                        .bls__estimate-delivery-{{ block.id }} {
+                          margin-top: {{ bk_st.margin_top_desktop | default: 0 }}px;
+                          margin-bottom: {{ bk_st.margin_bottom_desktop | default: 20 }}px;
+                        }
+                        @media (max-width: 767px) {
+                          .bls__estimate-delivery-{{ block.id }} {
+                            margin-top: {{ bk_st.margin_top_mobile | default: 0 }}px !important;
+                            margin-bottom: {{ bk_st.margin_bottom_mobile | default: 20 }}px !important;
+                          }
+                        }
                         .delivery-estimate-{{ block.id }} { background: #fafafa; border: 1px solid #ebebeb; border-radius: 8px; padding: 20px; }
                         .delivery-estimate-{{ block.id }} h2 { font-size: 16px; margin-bottom: 15px; font-weight: 600; text-align: left; }
                         .delivery-input-{{ block.id }} { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
@@ -3000,6 +3010,46 @@
           "id": "csv_url",
           "label": "CSV File URL",
           "default": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin Top (Desktop)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin Bottom (Desktop)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin Top (Mobile)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin Bottom (Mobile)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
         }
       ]
     },
