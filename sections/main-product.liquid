@@ -1574,8 +1574,8 @@
                     <div class="bls__estimate-delivery bls__estimate-delivery-{{ block.id }}" {{ block.shopify_attributes }}>
                       <style>
                         .bls__estimate-delivery-{{ block.id }} {
-                          margin-top: {{ bk_st.margin_top_desktop | default: 0 }}px;
-                          margin-bottom: {{ bk_st.margin_bottom_desktop | default: 20 }}px;
+                          margin-top: {{ bk_st.margin_top_desktop | default: 0 }}px !important;
+                          margin-bottom: {{ bk_st.margin_bottom_desktop | default: 20 }}px !important;
                         }
                         @media (max-width: 767px) {
                           .bls__estimate-delivery-{{ block.id }} {
@@ -1709,8 +1709,18 @@
                       </p>
                     </div>
                   {%- when 'offer_list' -%}
-                    <div class="bls__offer-list mb-25" {{ block.shopify_attributes }}>
+                    <div class="bls__offer-list bls__offer-list-{{ block.id }} mb-25" {{ block.shopify_attributes }}>
                       <style>
+                        .bls__offer-list-{{ block.id }} {
+                          margin-top: {{ bk_st.margin_top_desktop | default: 0 }}px !important;
+                          margin-bottom: {{ bk_st.margin_bottom_desktop | default: 20 }}px !important;
+                        }
+                        @media (max-width: 767px) {
+                          .bls__offer-list-{{ block.id }} {
+                            margin-top: {{ bk_st.margin_top_mobile | default: 0 }}px !important;
+                            margin-bottom: {{ bk_st.margin_bottom_mobile | default: 20 }}px !important;
+                          }
+                        }
                         .bls__offer-list-{{ block.id }} .offer-heading {
                           font-size: 14px;
                           font-weight: 600;
@@ -3319,6 +3329,46 @@
           "step": 1,
           "unit": "px",
           "default": 14
+        },
+        {
+          "type": "range",
+          "id": "margin_top_desktop",
+          "label": "Margin Top (Desktop)",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "label": "Margin Bottom (Desktop)",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "margin_top_mobile",
+          "label": "Margin Top (Mobile)",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "label": "Margin Bottom (Mobile)",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
         }
       ]
     }
