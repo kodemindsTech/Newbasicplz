@@ -92,7 +92,7 @@
             "content": "<p>{{ product.metafields.custom.product_sub_heading.value }}</p>",
             "text_color": "#111111",
             "font_size_desktop": 16,
-            "font_size_mobile": 14,
+            "font_size_mobile": 10,
             "text_align_mobile": "text-center"
           }
         },
@@ -139,7 +139,8 @@
             "heading": "OFFERS:",
             "offers": "<ul><li>Extra ₹50 off on prepaid orders — use at checkout</li><li>Flat ₹100 off on First orders — use at checkout</li><li>Enjoy 5% off on order above ₹2499 — use at checkout</li></ul>",
             "heading_color": "#111111",
-            "font_size": 11
+            "font_size_desktop": 14,
+            "font_size_mobile": 11
           }
         },
         "feature_item_wnMqGc": {
