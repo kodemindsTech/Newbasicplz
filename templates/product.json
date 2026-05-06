@@ -96,8 +96,26 @@
             "text_align_mobile": "text-center"
           }
         },
+        "custom_reviews_summary_YfVtwh": {
+          "type": "custom_reviews_summary",
+          "settings": {
+            "rating_metafield": "custom.rating",
+            "count_metafield": "custom.reviews_count",
+            "show_stars": true,
+            "alignment_desktop": "left",
+            "alignment_mobile": "center",
+            "star_size_desktop": 14,
+            "star_size_mobile": 14,
+            "text_size_desktop": 14,
+            "text_size_mobile": 14,
+            "bg_color": "rgba(0,0,0,0)",
+            "padding_v": 0,
+            "margin_b": 10
+          }
+        },
         "836d9723-358d-4023-88a8-2d3b5907093e": {
           "type": "review_sold",
+          "disabled": true,
           "settings": {
             "show_review": true,
             "show_sold_product": false,
@@ -376,6 +394,7 @@
         "image_bottom_text_tzbzmX",
         "82f7102f-e1b6-4eb3-89b7-ee189edc5f76",
         "custom_text_8MBBKb",
+        "custom_reviews_summary_YfVtwh",
         "836d9723-358d-4023-88a8-2d3b5907093e",
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef",
         "custom_text_8Ypjdy",
@@ -915,7 +934,7 @@
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "loox-product-reviews-app-section": {
@@ -934,6 +953,7 @@
       "block_order": [
         "judge_me_reviews_review_widget_tkTHKK"
       ],
+      "disabled": true,
       "settings": {
         "container": "strecth-width"
       }
