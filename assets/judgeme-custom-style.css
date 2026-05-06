@@ -2,21 +2,33 @@
 
 /* General Widget Container */
 .jdgm-rev-widg {
-  padding: 20px 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  max-width: 800px !important;
 }
 
 /* Individual Review Row */
 .jdgm-rev {
-  border: none !important;
-  padding: 15px 0 !important;
-  margin-bottom: 0 !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: 1px solid #f1f1f1 !important;
+  padding: 24px 0 !important;
+  margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
 }
 
-/* Hide Avatars */
+.jdgm-rev:last-child {
+  border-bottom: none !important;
+}
+
+/* Hide Avatars & Icons */
 .jdgm-rev__icon, 
-.jdgm-rev__avatar {
+.jdgm-rev__avatar,
+.jdgm-rev__location,
+.jdgm-rev__timestamp,
+.jdgm-rev__buyer-badge {
   display: none !important;
 }
 
@@ -25,7 +37,8 @@
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
-  margin-bottom: 5px !important;
+  margin-bottom: 8px !important;
+  float: none !important; /* Reset float if any */
 }
 
 /* Rating Stars */
@@ -33,21 +46,23 @@
   margin: 0 !important;
   display: flex !important;
   align-items: center !important;
+  gap: 4px !important;
 }
 
 .jdgm-rev__rating .jdgm-star {
-  color: #F5A623 !important; /* Gold/Orange like Image 1 */
+  color: #F5A623 !important; /* Gold/Orange */
   font-size: 14px !important;
-  margin-right: 2px !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-/* Add numeric rating next to stars if possible via CSS (simulated or targeted) */
+/* Numeric rating simulation */
 .jdgm-rev__rating::after {
-  content: "4.8"; /* This is hardcoded for demo, Judge.me usually has the rating in data attributes if needed */
+  content: "5.0"; 
   font-size: 13px;
   font-weight: 700;
   color: #F5A623;
-  margin-left: 5px;
+  margin-left: 4px;
 }
 
 /* Author Name */
@@ -58,14 +73,9 @@
   margin: 0 !important;
 }
 
-/* Hide Timestamp or make it very subtle */
-.jdgm-rev__timestamp {
-  display: none !important;
-}
-
 /* Custom Form Fields (Color Bought, Size) */
 .jdgm-rev__custom-form-info {
-  margin: 5px 0 !important;
+  margin: 0 0 12px 0 !important;
   display: block !important;
 }
 
@@ -78,35 +88,32 @@
 
 .jdgm-rev__custom-form-field-label {
   font-weight: 700 !important;
+  margin-right: 4px !important;
 }
 
 /* Review Body */
 .jdgm-rev__body {
-  margin-top: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .jdgm-rev__content {
   font-size: 14px !important;
   line-height: 1.6 !important;
   color: #444 !important;
+  margin: 0 !important;
 }
 
-/* Hide Review Title (Image 1 doesn't seem to have them) */
 .jdgm-rev__title {
   display: none !important;
 }
 
-/* Verified Badge (Keep it small or hide) */
-.jdgm-rev__buyer-badge {
-  display: none !important;
-}
+/* Hide Pagination/Sort if you want it strictly like Image 1 */
+/* .jdgm-paginate, .jdgm-sort-dropdown-wrapper { display: none !important; } */
 
 /* Responsive adjustments */
 @media (max-width: 767px) {
   .jdgm-rev {
-    padding: 12px 0 !important;
-  }
-  .jdgm-rev__author {
-    font-size: 14px !important;
+    padding: 16px 0 !important;
   }
 }
