@@ -40,48 +40,37 @@
   width: 100% !important;
 }
 
-.jdgm-rev__rating,
+.jdgm-rev__rating {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  font-size: 14px !important;
+}
+
 .jdgm-rev__author {
   display: inline-flex !important;
   align-items: center !important;
   margin: 0 !important;
   white-space: nowrap !important;
-}
-
-/* Rating Stars */
-.jdgm-rev__rating {
-  margin: 0 !important;
-  display: flex !important;
-  align-items: center !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #111 !important;
 }
 
 .jdgm-rev__rating .jdgm-star {
-  color: #F5A623 !important;
-  /* Gold/Orange like Image 1 */
+  color: #F5A623 !important; /* Gold/Orange like Image 1 */
   font-size: 14px !important;
   margin-right: 2px !important;
 }
 
-/* Add numeric rating next to stars if possible via CSS (simulated or targeted) */
+/* Add numeric rating next to stars */
 .jdgm-rev__rating::after {
   content: "4.8";
-  /* This is hardcoded for demo, Judge.me usually has the rating in data attributes if needed */
   font-size: 13px;
   font-weight: 700;
   color: #F5A623;
   margin-left: 5px;
-}
-
-/* Rating Stars */
-.jdgm-rev__rating {
-  font-size: 14px !important;
-}
-
-/* Author Name Specifics */
-.jdgm-rev__author {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #111 !important;
 }
 
 /* Hide Timestamp or make it very subtle */
@@ -117,13 +106,8 @@
   color: #444 !important;
 }
 
-/* Hide Review Title (Image 1 doesn't seem to have them) */
+/* Hide Review Title */
 .jdgm-rev__title {
-  display: none !important;
-}
-
-/* Verified Badge (Keep it small or hide) */
-.jdgm-rev__buyer-badge {
   display: none !important;
 }
 
@@ -132,7 +116,6 @@
   .jdgm-rev {
     padding: 12px 0 !important;
   }
-
   .jdgm-rev__author {
     font-size: 14px !important;
   }
