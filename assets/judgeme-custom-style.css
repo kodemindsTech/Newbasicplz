@@ -32,11 +32,20 @@
 /* Header Row (Stars + Rating + Author) */
 .jdgm-rev__header {
   display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  margin-bottom: 5px !important;
-  text-align: center !important;
+  gap: 12px !important;
+  margin-bottom: 8px !important;
+  width: 100% !important;
+}
+
+.jdgm-rev__rating,
+.jdgm-rev__author {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* Rating Stars */
@@ -63,12 +72,16 @@
   margin-left: 5px;
 }
 
-/* Author Name */
+/* Rating Stars */
+.jdgm-rev__rating {
+  font-size: 14px !important;
+}
+
+/* Author Name Specifics */
 .jdgm-rev__author {
   font-size: 15px !important;
   font-weight: 700 !important;
   color: #111 !important;
-  margin: 0 !important;
 }
 
 /* Hide Timestamp or make it very subtle */
@@ -80,7 +93,6 @@
 .jdgm-rev__custom-form-info {
   margin: 5px 0 !important;
   display: block !important;
-  text-align: center !important;
 }
 
 .jdgm-rev__custom-form-field {
@@ -88,7 +100,6 @@
   font-size: 13px !important;
   color: #111 !important;
   margin-bottom: 2px !important;
-  text-align: center !important;
 }
 
 .jdgm-rev__custom-form-field-label {
@@ -98,7 +109,6 @@
 /* Review Body */
 .jdgm-rev__body {
   margin-top: 10px !important;
-  text-align: center !important;
 }
 
 .jdgm-rev__content {
