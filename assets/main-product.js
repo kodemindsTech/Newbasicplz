@@ -504,15 +504,12 @@ class VariantSelects extends HTMLElement {
       if (sizeFieldset) {
         const isActive = !!sizeFieldset.querySelector('.bls__option-swatch.active');
         if (isActive) {
-          if (errorMsg) errorMsg.style.display = 'none';
           if (this.currentVariant && this.currentVariant.available) {
             this.toggleAddButton(false, window.variantStrings.addToCart);
           }
         } else {
           this.toggleAddButton(true, window.variantStrings.selectSize);
         }
-      } else if (errorMsg) {
-        errorMsg.style.display = 'none';
       }
     }
   }
@@ -659,6 +656,9 @@ class VariantSelects extends HTMLElement {
 
     const productForm = section.querySelector("product-form");
     if (productForm) productForm.handleErrorMessage();
+
+    const sizeError = section.querySelector(".size-error-message");
+    if (sizeError) sizeError.style.display = "none";
   }
 
   renderProductInfo() {
