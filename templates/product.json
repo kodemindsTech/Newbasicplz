@@ -877,7 +877,7 @@
         "faq_parent_Yzxdy6": {
           "type": "faq_parent",
           "settings": {
-            "title": "Support",
+            "title": "",
             "heading_border": false,
             "text_alignment": "text-left",
             "h_font_size": 36,
@@ -945,8 +945,58 @@
       "block_order": [
         "judge_me_reviews_review_widget_tkTHKK"
       ],
+      "disabled": true,
       "settings": {
         "container": "strecth-width"
+      }
+    },
+    "bpz_product_reviews_kxg6UK": {
+      "type": "bpz-product-reviews",
+      "blocks": {
+        "review_GCjpqU": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "author_name": "Poonam",
+            "color": "Black",
+            "size": "M",
+            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          }
+        },
+        "review_CmyGTT": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "author_name": "Neelam",
+            "color": "Black",
+            "size": "L",
+            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          }
+        },
+        "review_Gzrqpm": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "author_name": "Sheryl",
+            "color": "Black",
+            "size": "M",
+            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          }
+        }
+      },
+      "block_order": [
+        "review_GCjpqU",
+        "review_CmyGTT",
+        "review_Gzrqpm"
+      ],
+      "name": "BPZ Custom Reviews List",
+      "settings": {
+        "heading": "Customer Reviews",
+        "subheading": "",
+        "container": "container",
+        "bg_color": "#ffffff",
+        "padding_top": 50,
+        "padding_bottom": 50
       }
     },
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6": {
@@ -1028,6 +1078,7 @@
     "banner_with_text_tyVFgm",
     "faq_fWTqm3",
     "loox-product-reviews-app-section",
+    "bpz_product_reviews_kxg6UK",
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
     "product-complementary",
     "product-recommendations"
