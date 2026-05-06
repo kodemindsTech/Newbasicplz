@@ -1100,7 +1100,21 @@
                                             {{ 'products.product.sold_out' | t }}
                                           {%- endif -%}
                                         {%- else -%}
-                                          {{ 'products.product.add_to_cart' | t }}
+                                          {%- liquid 
+                                            assign is_size_required = false
+                                            for option in product.options_with_values
+                                              assign downcased_option = option.name | downcase
+                                              if downcased_option == 'size'
+                                                assign is_size_required = true
+                                                break
+                                              endif
+                                            endfor
+                                          -%}
+                                          {%- if is_size_required and product.selected_variant == blank -%}
+                                            Select Size
+                                          {%- else -%}
+                                            {{ 'products.product.add_to_cart' | t }}
+                                          {%- endif -%}
                                         {%- endif -%}
                                       </span>
                                       <span class="loader-icon"></span>

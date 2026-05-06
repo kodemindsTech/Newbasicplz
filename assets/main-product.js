@@ -433,7 +433,7 @@ class VariantSelects extends HTMLElement {
     const sizeFieldset = this.querySelector('fieldset.size-option');
     if (sizeFieldset) {
       if (!sizeFieldset.querySelector('.bls__option-swatch.active')) {
-        this.toggleAddButton(true, window.variantStrings.addToCart);
+        this.toggleAddButton(true, window.variantStrings.selectSize);
       }
     }
   }
@@ -506,10 +506,10 @@ class VariantSelects extends HTMLElement {
         if (isActive) {
           if (errorMsg) errorMsg.style.display = 'none';
           if (this.currentVariant && this.currentVariant.available) {
-            this.toggleAddButton(false, "Go to Cart");
+            this.toggleAddButton(false, window.variantStrings.addToCart);
           }
         } else {
-          this.toggleAddButton(true, window.variantStrings.addToCart);
+          this.toggleAddButton(true, window.variantStrings.selectSize);
         }
       } else if (errorMsg) {
         errorMsg.style.display = 'none';
@@ -868,21 +868,16 @@ class VariantSelects extends HTMLElement {
       if (buttonPayment) buttonPayment.style.display = "block";
     }
 
-    if (text) {
-      addButtonText.textContent = text;
-    } else {
-      addButtonText.textContent = window.variantStrings.addToCart;
-    }
-
-    if (text === "Go to Cart") {
-        addButton.removeAttribute("disabled");
-        if (buttonPayment) buttonPayment.style.display = "block";
-    }
-    
     if (isSizeRequired && !isSizeSelected) {
+        addButtonText.textContent = window.variantStrings.selectSize;
         addButton.classList.add('size-not-selected');
     } else {
         addButton.classList.remove('size-not-selected');
+        if (text) {
+          addButtonText.textContent = text;
+        } else if (addButtonText.textContent === window.variantStrings.selectSize) {
+          addButtonText.textContent = window.variantStrings.addToCart;
+        }
     }
 
     if (!modifyClass) return;
