@@ -4,7 +4,7 @@
 .jdgm-rev-widg {
   padding: 0 !important;
   margin: 0 auto !important;
-  max-width: 800px !important;
+  max-width: 1000px !important; /* Increased for better desktop look */
 }
 
 /* Individual Review Row */
@@ -13,7 +13,7 @@
   border-left: none !important;
   border-right: none !important;
   border-bottom: 1px solid #f1f1f1 !important;
-  padding: 24px 0 !important;
+  padding: 30px 0 !important; /* Slightly more padding on desktop */
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
@@ -36,9 +36,9 @@
 .jdgm-rev__header {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  margin-bottom: 8px !important;
-  float: none !important; /* Reset float if any */
+  gap: 12px !important;
+  margin-bottom: 10px !important;
+  float: none !important;
 }
 
 /* Rating Stars */
@@ -50,24 +50,15 @@
 }
 
 .jdgm-rev__rating .jdgm-star {
-  color: #F5A623 !important; /* Gold/Orange */
-  font-size: 14px !important;
+  color: #F5A623 !important;
+  font-size: 16px !important; /* Slightly larger stars for desktop */
   padding: 0 !important;
   margin: 0 !important;
 }
 
-/* Numeric rating simulation */
-.jdgm-rev__rating::after {
-  content: "5.0"; 
-  font-size: 13px;
-  font-weight: 700;
-  color: #F5A623;
-  margin-left: 4px;
-}
-
 /* Author Name */
 .jdgm-rev__author {
-  font-size: 15px !important;
+  font-size: 16px !important;
   font-weight: 700 !important;
   color: #111 !important;
   margin: 0 !important;
@@ -75,20 +66,20 @@
 
 /* Custom Form Fields (Color Bought, Size) */
 .jdgm-rev__custom-form-info {
-  margin: 0 0 12px 0 !important;
+  margin: 0 0 15px 0 !important;
   display: block !important;
 }
 
 .jdgm-rev__custom-form-field {
   display: block !important;
-  font-size: 13px !important;
+  font-size: 14px !important;
   color: #111 !important;
-  margin-bottom: 2px !important;
+  margin-bottom: 4px !important;
 }
 
 .jdgm-rev__custom-form-field-label {
   font-weight: 700 !important;
-  margin-right: 4px !important;
+  margin-right: 6px !important;
 }
 
 /* Review Body */
@@ -98,9 +89,9 @@
 }
 
 .jdgm-rev__content {
-  font-size: 14px !important;
-  line-height: 1.6 !important;
-  color: #444 !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #333 !important;
   margin: 0 !important;
 }
 
@@ -108,12 +99,26 @@
   display: none !important;
 }
 
-/* Hide Pagination/Sort if you want it strictly like Image 1 */
-/* .jdgm-paginate, .jdgm-sort-dropdown-wrapper { display: none !important; } */
-
 /* Responsive adjustments */
 @media (max-width: 767px) {
+  .jdgm-rev-widg {
+    max-width: 100% !important;
+  }
   .jdgm-rev {
-    padding: 16px 0 !important;
+    padding: 20px 0 !important;
+  }
+  .jdgm-rev__author {
+    font-size: 15px !important;
+  }
+  .jdgm-rev__content {
+    font-size: 14px !important;
+  }
+}
+
+/* Alignment for Desktop */
+@media (min-width: 992px) {
+  .jdgm-rev {
+    /* Optional: If you want a more gallery-like look, but Image 1 was a list */
+    text-align: left !important;
   }
 }
