@@ -33,8 +33,10 @@
 .jdgm-rev__header {
   display: flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 8px !important;
   margin-bottom: 5px !important;
+  text-align: center !important;
 }
 
 /* Rating Stars */
