@@ -732,17 +732,6 @@
         "reset_spacing": false
       }
     },
-    "basicplz_difference_qRiNdw": {
-      "type": "basicplz-difference",
-      "name": "The BPZ Difference",
-      "settings": {
-        "container": "container-fluid",
-        "color_scheme": "",
-        "padding_top": 80,
-        "padding_bottom": 80,
-        "reset_spacing": false
-      }
-    },
     "177545761579f33294": {
       "type": "_blocks",
       "blocks": {
@@ -953,6 +942,36 @@
     "bpz_product_reviews_kxg6UK": {
       "type": "bpz-product-reviews",
       "blocks": {
+        "review_aRRdFw": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "author_name": "Customer Name",
+            "color": "Black",
+            "size": "M",
+            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          }
+        },
+        "review_k4FnKA": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "author_name": "Customer Name",
+            "color": "Black",
+            "size": "M",
+            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          }
+        },
+        "review_ne4hgK": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "author_name": "Customer Name",
+            "color": "Black",
+            "size": "M",
+            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          }
+        },
         "review_GCjpqU": {
           "type": "review",
           "settings": {
@@ -985,6 +1004,9 @@
         }
       },
       "block_order": [
+        "review_aRRdFw",
+        "review_k4FnKA",
+        "review_ne4hgK",
         "review_GCjpqU",
         "review_CmyGTT",
         "review_Gzrqpm"
@@ -1062,6 +1084,17 @@
         "padding_bottom": 0,
         "reset_spacing": true
       }
+    },
+    "basicplz_difference_qRiNdw": {
+      "type": "basicplz-difference",
+      "name": "The BPZ Difference",
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "reset_spacing": false
+      }
     }
   },
   "order": [
@@ -1073,7 +1106,6 @@
     "banner_with_text_bDGj6d",
     "counter_73n6J3",
     "basicplz_aplus_content_8FcpH8",
-    "basicplz_difference_qRiNdw",
     "177545761579f33294",
     "banner_with_text_tyVFgm",
     "faq_fWTqm3",
@@ -1081,6 +1113,7 @@
     "bpz_product_reviews_kxg6UK",
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
     "product-complementary",
-    "product-recommendations"
+    "product-recommendations",
+    "basicplz_difference_qRiNdw"
   ]
 }
