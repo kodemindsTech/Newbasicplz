@@ -334,8 +334,44 @@
                       assign count_meta = product.metafields[count_ns][count_key]
                       assign count_value = count_meta.value | default: count_meta | default: 21
                     -%}
-                    <div class="bls__custom-reviews-summary mb-10" {{ block.shopify_attributes }}>
-                      <a href="#bpz-reviews" class="flex flex-wrap align-items-center fs-large pointer" style="text-decoration: none; color: inherit;">
+                    <div class="bls__custom-reviews-summary-wrapper block-{{ block.id }}" {{ block.shopify_attributes }}>
+                      <style>
+                        .block-{{ block.id }} {
+                          background-color: {{ bk_st.bg_color }};
+                          padding: {{ bk_st.padding_v }}px 0;
+                          margin-bottom: {{ bk_st.margin_b }}px;
+                        }
+                        .block-{{ block.id }} .bls__custom-reviews-summary {
+                          display: flex;
+                          flex-wrap: wrap;
+                          align-items: center;
+                          justify-content: {{ bk_st.alignment_desktop | replace: 'left', 'flex-start' | replace: 'right', 'flex-end' }};
+                          text-decoration: none;
+                          color: inherit;
+                        }
+                        .block-{{ block.id }} .bpz-review-stars svg {
+                          width: {{ bk_st.star_size_desktop }}px;
+                          height: {{ bk_st.star_size_desktop }}px;
+                        }
+                        .block-{{ block.id }} .rating-num, 
+                        .block-{{ block.id }} .reviews-count {
+                          font-size: {{ bk_st.text_size_desktop }}px;
+                        }
+                        @media (max-width: 767px) {
+                          .block-{{ block.id }} .bls__custom-reviews-summary {
+                            justify-content: {{ bk_st.alignment_mobile | replace: 'left', 'flex-start' | replace: 'right', 'flex-end' }};
+                          }
+                          .block-{{ block.id }} .bpz-review-stars svg {
+                            width: {{ bk_st.star_size_mobile }}px;
+                            height: {{ bk_st.star_size_mobile }}px;
+                          }
+                          .block-{{ block.id }} .rating-num, 
+                          .block-{{ block.id }} .reviews-count {
+                            font-size: {{ bk_st.text_size_mobile }}px;
+                          }
+                        }
+                      </style>
+                      <a href="#bpz-reviews" class="bls__custom-reviews-summary pointer">
                         {%- if bk_st.show_stars -%}
                           <div class="bpz-review-stars mr-10" style="display: flex; gap: 2px; color: #F5A623;">
                             {%- assign rating_round = rating_value | round -%}
@@ -353,7 +389,7 @@
                       </a>
                       <script>
                         document.addEventListener('DOMContentLoaded', function() {
-                          const link = document.querySelector('a[href="#bpz-reviews"]');
+                          const link = document.querySelector('.block-{{ block.id }} a[href="#bpz-reviews"]');
                           if (link) {
                             link.addEventListener('click', function(e) {
                               e.preventDefault();
@@ -2402,6 +2438,106 @@
           "id": "show_stars",
           "label": "Show Stars",
           "default": true
+        },
+        {
+          "type": "header",
+          "content": "Alignment"
+        },
+        {
+          "type": "select",
+          "id": "alignment_desktop",
+          "label": "Alignment (Desktop)",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "alignment_mobile",
+          "label": "Alignment (Mobile)",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Sizes"
+        },
+        {
+          "type": "range",
+          "id": "star_size_desktop",
+          "label": "Star Size (Desktop)",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "star_size_mobile",
+          "label": "Star Size (Mobile)",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "text_size_desktop",
+          "label": "Text Size (Desktop)",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "label": "Text Size (Mobile)",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "header",
+          "content": "Colors & Spacing"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "range",
+          "id": "padding_v",
+          "label": "Vertical Padding",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_b",
+          "label": "Margin Bottom",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 10
         }
       ]
     },
