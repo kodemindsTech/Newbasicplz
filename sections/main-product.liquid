@@ -320,6 +320,52 @@
                     <h1 class="bls__product-title mb-5 bls__product-title-{{ block.id }}">
                       {{ product.title }}
                     </h1>
+                  {%- when 'custom_reviews_summary' -%}
+                    {%- liquid
+                      assign rating_parts = bk_st.rating_metafield | split: '.'
+                      assign rating_ns = rating_parts[0]
+                      assign rating_key = rating_parts[1]
+                      assign rating_meta = product.metafields[rating_ns][rating_key]
+                      assign rating_value = rating_meta.value | default: rating_meta | default: 4.8
+
+                      assign count_parts = bk_st.count_metafield | split: '.'
+                      assign count_ns = count_parts[0]
+                      assign count_key = count_parts[1]
+                      assign count_meta = product.metafields[count_ns][count_key]
+                      assign count_value = count_meta.value | default: count_meta | default: 21
+                    -%}
+                    <div class="bls__custom-reviews-summary mb-10" {{ block.shopify_attributes }}>
+                      <a href="#bpz-reviews" class="flex flex-wrap align-items-center fs-large pointer" style="text-decoration: none; color: inherit;">
+                        {%- if bk_st.show_stars -%}
+                          <div class="bpz-review-stars mr-10" style="display: flex; gap: 2px; color: #F5A623;">
+                            {%- assign rating_round = rating_value | round -%}
+                            {%- for i in (1..5) -%}
+                              {%- if i <= rating_round -%}
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                              {%- else -%}
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </div>
+                        {%- endif -%}
+                        <span class="rating-num mr-10" style="font-weight: 700; color: #F5A623;">{{ rating_value }}</span>
+                        <span class="reviews-count" style="text-decoration: underline; color: #2167BD;">{{ count_value }} reviews</span>
+                      </a>
+                      <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                          const link = document.querySelector('a[href="#bpz-reviews"]');
+                          if (link) {
+                            link.addEventListener('click', function(e) {
+                              e.preventDefault();
+                              const target = document.getElementById('bpz-reviews');
+                              if (target) {
+                                target.scrollIntoView({ behavior: 'smooth' });
+                              }
+                            });
+                          }
+                        });
+                      </script>
+                    </div>
                   {%- when 'review_sold' -%}
                     <style>
                       @media (max-width: 767px) {
@@ -2331,6 +2377,33 @@
           "step": 5,
           "label": "t:sections.main-product.blocks.product_vendor.settings.image_vendor_width.label",
           "default": 115
+        }
+      ]
+    },
+      ]
+    },
+    {
+      "type": "custom_reviews_summary",
+      "name": "Custom Reviews Summary",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "rating_metafield",
+          "label": "Rating Metafield (e.g. custom.rating)",
+          "default": "custom.rating"
+        },
+        {
+          "type": "text",
+          "id": "count_metafield",
+          "label": "Reviews Count Metafield (e.g. custom.reviews_count)",
+          "default": "custom.reviews_count"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_stars",
+          "label": "Show Stars",
+          "default": true
         }
       ]
     },
