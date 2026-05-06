@@ -80,6 +80,7 @@
 .jdgm-rev__custom-form-info {
   margin: 5px 0 !important;
   display: block !important;
+  text-align: center !important;
 }
 
 .jdgm-rev__custom-form-field {
@@ -96,6 +97,7 @@
 /* Review Body */
 .jdgm-rev__body {
   margin-top: 10px !important;
+  text-align: center !important;
 }
 
 .jdgm-rev__content {
