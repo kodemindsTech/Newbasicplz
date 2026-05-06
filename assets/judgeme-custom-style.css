@@ -14,10 +14,19 @@
   flex-direction: column !important;
 }
 
-/* Hide Avatars */
+/* Hide Avatars and Icons */
 .jdgm-rev__icon,
-.jdgm-rev__avatar {
+.jdgm-rev__avatar,
+.jdgm-rev__author-icon,
+.jdgm-rev__buyer-badge-wrapper,
+.jdgm-rev__buyer-badge {
   display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Header Row (Stars + Rating + Author) */
