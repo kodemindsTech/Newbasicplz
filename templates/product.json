@@ -101,7 +101,16 @@
           "settings": {
             "rating_metafield": "custom.rating",
             "count_metafield": "custom.reviews_count",
-            "show_stars": true
+            "show_stars": true,
+            "alignment_desktop": "left",
+            "alignment_mobile": "center",
+            "star_size_desktop": 14,
+            "star_size_mobile": 14,
+            "text_size_desktop": 14,
+            "text_size_mobile": 14,
+            "bg_color": "rgba(0,0,0,0)",
+            "padding_v": 0,
+            "margin_b": 10
           }
         },
         "836d9723-358d-4023-88a8-2d3b5907093e": {
@@ -925,7 +934,7 @@
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "loox-product-reviews-app-section": {
@@ -944,6 +953,7 @@
       "block_order": [
         "judge_me_reviews_review_widget_tkTHKK"
       ],
+      "disabled": true,
       "settings": {
         "container": "strecth-width"
       }
