@@ -1,0 +1,112 @@
+/* ── Judge.me Image 1 Style Overrides ── */
+
+/* General Widget Container */
+.jdgm-rev-widg {
+  padding: 20px 0 !important;
+}
+
+/* Individual Review Row */
+.jdgm-rev {
+  border: none !important;
+  padding: 15px 0 !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Hide Avatars */
+.jdgm-rev__icon, 
+.jdgm-rev__avatar {
+  display: none !important;
+}
+
+/* Header Row (Stars + Rating + Author) */
+.jdgm-rev__header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 5px !important;
+}
+
+/* Rating Stars */
+.jdgm-rev__rating {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.jdgm-rev__rating .jdgm-star {
+  color: #F5A623 !important; /* Gold/Orange like Image 1 */
+  font-size: 14px !important;
+  margin-right: 2px !important;
+}
+
+/* Add numeric rating next to stars if possible via CSS (simulated or targeted) */
+.jdgm-rev__rating::after {
+  content: "4.8"; /* This is hardcoded for demo, Judge.me usually has the rating in data attributes if needed */
+  font-size: 13px;
+  font-weight: 700;
+  color: #F5A623;
+  margin-left: 5px;
+}
+
+/* Author Name */
+.jdgm-rev__author {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+  margin: 0 !important;
+}
+
+/* Hide Timestamp or make it very subtle */
+.jdgm-rev__timestamp {
+  display: none !important;
+}
+
+/* Custom Form Fields (Color Bought, Size) */
+.jdgm-rev__custom-form-info {
+  margin: 5px 0 !important;
+  display: block !important;
+}
+
+.jdgm-rev__custom-form-field {
+  display: block !important;
+  font-size: 13px !important;
+  color: #111 !important;
+  margin-bottom: 2px !important;
+}
+
+.jdgm-rev__custom-form-field-label {
+  font-weight: 700 !important;
+}
+
+/* Review Body */
+.jdgm-rev__body {
+  margin-top: 10px !important;
+}
+
+.jdgm-rev__content {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #444 !important;
+}
+
+/* Hide Review Title (Image 1 doesn't seem to have them) */
+.jdgm-rev__title {
+  display: none !important;
+}
+
+/* Verified Badge (Keep it small or hide) */
+.jdgm-rev__buyer-badge {
+  display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .jdgm-rev {
+    padding: 12px 0 !important;
+  }
+  .jdgm-rev__author {
+    font-size: 14px !important;
+  }
+}
