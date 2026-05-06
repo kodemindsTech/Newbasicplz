@@ -1024,7 +1024,8 @@
     "custom_css": [
       ".threesixty .threesixty_images img {display: none;}",
       ".bls__product-label.fs-12.pointer-events-none.absolute {display: none;}",
-      ".bls__grid.bls__product-style-2 .bls__product-action-inner {top: 0.5rem; right: 0.2rem; border-color: white;}"
+      ".bls__grid.bls__product-style-2 .bls__product-action-inner {top: 0.5rem; right: 0.2rem; border-color: white;}",
+      ".btn-reset {color: #fff;}"
     ]
   }
 }
