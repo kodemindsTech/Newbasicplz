@@ -82,7 +82,7 @@
           "type": "product_title",
           "settings": {
             "font_size": 26,
-            "font_size_mobile": 24,
+            "font_size_mobile": 18,
             "text_align_mobile": "text-center"
           }
         },
@@ -140,7 +140,11 @@
             "offers": "<ul><li>Extra ₹50 off on prepaid orders — use at checkout</li><li>Flat ₹100 off on First orders — use at checkout</li><li>Enjoy 5% off on order above ₹2499 — use at checkout</li></ul>",
             "heading_color": "#111111",
             "font_size_desktop": 14,
-            "font_size_mobile": 11
+            "font_size_mobile": 11,
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 20,
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 20
           }
         },
         "feature_item_wnMqGc": {
@@ -276,7 +280,11 @@
         "estimate_delivery_NwBjzN": {
           "type": "estimate_delivery",
           "settings": {
-            "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292"
+            "csv_url": "https://cdn.shopify.com/s/files/1/0740/9323/2408/files/delivery_times.csv?v=1731513292",
+            "margin_top_desktop": -10,
+            "margin_bottom_desktop": 20,
+            "margin_top_mobile": -35,
+            "margin_bottom_mobile": 20
           }
         },
         "shoppable_reels_wKdwDd": {
