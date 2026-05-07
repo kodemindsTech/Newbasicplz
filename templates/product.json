@@ -965,60 +965,72 @@
           "type": "review",
           "settings": {
             "rating": 5,
-            "author_name": "Customer Name",
-            "color": "Black",
-            "size": "M",
-            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+            "rating_text": "",
+            "author_name": "{{ product.metafields.custom.name.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor.value }}",
+            "size": "{{ product.metafields.custom.reviewsize.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent.value }}</p>",
+            "date": ""
           }
         },
         "review_k4FnKA": {
           "type": "review",
           "settings": {
             "rating": 5,
+            "rating_text": "",
             "author_name": "Customer Name",
             "color": "Black",
             "size": "M",
-            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "date": ""
           }
         },
         "review_ne4hgK": {
           "type": "review",
           "settings": {
             "rating": 5,
+            "rating_text": "",
             "author_name": "Customer Name",
             "color": "Black",
             "size": "M",
-            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "date": ""
           }
         },
         "review_GCjpqU": {
           "type": "review",
           "settings": {
             "rating": 5,
+            "rating_text": "",
             "author_name": "Poonam",
             "color": "Black",
             "size": "M",
-            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "date": ""
           }
         },
         "review_CmyGTT": {
           "type": "review",
           "settings": {
             "rating": 5,
+            "rating_text": "",
             "author_name": "Neelam",
             "color": "Black",
             "size": "L",
-            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "date": ""
           }
         },
         "review_Gzrqpm": {
           "type": "review",
           "settings": {
             "rating": 5,
+            "rating_text": "",
             "author_name": "Sheryl",
             "color": "Black",
             "size": "M",
-            "content": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "date": ""
           }
         }
       },
@@ -1034,6 +1046,7 @@
       "settings": {
         "heading": "Customer Reviews",
         "subheading": "",
+        "metaobject_list_key": "",
         "container": "container",
         "bg_color": "#ffffff",
         "padding_top": 50,
