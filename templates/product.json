@@ -1015,9 +1015,9 @@
             "rating": 5,
             "rating_text": "",
             "author_name": "{{ product.metafields.custom.reviewname5.value }}",
-            "color": "{{ product.metafields.custom.reviewcolor3.value }}",
-            "size": "{{ product.metafields.custom.reviewsize3.value }}",
-            "content": "<p>{{ product.metafields.custom.reviewcontent3 | metafield_tag }}</p>",
+            "color": "{{ product.metafields.custom.reviewcolor5.value }}",
+            "size": "{{ product.metafields.custom.reviewsize5.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent5 | metafield_tag }}</p>",
             "date": ""
           }
         },
