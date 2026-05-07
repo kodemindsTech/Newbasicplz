@@ -1021,6 +1021,18 @@
             "date": ""
           }
         },
+        "review_CmhQqk": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "rating_text": "",
+            "author_name": "{{ product.metafields.custom.reviewname6.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor6.value }}",
+            "size": "{{ product.metafields.custom.reviewsize6.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent6 | metafield_tag }}</p>",
+            "date": ""
+          }
+        },
         "review_cqWnYU": {
           "type": "review",
           "settings": {
@@ -1040,6 +1052,7 @@
         "review_j3rKBX",
         "review_AmwM8W",
         "review_yyPWrq",
+        "review_CmhQqk",
         "review_cqWnYU"
       ],
       "name": "BPZ Custom Reviews List",
