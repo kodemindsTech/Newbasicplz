@@ -985,51 +985,51 @@
             "date": ""
           }
         },
-        "review_ne4hgK": {
+        "review_j3rKBX": {
           "type": "review",
           "settings": {
             "rating": 5,
             "rating_text": "",
-            "author_name": "Customer Name",
-            "color": "Black",
-            "size": "M",
-            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "author_name": "{{ product.metafields.custom.reviewname3.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor3.value }}",
+            "size": "{{ product.metafields.custom.reviewsize3.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent3 | metafield_tag }}</p>",
             "date": ""
           }
         },
-        "review_GCjpqU": {
+        "review_AmwM8W": {
           "type": "review",
           "settings": {
             "rating": 5,
             "rating_text": "",
-            "author_name": "Poonam",
-            "color": "Black",
-            "size": "M",
-            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "author_name": "{{ product.metafields.custom.reviewname4.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor4.value }}",
+            "size": "{{ product.metafields.custom.reviewsize4.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent4 | metafield_tag }}</p>",
             "date": ""
           }
         },
-        "review_CmyGTT": {
+        "review_yyPWrq": {
           "type": "review",
           "settings": {
             "rating": 5,
             "rating_text": "",
-            "author_name": "Neelam",
-            "color": "Black",
-            "size": "L",
-            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "author_name": "{{ product.metafields.custom.reviewname5.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor3.value }}",
+            "size": "{{ product.metafields.custom.reviewsize3.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent3 | metafield_tag }}</p>",
             "date": ""
           }
         },
-        "review_Gzrqpm": {
+        "review_cqWnYU": {
           "type": "review",
           "settings": {
             "rating": 5,
             "rating_text": "",
-            "author_name": "Sheryl",
-            "color": "Black",
-            "size": "M",
-            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "author_name": "{{ product.metafields.custom.reviewname6.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor3.value }}",
+            "size": "{{ product.metafields.custom.reviewsize3.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent3 | metafield_tag }}</p>",
             "date": ""
           }
         }
@@ -1037,10 +1037,10 @@
       "block_order": [
         "review_aRRdFw",
         "review_k4FnKA",
-        "review_ne4hgK",
-        "review_GCjpqU",
-        "review_CmyGTT",
-        "review_Gzrqpm"
+        "review_j3rKBX",
+        "review_AmwM8W",
+        "review_yyPWrq",
+        "review_cqWnYU"
       ],
       "name": "BPZ Custom Reviews List",
       "settings": {
