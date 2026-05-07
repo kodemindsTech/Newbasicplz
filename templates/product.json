@@ -969,7 +969,7 @@
             "author_name": "{{ product.metafields.custom.name.value }}",
             "color": "{{ product.metafields.custom.reviewcolor.value }}",
             "size": "{{ product.metafields.custom.reviewsize.value }}",
-            "content": "<p>{{ product.metafields.custom.reviewcontent.value }}</p>",
+            "content": "<p>{{ product.metafields.custom.reviewcontent | metafield_tag }}</p>",
             "date": ""
           }
         },
@@ -978,10 +978,10 @@
           "settings": {
             "rating": 5,
             "rating_text": "",
-            "author_name": "Customer Name",
-            "color": "Black",
-            "size": "M",
-            "content": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>",
+            "author_name": "{{ product.metafields.custom.reviewname2.value }}",
+            "color": "{{ product.metafields.custom.reviewcolor2.value }}",
+            "size": "{{ product.metafields.custom.reviewsize2.value }}",
+            "content": "<p>{{ product.metafields.custom.reviewcontent2 | metafield_tag }}</p>",
             "date": ""
           }
         },
