@@ -80,6 +80,29 @@
     margin-top: 10px;
   }
 
+  .bpz-review-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .bpz-review-image {
+    margin-top: 15px;
+    max-width: 200px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bpz-review-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .bpz-review-date {
+    font-size: 12px;
+    color: #999;
+    margin-top: 8px;
+  }
+
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
@@ -136,16 +159,72 @@
       {%- endif -%}
 
       <div class="bpz-reviews-list">
+        {%- liquid
+          assign meta_reviews = product.metafields.custom[st.metaobject_list_key].value
+        -%}
+
+        {%- if meta_reviews != blank -%}
+          {%- for review in meta_reviews -%}
+            <div class="bpz-review-item">
+              <div class="bpz-review-header">
+                <div class="bpz-review-stars">
+                  {%- assign rating = review.rating | default: 5 | plus: 0 -%}
+                  {%- for i in (1..5) -%}
+                    {%- if i <= rating -%}
+                      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <span class="bpz-review-rating-num">{{ review.rating | default: '5.0' }}</span>
+                </div>
+                <div class="bpz-review-author">{{ review.name | default: review.author }}</div>
+              </div>
+
+              <div class="bpz-review-meta">
+                {%- if review.color != blank -%}
+                  <span class="bpz-review-meta-item">
+                    <span class="bpz-review-meta-label">Color Bought:</span> {{ review.color }}
+                  </span>
+                {%- endif -%}
+                {%- if review.size != blank -%}
+                  <span class="bpz-review-meta-item">
+                    <span class="bpz-review-meta-label">Size:</span> {{ review.size }}
+                  </span>
+                {%- endif -%}
+              </div>
+
+              <div class="bpz-review-content">
+                {{ review.content }}
+              </div>
+
+              {%- if review.image != blank -%}
+                <div class="bpz-review-image">
+                  <img src="{{ review.image | image_url: width: 400 }}" alt="Review image" loading="lazy">
+                </div>
+              {%- endif -%}
+
+              {%- if review.date != blank -%}
+                <div class="bpz-review-date">
+                  {{ review.date | date: "%B %d, %Y" }}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
         {%- for block in section.blocks -%}
+          {%- liquid
+            assign rating_val = block.settings.rating_text | default: block.settings.rating
+            assign rating_num = rating_val | plus: 0
+          -%}
           <div class="bpz-review-item" {{ block.shopify_attributes }}>
             <div class="bpz-review-header">
               <div class="bpz-review-stars">
                 {%- for i in (1..5) -%}
-                  {%- if i <= block.settings.rating -%}
+                  {%- if i <= rating_num -%}
                     <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   {%- endif -%}
                 {%- endfor -%}
-                <span class="bpz-review-rating-num">{{ block.settings.rating | append: '.0' | replace: '.0', '.8' }}</span> <!-- Mimicking the 4.8 look -->
+                <span class="bpz-review-rating-num">{% if block.settings.rating_text != blank %}{{ block.settings.rating_text }}{% else %}{{ block.settings.rating | append: '.0' }}{% endif %}</span>
               </div>
               <div class="bpz-review-author">{{ block.settings.author_name }}</div>
             </div>
@@ -166,6 +245,18 @@
             <div class="bpz-review-content">
               {{ block.settings.content }}
             </div>
+
+            {%- if block.settings.image != blank -%}
+              <div class="bpz-review-image">
+                <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.author_name }}" loading="lazy">
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.date != blank -%}
+              <div class="bpz-review-date">
+                {{ block.settings.date }}
+              </div>
+            {%- endif -%}
           </div>
         {%- endfor -%}
       </div>
@@ -188,6 +279,12 @@
       "type": "text",
       "id": "subheading",
       "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_list_key",
+      "label": "Product Metafield Key for Reviews List",
+      "info": "Enter the metafield key (e.g. 'reviews') if you want to pull reviews from a Product Metafield (List of Metaobjects)."
     },
     {
       "type": "select",
@@ -235,11 +332,17 @@
         {
           "type": "range",
           "id": "rating",
-          "label": "Rating",
+          "label": "Rating (Slider)",
           "min": 1,
           "max": 5,
           "step": 1,
           "default": 5
+        },
+        {
+          "type": "text",
+          "id": "rating_text",
+          "label": "Rating (Metafield/Text)",
+          "info": "Use this to connect a metafield or enter a decimal rating (e.g. 4.8). Overrides slider."
         },
         {
           "type": "text",
@@ -260,10 +363,21 @@
           "default": "M"
         },
         {
-          "type": "textarea",
+          "type": "richtext",
           "id": "content",
           "label": "Review Content",
-          "default": "Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this"
+          "default": "<p>Loved the fit and Fabric, this style is so comfortable and fabric feels like second skin. Looking forward to buy few more colors in this</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Review Image"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Review Date",
+          "placeholder": "May 12, 2024"
         }
       ]
     }
