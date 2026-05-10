@@ -20,14 +20,25 @@ class VariantRadiosProductSingle extends HTMLElement {
         this.updateMasterId();
         this.toggleAddButton(true, '', false);
         this.updateVariantStatuses();
+
         if (!this.currentVariant) {
-            this.toggleAddButton(true, '', true);
-            this.setUnavailable();
+            // Check if all fieldsets have an active selection
+            const fieldsets = [...this.querySelectorAll('fieldset.product-form__input')];
+            const allSelected = fieldsets.every(fs => fs.querySelector('.bls__option-swatch.active'));
+            if (!allSelected) {
+                // Not all options selected — prompt user to select size
+                this.toggleAddButton(true, window.variantStrings?.selectSize || 'Select Size', true);
+            } else {
+                // All options selected but combo doesn't exist
+                this.toggleAddButton(true, '', true);
+                this.setUnavailable();
+            }
         } else {
             this.updateVariantInput();
             this.renderProductInfo();
         }
     }
+
 
     updateMasterId() {
         this.currentVariant = this.getVariantData().find((variant) => {
