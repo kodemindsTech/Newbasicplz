@@ -335,6 +335,14 @@ Shopify.bind = function (fn, scope) {
       },
     });
 
+    // --- Quickview form safety init ---
+    // Ensure the hidden id input is enabled so FormData includes the variant ID
+    var qvForm = document.getElementById('product-form-product-quickview');
+    if (qvForm) {
+      var idInput = qvForm.querySelector('input[name="id"]');
+      if (idInput) idInput.removeAttribute('disabled');
+    }
+
     document
       .querySelectorAll(".bls__quickview-content .bls__option-swatch")
       .forEach((button) => {
