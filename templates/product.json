@@ -134,7 +134,7 @@
             "discount_size_desktop": 10,
             "discount_size_mobile": 10,
             "margin_top_desktop": 20,
-            "margin_bottom_desktop": 20,
+            "margin_bottom_desktop": 0,
             "margin_top_mobile": 15,
             "margin_bottom_mobile": 0,
             "text_align_desktop": "left",
@@ -146,7 +146,7 @@
           "settings": {
             "content": "<p>INCLUSIVE OF TAXES</p><p></p>",
             "text_color": "#111111",
-            "font_size_desktop": 16,
+            "font_size_desktop": 11,
             "font_size_mobile": 11,
             "text_align_mobile": "text-center"
           }
