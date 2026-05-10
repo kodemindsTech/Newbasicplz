@@ -1,10 +1,17 @@
 class VariantRadiosProductSingle extends HTMLElement {
     constructor() {
         super();
-        this.querySelectorAll('.bls__option-swatch').forEach(
-            (button) => button.addEventListener('click', this.onVariantChange.bind(this), false)
-        );
-        this.actionDropdownSwatches();
+    }
+    connectedCallback() {
+        if (!this.dataset.initialized) {
+            setTimeout(() => {
+                this.querySelectorAll('.bls__option-swatch').forEach(
+                    (button) => button.addEventListener('click', this.onVariantChange.bind(this), false)
+                );
+                this.actionDropdownSwatches();
+                this.dataset.initialized = "true";
+            }, 0);
+        }
     }
 
     onVariantChange(event) {

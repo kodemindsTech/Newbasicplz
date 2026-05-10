@@ -12,15 +12,24 @@ function fetchConfig(type = "json") {
 class QuickBuy extends HTMLElement {
   constructor() {
     super();
-    this.miniCart =
-      document.querySelector("cart-notification") ||
-      document.querySelector("cart-drawer");
-    this.buttonAddToCart = this.querySelector(".bls__js-addtocart");
-    this.buttonAddToCart.addEventListener(
-      "click",
-      this.actionAddToCart.bind(this)
-    );
-    this.productVariantId = this.dataset.productVariantId;
+  }
+  connectedCallback() {
+    if (!this.dataset.initialized) {
+      setTimeout(() => {
+        this.miniCart =
+          document.querySelector("cart-notification") ||
+          document.querySelector("cart-drawer");
+        this.buttonAddToCart = this.querySelector(".bls__js-addtocart");
+        if (this.buttonAddToCart) {
+          this.buttonAddToCart.addEventListener(
+            "click",
+            this.actionAddToCart.bind(this)
+          );
+        }
+        this.productVariantId = this.dataset.productVariantId;
+        this.dataset.initialized = "true";
+      }, 0);
+    }
   }
 
   updateMasterId(options, variantData) {
@@ -270,16 +279,26 @@ if (!customElements.get("product-form")) {
     class ProductForm extends HTMLElement {
       constructor() {
         super();
-        this.form = this.querySelector("form");
-        this.form.querySelector("[name=id]").disabled = false;
-        this.form.addEventListener("submit", this.onSubmitHandler.bind(this));
-        this.cart =
-          document.querySelector("cart-notification") ||
-          document.querySelector("cart-drawer");
-        this.submitButton = this.querySelector('[type="submit"]');
-        if (document.querySelector("cart-drawer"))
-          this.submitButton.setAttribute("aria-haspopup", "dialog");
-        this.hideErrors = this.dataset.hideErrors === "true";
+      }
+      connectedCallback() {
+        if (!this.dataset.initialized) {
+          setTimeout(() => {
+            this.form = this.querySelector("form");
+            if (this.form) {
+              const idInput = this.form.querySelector("[name=id]");
+              if (idInput) idInput.disabled = false;
+              this.form.addEventListener("submit", this.onSubmitHandler.bind(this));
+            }
+            this.cart =
+              document.querySelector("cart-notification") ||
+              document.querySelector("cart-drawer");
+            this.submitButton = this.querySelector('[type="submit"]');
+            if (document.querySelector("cart-drawer") && this.submitButton)
+              this.submitButton.setAttribute("aria-haspopup", "dialog");
+            this.hideErrors = this.dataset.hideErrors === "true";
+            this.dataset.initialized = "true";
+          }, 0);
+        }
       }
 
       onSubmitHandler(evt) {
@@ -509,11 +528,18 @@ if (!customElements.get("product-form")) {
 class QuantityInput extends HTMLElement {
   constructor() {
     super();
-    this.input = this.querySelector("input");
-    this.changeEvent = new Event("change", { bubbles: true });
-    this.querySelectorAll("button").forEach((button) =>
-      button.addEventListener("click", this.onButtonClick.bind(this))
-    );
+  }
+  connectedCallback() {
+    if (!this.dataset.initialized) {
+      setTimeout(() => {
+        this.input = this.querySelector("input");
+        this.changeEvent = new Event("change", { bubbles: true });
+        this.querySelectorAll("button").forEach((button) =>
+          button.addEventListener("click", this.onButtonClick.bind(this))
+        );
+        this.dataset.initialized = "true";
+      }, 0);
+    }
   }
 
   onButtonClick(event) {
@@ -1827,10 +1853,17 @@ if (!customElements.get("product-form-quick-edit")) {
 class VariantRadiosQuickview extends HTMLElement {
   constructor() {
     super();
-    this.querySelectorAll(".bls__option-swatch").forEach((button) =>
-      button.addEventListener("click", this.onVariantChange.bind(this), false)
-    );
-    this.actionDropdownSwatches();
+  }
+  connectedCallback() {
+    if (!this.dataset.initialized) {
+      setTimeout(() => {
+        this.querySelectorAll(".bls__option-swatch").forEach((button) =>
+          button.addEventListener("click", this.onVariantChange.bind(this), false)
+        );
+        this.actionDropdownSwatches();
+        this.dataset.initialized = "true";
+      }, 0);
+    }
   }
 
   onVariantChange(event) {
