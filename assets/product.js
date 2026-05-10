@@ -2017,10 +2017,10 @@ class VariantRadiosQuickview extends HTMLElement {
     }
 
     const bls__price = quickview.querySelector(".bls__price");
+    if (!bls__price) return;
     bls__price.classList.remove("price--sold-out", "price--on-sale");
-    bls__price
-      .querySelector(".price__regular .price")
-      .classList.remove("special-price");
+    const regularPriceEl = bls__price.querySelector(".price__regular.price") || bls__price.querySelector(".price__regular .price");
+    if (regularPriceEl) regularPriceEl.classList.remove("special-price");
     if (compare_at_price && compare_at_price > price) {
       const compare_format = Shopify.formatMoney(
         compare_at_price,
@@ -2040,9 +2040,8 @@ class VariantRadiosQuickview extends HTMLElement {
         bls__price.querySelector(".compare-price").innerHTML = compare_format;
       }
       bls__price.classList.add("price--on-sale");
-      bls__price
-        .querySelector(".price__regular .price")
-        .classList.add("special-price");
+      const salePriceEl = bls__price.querySelector(".price__regular.price") || bls__price.querySelector(".price__regular .price");
+      if (salePriceEl) salePriceEl.classList.add("special-price");
     } else if (!this.currentVariant.available) {
       bls__price.classList.add("price--sold-out");
     }
