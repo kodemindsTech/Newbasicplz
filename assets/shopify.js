@@ -342,36 +342,34 @@ Shopify.bind = function (fn, scope) {
           "click",
           (e) => {
             const target = e.currentTarget;
-            setTimeout(() => {
-              var options = Array.from(
-                target
-                  .closest("#variant-radios")
-                  .querySelectorAll(".bls__option-swatch.active"),
-                (select) => select.getAttribute("data-value")
-              );
-              var variantData = JSON.parse(
-                target
-                  .closest("#variant-radios")
-                  .querySelector('[type="application/json"]').textContent
-              );
-              var currentVariant = variantData.find((variant) => {
-                return !variant.options
-                  .map((option, index) => {
-                    return options[index] === option;
-                  })
-                  .includes(false);
-              });
-              if (!currentVariant) return;
-              var qvMedia = currentVariant.featured_media || currentVariant.featured_image;
-              if (!qvMedia) return;
-              var featured_media_id = qvMedia.id;
-              var qvMediaEl = target
-                .closest(".bls__product-quickview")
-                .querySelector(`[data-media-id="${featured_media_id}"]`);
-              if (!qvMediaEl) return;
-              var position = qvMediaEl.getAttribute("data-position");
-              swiper_qickview.slideTo(parseInt(position), 1000);
-            }, 50);
+            var options = Array.from(
+              target
+                .closest("#variant-radios")
+                .querySelectorAll(".bls__option-swatch.active"),
+              (select) => select.getAttribute("data-value")
+            );
+            var variantData = JSON.parse(
+              target
+                .closest("#variant-radios")
+                .querySelector('[type="application/json"]').textContent
+            );
+            var currentVariant = variantData.find((variant) => {
+              return !variant.options
+                .map((option, index) => {
+                  return options[index] === option;
+                })
+                .includes(false);
+            });
+            if (!currentVariant) return;
+            var qvMedia = currentVariant.featured_media || currentVariant.featured_image;
+            if (!qvMedia) return;
+            var featured_media_id = qvMedia.id;
+            var qvMediaEl = target
+              .closest(".bls__product-quickview")
+              .querySelector(`[data-media-id="${featured_media_id}"]`);
+            if (!qvMediaEl) return;
+            var position = qvMediaEl.getAttribute("data-position");
+            swiper_qickview.slideTo(position, 1000);
           },
           false
         );

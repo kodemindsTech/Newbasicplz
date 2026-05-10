@@ -12,24 +12,15 @@ function fetchConfig(type = "json") {
 class QuickBuy extends HTMLElement {
   constructor() {
     super();
-  }
-  connectedCallback() {
-    if (!this.dataset.initialized) {
-      setTimeout(() => {
-        this.miniCart =
-          document.querySelector("cart-notification") ||
-          document.querySelector("cart-drawer");
-        this.buttonAddToCart = this.querySelector(".bls__js-addtocart");
-        if (this.buttonAddToCart) {
-          this.buttonAddToCart.addEventListener(
-            "click",
-            this.actionAddToCart.bind(this)
-          );
-        }
-        this.productVariantId = this.dataset.productVariantId;
-        this.dataset.initialized = "true";
-      }, 0);
-    }
+    this.miniCart =
+      document.querySelector("cart-notification") ||
+      document.querySelector("cart-drawer");
+    this.buttonAddToCart = this.querySelector(".bls__js-addtocart");
+    this.buttonAddToCart.addEventListener(
+      "click",
+      this.actionAddToCart.bind(this)
+    );
+    this.productVariantId = this.dataset.productVariantId;
   }
 
   updateMasterId(options, variantData) {
@@ -279,26 +270,16 @@ if (!customElements.get("product-form")) {
     class ProductForm extends HTMLElement {
       constructor() {
         super();
-      }
-      connectedCallback() {
-        if (!this.dataset.initialized) {
-          setTimeout(() => {
-            this.form = this.querySelector("form");
-            if (this.form) {
-              const idInput = this.form.querySelector("[name=id]");
-              if (idInput) idInput.disabled = false;
-              this.form.addEventListener("submit", this.onSubmitHandler.bind(this));
-            }
-            this.cart =
-              document.querySelector("cart-notification") ||
-              document.querySelector("cart-drawer");
-            this.submitButton = this.querySelector('[type="submit"]');
-            if (document.querySelector("cart-drawer") && this.submitButton)
-              this.submitButton.setAttribute("aria-haspopup", "dialog");
-            this.hideErrors = this.dataset.hideErrors === "true";
-            this.dataset.initialized = "true";
-          }, 0);
-        }
+        this.form = this.querySelector("form");
+        this.form.querySelector("[name=id]").disabled = false;
+        this.form.addEventListener("submit", this.onSubmitHandler.bind(this));
+        this.cart =
+          document.querySelector("cart-notification") ||
+          document.querySelector("cart-drawer");
+        this.submitButton = this.querySelector('[type="submit"]');
+        if (document.querySelector("cart-drawer"))
+          this.submitButton.setAttribute("aria-haspopup", "dialog");
+        this.hideErrors = this.dataset.hideErrors === "true";
       }
 
       onSubmitHandler(evt) {
@@ -528,18 +509,11 @@ if (!customElements.get("product-form")) {
 class QuantityInput extends HTMLElement {
   constructor() {
     super();
-  }
-  connectedCallback() {
-    if (!this.dataset.initialized) {
-      setTimeout(() => {
-        this.input = this.querySelector("input");
-        this.changeEvent = new Event("change", { bubbles: true });
-        this.querySelectorAll("button").forEach((button) =>
-          button.addEventListener("click", this.onButtonClick.bind(this))
-        );
-        this.dataset.initialized = "true";
-      }, 0);
-    }
+    this.input = this.querySelector("input");
+    this.changeEvent = new Event("change", { bubbles: true });
+    this.querySelectorAll("button").forEach((button) =>
+      button.addEventListener("click", this.onButtonClick.bind(this))
+    );
   }
 
   onButtonClick(event) {
@@ -1853,17 +1827,10 @@ if (!customElements.get("product-form-quick-edit")) {
 class VariantRadiosQuickview extends HTMLElement {
   constructor() {
     super();
-  }
-  connectedCallback() {
-    if (!this.dataset.initialized) {
-      setTimeout(() => {
-        this.querySelectorAll(".bls__option-swatch").forEach((button) =>
-          button.addEventListener("click", this.onVariantChange.bind(this), false)
-        );
-        this.actionDropdownSwatches();
-        this.dataset.initialized = "true";
-      }, 0);
-    }
+    this.querySelectorAll(".bls__option-swatch").forEach((button) =>
+      button.addEventListener("click", this.onVariantChange.bind(this), false)
+    );
+    this.actionDropdownSwatches();
   }
 
   onVariantChange(event) {
@@ -1912,6 +1879,7 @@ class VariantRadiosQuickview extends HTMLElement {
     productForms.forEach((productForm) => {
       const input = productForm.querySelector('input[name="id"]');
       if (input) {
+        input.disabled = false; // ensure disabled attr is removed so variant id is submitted
         input.value = this.currentVariant.id;
         input.dispatchEvent(new Event("change", { bubbles: true }));
       }
@@ -2098,13 +2066,13 @@ class VariantRadiosQuickview extends HTMLElement {
 
     if (!addButton) return;
     if (disable) {
-      buttonPayment.style.display = "none";
+      if (buttonPayment) buttonPayment.style.display = "none"; // null-guard fix
       addButton.setAttribute("disabled", "disabled");
     } else {
-      buttonPayment.style.display = "block";
+      if (buttonPayment) buttonPayment.style.display = "block"; // null-guard fix
       addButton.removeAttribute("disabled");
     }
-    if (text) addButtonText.textContent = text;
+    if (text && addButtonText) addButtonText.textContent = text;
 
     if (!modifyClass) return;
   }
