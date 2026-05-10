@@ -1556,7 +1556,8 @@ class VariantSelectsQuickEdit extends HTMLElement {
     const form = document.getElementById(
       `product-form-quick-edit-${this.dataset.section}`
     );
-    form.querySelector(".price__regular .price").innerHTML = price_format;
+    const formPriceEl = form.querySelector(".price__regular.price") || form.querySelector(".price__regular .price");
+    if (formPriceEl) formPriceEl.innerHTML = price_format;
     const bls__price = form.querySelector(".bls__price");
     if (!bls__price) return;
     bls__price.classList.remove("price--sold-out", "price--on-sale");
