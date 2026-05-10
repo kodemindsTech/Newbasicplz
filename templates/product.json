@@ -98,6 +98,7 @@
         },
         "custom_reviews_summary_YfVtwh": {
           "type": "custom_reviews_summary",
+          "disabled": true,
           "settings": {
             "rating_metafield": "custom.rating",
             "count_metafield": "custom.reviews_count",
