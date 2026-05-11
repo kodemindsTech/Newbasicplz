@@ -24,18 +24,17 @@
 }
 .bpz-trust-badges__grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 30px;
+  gap: 15px;
 }
 .bpz-trust-badge-item {
   flex: 1;
-  min-width: 250px;
-  max-width: 400px;
+  min-width: 0; /* Allow shrinking */
   text-align: center;
 }
 .bpz-trust-badge-inner {
-  padding: 20px;
+  padding: 15px 10px;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 8px;
   height: 100%;
@@ -45,61 +44,44 @@
   transition: transform 0.3s ease;
 }
 .bpz-trust-badge-inner:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
   background: rgba(255, 255, 255, 0.07);
 }
 .bpz-trust-badge-heading {
   margin: 0;
-  font-size: 28px;
+  font-size: {{ st.heading_size }}px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: inherit;
 }
 .bpz-trust-badge-subheading {
-  margin: 10px 0 0;
-  font-size: 13px;
+  margin: 5px 0 0;
+  font-size: {{ st.subheading_size }}px;
   font-weight: 500;
   opacity: 0.7;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: inherit;
-}
-
-@media (max-width: 991px) {
-  .bpz-trust-badges__grid {
-    gap: 20px;
-  }
-  .bpz-trust-badge-item {
-    min-width: 200px;
-  }
-  .bpz-trust-badge-heading {
-    font-size: 24px;
-  }
+  word-break: break-word;
 }
 
 @media (max-width: 767px) {
   .section-{{ section.id }}-padding {
-    padding-top: {{ st.padding_top | times: 0.75 | round }}px;
-    padding-bottom: {{ st.padding_bottom | times: 0.75 | round }}px;
+    padding-top: {{ st.padding_top_mb }}px;
+    padding-bottom: {{ st.padding_bottom_mb }}px;
   }
   .bpz-trust-badges__grid {
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-  }
-  .bpz-trust-badge-item {
-    width: 100%;
-    max-width: 100%;
+    gap: 8px; /* Tighter gap for mobile */
   }
   .bpz-trust-badge-inner {
-    padding: 15px;
+    padding: 12px 5px;
   }
   .bpz-trust-badge-heading {
-    font-size: 22px;
+    font-size: {{ st.heading_size_mb }}px;
   }
   .bpz-trust-badge-subheading {
-    font-size: 12px;
+    font-size: {{ st.subheading_size_mb }}px;
   }
 }
 </style>
@@ -121,11 +103,35 @@
       "default": "#ffffff"
     },
     {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Subheading Font Size",
+      "default": 13
+    },
+    {
       "type": "range",
       "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 1,
       "unit": "px",
       "label": "Padding Top",
       "default": 40
@@ -135,10 +141,54 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 4,
+      "step": 1,
       "unit": "px",
       "label": "Padding Bottom",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mb",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size (Mobile)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mb",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subheading Font Size (Mobile)",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 20
     }
   ],
   "blocks": [
