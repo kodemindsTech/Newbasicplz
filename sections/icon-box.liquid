@@ -72,8 +72,21 @@
   --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --bls-gutter-x:
   {{ column_gap }}px;
 {%- endcapture -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --icon-width: {{ st.icon_width }}px;
+    --ib-heading-font-size: {{ st.ib_h_font_size }}px;
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      --icon-width: {{ st.icon_width_mb }}px;
+      --ib-heading-font-size: {{ st.ib_h_font_size_mb }}px;
+    }
+  }
+</style>
 <section
   class="color-{{ color_scheme }} gradient bls__section {{ spt_tablet }}{{ spb_tablet }}{{ spt_mobile }}{{ spb_mobile }} bls__shipping{{ reset_spacing }}"
+  id="shopify-section-{{ section.id }}"
   style="{{ style | strip | strip_newlines }}"
 >
   <div class="{{ container }} section-full">
