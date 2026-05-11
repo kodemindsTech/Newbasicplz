@@ -90,7 +90,7 @@
       </div>
     {%- endif -%}
     <div
-      class="row row-cols-lg-{{ custom_column }}{{ column_gap_tablet }}{{ column_gap_mobile }} {% if carousel_mobile %}d-none d-md-flex{% endif %} text-center"
+      class="row row-cols-lg-{{ custom_column }} row-cols-{{ st.column_mobile }}{{ column_gap_tablet }}{{ column_gap_mobile }} {% if carousel_mobile %}d-none d-md-flex{% endif %} text-center"
       style="--bs-gutter-x: {{ column_gap }}px;"
     >
       {%- for block in blocks -%}
@@ -289,6 +289,16 @@
       "max": 4,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "select",
+      "id": "column_mobile",
+      "label": "Columns (Mobile)",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ]
     },
     {
       "type": "range",

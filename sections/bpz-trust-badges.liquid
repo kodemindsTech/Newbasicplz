@@ -50,7 +50,7 @@
 .bpz-trust-badge-heading {
   margin: 0;
   font-size: {{ st.heading_size }}px;
-  font-weight: 700;
+  font-weight: {{ st.heading_weight }};
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: inherit;
@@ -58,7 +58,7 @@
 .bpz-trust-badge-subheading {
   margin: 5px 0 0;
   font-size: {{ st.subheading_size }}px;
-  font-weight: 500;
+  font-weight: {{ st.subheading_weight }};
   opacity: 0.7;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -79,9 +79,11 @@
   }
   .bpz-trust-badge-heading {
     font-size: {{ st.heading_size_mb }}px;
+    font-weight: {{ st.heading_weight_mb }};
   }
   .bpz-trust-badge-subheading {
     font-size: {{ st.subheading_size_mb }}px;
+    font-weight: {{ st.subheading_weight_mb }};
   }
 }
 </style>
@@ -117,6 +119,19 @@
       "default": 28
     },
     {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "default": "700",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ]
+    },
+    {
       "type": "range",
       "id": "subheading_size",
       "min": 8,
@@ -125,6 +140,18 @@
       "unit": "px",
       "label": "Subheading Font Size",
       "default": 13
+    },
+    {
+      "type": "select",
+      "id": "subheading_weight",
+      "label": "Subheading Font Weight",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
     },
     {
       "type": "range",
@@ -161,6 +188,18 @@
       "default": 16
     },
     {
+      "type": "select",
+      "id": "heading_weight_mb",
+      "label": "Heading Font Weight (Mobile)",
+      "default": "700",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
       "type": "range",
       "id": "subheading_size_mb",
       "min": 8,
@@ -169,6 +208,18 @@
       "unit": "px",
       "label": "Subheading Font Size (Mobile)",
       "default": 9
+    },
+    {
+      "type": "select",
+      "id": "subheading_weight_mb",
+      "label": "Subheading Font Weight (Mobile)",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
     },
     {
       "type": "range",
