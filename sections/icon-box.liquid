@@ -73,20 +73,19 @@
   {{ column_gap }}px;
 {%- endcapture -%}
 <style>
-  #shopify-section-{{ section.id }} {
+  .bls__section-{{ section.id }} {
     --icon-width: {{ st.icon_width }}px;
     --ib-heading-font-size: {{ st.ib_h_font_size }}px;
   }
   @media (max-width: 767px) {
-    #shopify-section-{{ section.id }} {
+    .bls__section-{{ section.id }} {
       --icon-width: {{ st.icon_width_mb }}px;
       --ib-heading-font-size: {{ st.ib_h_font_size_mb }}px;
     }
   }
 </style>
 <section
-  class="color-{{ color_scheme }} gradient bls__section {{ spt_tablet }}{{ spb_tablet }}{{ spt_mobile }}{{ spb_mobile }} bls__shipping{{ reset_spacing }}"
-  id="shopify-section-{{ section.id }}"
+  class="color-{{ color_scheme }} gradient bls__section {{ spt_tablet }}{{ spb_tablet }}{{ spt_mobile }}{{ spb_mobile }} bls__shipping{{ reset_spacing }} bls__section-{{ section.id }}"
   style="{{ style | strip | strip_newlines }}"
 >
   <div class="{{ container }} section-full">
@@ -117,7 +116,7 @@
           <div class="bls__section_shipping-inner  {% if st.img_position == 'position-right' or st.img_position == 'position-left' %}d-inline-flex align-items-center h-full{% else %}d-flex{% endif %} {{ img_position }} {{ view_position }} {{ content_text_alignment }} {{ img_view }} {% if img_view == 'border' %}p-30{% endif %}">
             <div
               class="bls__section_shipping-image bls_img-ratio"
-              style="--icon-width: var(--icon-width);--icon-spacing: {{ icon_spacing }}px;"
+              style="--icon-spacing: {{ icon_spacing }}px;"
             >
               {%- if block.settings.icon_type == 'image' -%}
                 {%- if block.settings.icon != blank -%}
@@ -134,7 +133,7 @@
               {%- endif -%}
             </div>
             <div class="bls__section_shipping-content flex-1 {{ content_text_alignment }}">
-              <h3 style="--ib-heading-font-size: var(--ib-heading-font-size);--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
+              <h3 style="--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
                 {{ block.settings.heading }}
               </h3>
               <div
@@ -175,7 +174,7 @@
               <div class="bls__section_shipping-inner d-inline-flex  {{ img_position }} {{ view_position }} {{ content_text_alignment }} {{ img_view }} {% if img_view == 'border' %}p-30{%- endif -%}">
                 <div
                   class="bls__section_shipping-image bls_img-ratio"
-                  style="--icon-width: var(--icon-width);--icon-spacing: {{ icon_spacing }}px;"
+                  style="--icon-spacing: {{ icon_spacing }}px;"
                 >
                   {%- if block.settings.icon_type == 'image' -%}
                     {%- if block.settings.icon != blank -%}
@@ -192,7 +191,7 @@
                   {%- endif -%}
                 </div>
                 <div class="bls__section_shipping-content flex-1 {{ content_text_alignment }}">
-                  <h3 style="--ib-heading-font-size: var(--ib-heading-font-size);--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
+                  <h3 style="--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
                     {{ block.settings.heading }}
                   </h3>
                   <div
