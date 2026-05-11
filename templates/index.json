@@ -61,6 +61,7 @@
         },
         "slider_item_LmqchK": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/1_3.png",
             "image_mobile": "shopify://shop_images/Banner_1_Mobile_size.png",
@@ -84,6 +85,7 @@
         },
         "slider_item_DMPNta": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_Desktop_size_1.png",
             "image_mobile": "shopify://shop_images/Banner_Mobile_size.png",
@@ -148,6 +150,44 @@
       "settings": {
         "spacing_desktop": 30,
         "spacing_moible": 30
+      }
+    },
+    "bpz_trust_badges_Epd3KY": {
+      "type": "bpz-trust-badges",
+      "blocks": {
+        "badge_QQn8Dy": {
+          "type": "badge",
+          "settings": {
+            "heading": "10,000+",
+            "subheading": "Women trust Basicplz"
+          }
+        },
+        "badge_pC3ncN": {
+          "type": "badge",
+          "settings": {
+            "heading": "★ 4.8",
+            "subheading": "Average rating"
+          }
+        },
+        "badge_t9bf76": {
+          "type": "badge",
+          "settings": {
+            "heading": "4 Platforms",
+            "subheading": "Myntra · Nykaa · Ajio · Amazon"
+          }
+        }
+      },
+      "block_order": [
+        "badge_QQn8Dy",
+        "badge_pC3ncN",
+        "badge_t9bf76"
+      ],
+      "name": "BPZ Trust Badges",
+      "settings": {
+        "bg_color": "#000000",
+        "text_color": "#ffffff",
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "collection_list_qrTzwR": {
@@ -1741,6 +1781,7 @@
   "order": [
     "slideshow_XYYdkn",
     "spacing_7G3TUN",
+    "bpz_trust_badges_Epd3KY",
     "collection_list_qrTzwR",
     "products_carousel_NyQg33",
     "cava_centered_slider_MXkNrx",
