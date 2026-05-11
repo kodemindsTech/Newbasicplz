@@ -117,7 +117,7 @@
           <div class="bls__section_shipping-inner  {% if st.img_position == 'position-right' or st.img_position == 'position-left' %}d-inline-flex align-items-center h-full{% else %}d-flex{% endif %} {{ img_position }} {{ view_position }} {{ content_text_alignment }} {{ img_view }} {% if img_view == 'border' %}p-30{% endif %}">
             <div
               class="bls__section_shipping-image bls_img-ratio"
-              style="--icon-width: {{ icon_width }}px;--icon-spacing: {{ icon_spacing }}px;"
+              style="--icon-width: var(--icon-width);--icon-spacing: {{ icon_spacing }}px;"
             >
               {%- if block.settings.icon_type == 'image' -%}
                 {%- if block.settings.icon != blank -%}
@@ -134,7 +134,7 @@
               {%- endif -%}
             </div>
             <div class="bls__section_shipping-content flex-1 {{ content_text_alignment }}">
-              <h3 style="--ib-heading-font-size: {{ ib_h_font_size }}px;--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
+              <h3 style="--ib-heading-font-size: var(--ib-heading-font-size);--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
                 {{ block.settings.heading }}
               </h3>
               <div
@@ -175,7 +175,7 @@
               <div class="bls__section_shipping-inner d-inline-flex  {{ img_position }} {{ view_position }} {{ content_text_alignment }} {{ img_view }} {% if img_view == 'border' %}p-30{%- endif -%}">
                 <div
                   class="bls__section_shipping-image bls_img-ratio"
-                  style="--icon-width: {{ icon_width }}px;--icon-spacing: {{ icon_spacing }}px;"
+                  style="--icon-width: var(--icon-width);--icon-spacing: {{ icon_spacing }}px;"
                 >
                   {%- if block.settings.icon_type == 'image' -%}
                     {%- if block.settings.icon != blank -%}
@@ -192,7 +192,7 @@
                   {%- endif -%}
                 </div>
                 <div class="bls__section_shipping-content flex-1 {{ content_text_alignment }}">
-                  <h3 style="--ib-heading-font-size: {{ ib_h_font_size }}px;--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
+                  <h3 style="--ib-heading-font-size: var(--ib-heading-font-size);--ib-spacing: {{ ib_spacing }}px;{% if st.ib_h_font_weight != 'default' %}--ib-heading-font-weight: {{ ib_h_font_weight }};{% endif %}">
                     {{ block.settings.heading }}
                   </h3>
                   <div
