@@ -1,0 +1,223 @@
+{%- liquid
+  assign st = section.settings
+  assign blocks = section.blocks
+-%}
+
+<div class="bpz-announcement-bar" 
+     id="bpz-announcement-{{ section.id }}"
+     style="--bg-color: {{ st.bg_color }}; --text-color: {{ st.text_color }}; --font-size: {{ st.font_size }}px; --font-weight: {{ st.font_weight }};">
+  <div class="bpz-announcement-container container">
+    {%- for block in blocks -%}
+      <div class="bpz-announcement-item {% if forloop.first %}active{% endif %}" 
+           data-index="{{ forloop.index0 }}"
+           {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="bpz-announcement-link">
+        {%- endif -%}
+        <span class="bpz-announcement-text">{{ block.settings.text }}</span>
+        {%- if block.settings.link != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+.bpz-announcement-bar {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: 1.2;
+  text-align: center;
+  padding: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.bpz-announcement-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bpz-announcement-item {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  pointer-events: none;
+  width: 100%;
+}
+
+.bpz-announcement-item.active {
+  position: relative;
+  top: unset;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bpz-announcement-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bpz-announcement-text {
+  display: inline-block;
+  padding: 0 15px;
+}
+
+@media (max-width: 767px) {
+  .bpz-announcement-bar {
+    font-size: calc(var(--font-size) - 1px);
+    padding: 8px 0;
+  }
+}
+</style>
+
+<script>
+(function() {
+  const initAnnouncement = () => {
+    const section = document.querySelector('#bpz-announcement-{{ section.id }}');
+    if (!section) return;
+    
+    const items = section.querySelectorAll('.bpz-announcement-item');
+    if (items.length <= 1) return;
+
+    let currentIndex = 0;
+    const intervalTime = {{ st.interval | times: 1000 }};
+
+    const rotate = () => {
+      items[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % items.length;
+      items[currentIndex].classList.add('active');
+    };
+
+    let interval = setInterval(rotate, intervalTime);
+
+    // Pause on hover
+    section.addEventListener('mouseenter', () => clearInterval(interval));
+    section.addEventListener('mouseleave', () => {
+       clearInterval(interval);
+       interval = setInterval(rotate, intervalTime);
+    });
+  };
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initAnnouncement();
+  } else {
+    document.addEventListener('DOMContentLoaded', initAnnouncement);
+  }
+  
+  if (Shopify.designMode) {
+    document.addEventListener('shopify:section:load', (event) => {
+      if (event.target.id.includes('{{ section.id }}')) {
+        initAnnouncement();
+      }
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "BPZ Custom Announcement",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "default": "600",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Rotation Interval",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Announce something here"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BPZ Custom Announcement",
+      "blocks": [
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "GET RS.50/- EXTRA DISCOUNT ON PREPAID ORDER & SIGNUP"
+          }
+        },
+        {
+          "type": "announcement",
+          "settings": {
+            "text": "EASY RETURN & EXCHANGE WITHIN 15 DAYS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
