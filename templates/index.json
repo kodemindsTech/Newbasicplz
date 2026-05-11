@@ -166,7 +166,7 @@
           "type": "badge",
           "settings": {
             "heading": "★ 4.8",
-            "subheading": "Average rating"
+            "subheading": "Average <br>rating"
           }
         },
         "badge_6e6yz6": {
@@ -186,8 +186,14 @@
       "settings": {
         "bg_color": "#000000",
         "text_color": "#ffffff",
+        "heading_size": 28,
+        "subheading_size": 13,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "heading_size_mb": 16,
+        "subheading_size_mb": 9,
+        "padding_top_mb": 20,
+        "padding_bottom_mb": 20
       }
     },
     "collection_list_qrTzwR": {
