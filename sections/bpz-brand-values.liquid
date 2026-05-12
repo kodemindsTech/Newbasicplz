@@ -177,6 +177,37 @@
     height: 100% !important;
     object-fit: cover !important;
     display: block !important;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  }
+
+  .bpz-values-featured-image:hover img {
+    transform: scale(1.05) !important;
+  }
+
+  /* 3-Image Layout Styles */
+  .bpz-values-featured-image-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .bpz-values-featured-image-wrapper.has-multiple-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.4fr 1fr;
+  }
+
+  .bpz-values-secondary-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .secondary-image {
+    min-height: 250px !important;
+    border-radius: 30px !important;
+    overflow: hidden !important;
   }
 
   .bpz-image-overlay {
@@ -193,13 +224,14 @@
 
   .bpz-image-overlay .overlay-text {
     color: #fff !important;
-    font-size: 22px !important; /* Slightly smaller for absolute safety */
+    font-size: clamp(18px, 2.5vw, 24px) !important; 
     font-weight: 800 !important;
     line-height: 1.1 !important;
     text-transform: uppercase !important;
     max-width: 320px !important;
     margin: 0 !important;
     text-align: left !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2) !important;
   }
 
   /* Mobile Responsive */
@@ -213,6 +245,17 @@
     .bpz-values-featured-image {
       min-height: 400px;
       order: -1;
+    }
+    .bpz-values-featured-image-wrapper.has-multiple-images {
+      grid-template-rows: auto auto;
+      order: -1;
+    }
+    .bpz-values-secondary-images {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .secondary-image {
+        min-height: 180px !important;
     }
     .bpz-cards-row {
       grid-template-columns: 1fr;
@@ -264,16 +307,33 @@
       </div>
 
       {% comment %} Right Featured Image Column {% endcomment %}
-      <div class="bpz-values-featured-image">
-        {%- if st.featured_image != blank -%}
-          {{ st.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
-        {%- else -%}
-          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
-        {%- endif -%}
-        
-        <div class="bpz-image-overlay">
-          <h2 class="overlay-text">{{ st.overlay_text }}</h2>
+      <div class="bpz-values-featured-image-wrapper {% if st.featured_image_2 != blank or st.featured_image_3 != blank %}has-multiple-images{% endif %}">
+        <div class="bpz-values-featured-image">
+          {%- if st.featured_image != blank -%}
+            {{ st.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          
+          <div class="bpz-image-overlay">
+            <h2 class="overlay-text">{{ st.overlay_text }}</h2>
+          </div>
         </div>
+
+        {%- if st.featured_image_2 != blank or st.featured_image_3 != blank -%}
+          <div class="bpz-values-secondary-images">
+            {%- if st.featured_image_2 != blank -%}
+              <div class="bpz-values-featured-image secondary-image">
+                {{ st.featured_image_2 | image_url: width: 800 | image_tag: loading: 'lazy' }}
+              </div>
+            {%- endif -%}
+            {%- if st.featured_image_3 != blank -%}
+              <div class="bpz-values-featured-image secondary-image">
+                {{ st.featured_image_3 | image_url: width: 800 | image_tag: loading: 'lazy' }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
       </div>
 
     </div>
@@ -328,7 +388,17 @@
     {
       "type": "image_picker",
       "id": "featured_image",
-      "label": "Featured Image"
+      "label": "Featured Image (Main)"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image_2",
+      "label": "Featured Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image_3",
+      "label": "Featured Image 3"
     },
     {
       "type": "textarea",

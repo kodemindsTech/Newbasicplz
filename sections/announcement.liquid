@@ -53,15 +53,6 @@
                         {%- if blo_settings.text != blank -%}
                           <div {{ block.shopify_attributes }} class="swiper-slide">
                             <div class="d-flex flex-wrap align-items-center announcement-bar-content justify-content-center text-center py-10 px-15 {% if bar_uppercase %}uppercase{% endif %}">
-                              {%- if blo_settings.image_1 != blank -%}
-                                <img src="{{ blo_settings.image_1 | image_url: width: 80 }}" alt="{{ blo_settings.image_1.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                              {%- endif -%}
-                              {%- if blo_settings.image_2 != blank -%}
-                                <img src="{{ blo_settings.image_2 | image_url: width: 80 }}" alt="{{ blo_settings.image_2.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                              {%- endif -%}
-                              {%- if blo_settings.image_3 != blank -%}
-                                <img src="{{ blo_settings.image_3 | image_url: width: 80 }}" alt="{{ blo_settings.image_3.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                              {%- endif -%}
                               {{ blo_settings.text }}
                               {% if blo_settings.countdown_deadline != blank %}
                                 <div
@@ -124,15 +115,6 @@
                         {{ block.shopify_attributes }}
                         class="d-flex flex-wrap align-items-center announcement-bar-content justify-content-center text-center py-10 {% if bar_uppercase %}uppercase{% endif %}"
                       >
-                        {%- if blo_settings.image_1 != blank -%}
-                          <img src="{{ blo_settings.image_1 | image_url: width: 80 }}" alt="{{ blo_settings.image_1.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                        {%- endif -%}
-                        {%- if blo_settings.image_2 != blank -%}
-                          <img src="{{ blo_settings.image_2 | image_url: width: 80 }}" alt="{{ blo_settings.image_2.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                        {%- endif -%}
-                        {%- if blo_settings.image_3 != blank -%}
-                          <img src="{{ blo_settings.image_3 | image_url: width: 80 }}" alt="{{ blo_settings.image_3.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                        {%- endif -%}
                         {{ blo_settings.text }}
                         <span class="scroll-line {% if  spacing_icon == 'icon_circle' %} d-flex align-items-center {% endif %}">
                           {% if spacing_icon == 'icon_line' %}
@@ -194,15 +176,6 @@
                   {{ block.shopify_attributes }}
                   class="d-flex flex-wrap align-items-center justify-content-center announcement-bar-content text-center py-10 px-15  {% if bar_uppercase %}uppercase{% endif %}"
                 >
-                  {%- if blo_settings.image_1 != blank -%}
-                    <img src="{{ blo_settings.image_1 | image_url: width: 80 }}" alt="{{ blo_settings.image_1.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                  {%- endif -%}
-                  {%- if blo_settings.image_2 != blank -%}
-                    <img src="{{ blo_settings.image_2 | image_url: width: 80 }}" alt="{{ blo_settings.image_2.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                  {%- endif -%}
-                  {%- if blo_settings.image_3 != blank -%}
-                    <img src="{{ blo_settings.image_3 | image_url: width: 80 }}" alt="{{ blo_settings.image_3.alt | escape }}" class="announcement-img" loading="lazy" width="80" height="auto">
-                  {%- endif -%}
                   {{ blo_settings.text }}
                   {% if blo_settings.countdown_deadline != blank %}
                     <div
@@ -429,21 +402,6 @@
           "id": "text",
           "default": "<p>Welcome to our store</p>",
           "label": "t:sections.announment-bar.blocks.Announcement.settings.text.label"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_1",
-          "label": "Image 1"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_2",
-          "label": "Image 2"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_3",
-          "label": "Image 3"
         },
         {
           "type": "text",
