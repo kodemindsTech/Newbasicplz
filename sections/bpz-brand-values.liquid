@@ -14,17 +14,17 @@
     width: 100%;
     margin: 0 auto;
     {% if container == 'container' %}
-      max-width: 1440px;
-      padding: 0 20px;
+      max-width: 1440px !important;
+      padding: 0 20px !important;
     {% elsif container == 'strecth-width' %}
-      max-width: 1700px;
-      padding: 0 40px;
+      max-width: 1700px !important;
+      padding: 0 40px !important;
     {% elsif container == 'full-width' %}
-      max-width: 100%;
-      padding: 0 60px;
+      max-width: 100% !important;
+      padding: 0 60px !important;
     {% else %}
-      max-width: 1440px;
-      padding: 0 20px;
+      max-width: 1440px !important;
+      padding: 0 20px !important;
     {% endif %}
   }
 
@@ -57,27 +57,27 @@
   }
 
   .bpz-values-header .h2 {
-    font-size: clamp(24px, 3vw, 36px);
-    font-weight: 900;
-    margin: 0 0 15px;
-    text-transform: uppercase;
-    letter-spacing: -0.5px;
-    line-height: 1;
-    color: #000;
+    font-size: clamp(24px, 3vw, 36px) !important;
+    font-weight: 900 !important;
+    margin: 0 0 15px !important;
+    text-transform: uppercase !important;
+    letter-spacing: -0.5px !important;
+    line-height: 1.1 !important;
+    color: #000 !important;
   }
 
   .bpz-values-header .intro-text {
-    font-size: 13px;
-    line-height: 1.5;
-    color: #666;
-    margin: 0;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #666 !important;
+    margin: 0 !important;
   }
 
   .bpz-mission-box {
-    background: #000;
-    color: #fff;
-    padding: 25px;
-    border-radius: 20px;
+    background: #000 !important;
+    color: #fff !important;
+    padding: 25px !important;
+    border-radius: 20px !important;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -85,27 +85,27 @@
   }
 
   .bpz-mission-box .mission-content {
-    font-size: 13px;
-    line-height: 1.4;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
   }
 
   .bpz-mission-box .mission-content p,
   .bpz-mission-box .mission-content strong,
   .bpz-mission-box .mission-content span {
     color: #fff !important;
-    margin: 0;
+    margin: 0 !important;
   }
 
   .bpz-mission-box .mission-content p + p {
-    margin-top: 10px;
+    margin-top: 10px !important;
   }
 
   .bpz-mission-box strong {
     display: block;
-    font-size: 15px;
-    margin-bottom: 5px;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: 15px !important;
+    margin-bottom: 5px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
     color: #fff !important;
   }
 
@@ -117,9 +117,9 @@
   }
 
   .bpz-value-card {
-    background: #f9f9f9;
-    padding: 25px 15px;
-    border-radius: 20px;
+    background: #f9f9f9 !important;
+    padding: 25px 15px !important;
+    border-radius: 20px !important;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -127,56 +127,56 @@
   }
 
   .bpz-value-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
   }
 
   .bpz-value-card .icon-wrap {
-    width: 40px;
-    height: 40px;
-    background: #eee;
-    border-radius: 8px;
+    width: 40px !important;
+    height: 40px !important;
+    background: #eee !important;
+    border-radius: 8px !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 10px !important;
   }
   
   .bpz-value-card .icon-wrap img,
   .bpz-value-card .icon-wrap svg {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
 
   .bpz-value-card .card-title {
-    font-size: 16px;
-    font-weight: 800;
-    margin: 0;
-    color: #000;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    color: #000 !important;
   }
 
   .bpz-value-card .card-desc {
-    font-size: 12px;
-    line-height: 1.4;
-    color: #666;
-    margin: 0;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: #666 !important;
+    margin: 0 !important;
   }
 
   /* Right Side: Featured Image */
   .bpz-values-featured-image {
     position: relative;
-    border-radius: 40px;
-    overflow: hidden;
+    border-radius: 40px !important;
+    overflow: hidden !important;
     height: 100%;
     min-height: 550px;
   }
 
   .bpz-values-featured-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
   }
 
   .bpz-image-overlay {
@@ -185,20 +185,21 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)) !important;
     display: flex;
     align-items: flex-start;
-    padding: 50px; /* Use fixed padding for more control */
+    padding: 60px !important; /* Increased padding to be safe */
   }
 
   .bpz-image-overlay .overlay-text {
     color: #fff !important;
-    font-size: 24px; /* Fixed size to prevent cutting */
-    font-weight: 800;
-    line-height: 1.1;
-    text-transform: uppercase;
-    max-width: 300px;
-    margin: 0;
+    font-size: 22px !important; /* Slightly smaller for absolute safety */
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    text-transform: uppercase !important;
+    max-width: 320px !important;
+    margin: 0 !important;
+    text-align: left !important;
   }
 
   /* Mobile Responsive */
