@@ -163,6 +163,41 @@
     margin: 0 !important;
   }
 
+  /* 3-Image Row — fills remaining space below cards */
+  .bpz-bottom-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+
+  .bpz-bottom-image-item {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    position: relative;
+    min-height: 160px;
+    background: #f0f0f0;
+  }
+
+  .bpz-bottom-image-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.4s ease !important;
+  }
+
+  .bpz-bottom-image-item:hover img {
+    transform: scale(1.04) !important;
+  }
+
+  .bpz-bottom-image-item .placeholder-svg {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute;
+    top: 0; left: 0;
+  }
+
   /* Right Side: Featured Image */
   .bpz-values-featured-image {
     position: relative;
@@ -188,12 +223,12 @@
     background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)) !important;
     display: flex;
     align-items: flex-start;
-    padding: 60px !important; /* Increased padding to be safe */
+    padding: 60px !important;
   }
 
   .bpz-image-overlay .overlay-text {
     color: #fff !important;
-    font-size: 22px !important; /* Slightly smaller for absolute safety */
+    font-size: 22px !important;
     font-weight: 800 !important;
     line-height: 1.1 !important;
     text-transform: uppercase !important;
@@ -219,6 +254,22 @@
     }
     .bpz-value-card {
         padding: 30px;
+    }
+    .bpz-bottom-images {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .bpz-bottom-image-item {
+      min-height: 120px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bpz-bottom-images {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .bpz-bottom-image-item {
+      min-height: 90px;
     }
   }
 </style>
@@ -259,6 +310,31 @@
               <p class="card-desc">{{ block.settings.description }}</p>
             </div>
           {%- endfor -%}
+        </div>
+
+        {% comment %} 3-Image Row to fill remaining space {% endcomment %}
+        <div class="bpz-bottom-images">
+          <div class="bpz-bottom-image-item">
+            {%- if st.bottom_image_1 != blank -%}
+              {{ st.bottom_image_1 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="bpz-bottom-image-item">
+            {%- if st.bottom_image_2 != blank -%}
+              {{ st.bottom_image_2 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="bpz-bottom-image-item">
+            {%- if st.bottom_image_3 != blank -%}
+              {{ st.bottom_image_3 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
         </div>
 
       </div>
@@ -335,6 +411,25 @@
       "id": "overlay_text",
       "label": "Overlay Text",
       "default": "ALL ABOUT PREMIUM FEEL AND FABRIC"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Images (3 tiles)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_image_1",
+      "label": "Bottom Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_image_2",
+      "label": "Bottom Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_image_3",
+      "label": "Bottom Image 3"
     },
     {
       "type": "header",
