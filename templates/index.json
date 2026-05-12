@@ -244,8 +244,8 @@
         "custom_column": 3,
         "column_mobile": "3",
         "column_gap": 25,
-        "icon_width": 25,
-        "icon_width_mb": 30,
+        "icon_width": 20,
+        "icon_width_mb": 15,
         "icon_spacing": 6,
         "carousel_mobile": false,
         "ib_h_font_size": 15,
@@ -256,7 +256,7 @@
         "ib_img_view": "default",
         "img_position": "position-top",
         "content_text_alignment": "text-center",
-        "padding_top": 21,
+        "padding_top": 14,
         "padding_bottom": 0,
         "reset_spacing": true
       }
