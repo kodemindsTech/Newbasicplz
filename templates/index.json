@@ -256,7 +256,7 @@
         "ib_img_view": "default",
         "img_position": "position-top",
         "content_text_alignment": "text-center",
-        "padding_top": 14,
+        "padding_top": 20,
         "padding_bottom": 0,
         "reset_spacing": true
       }
@@ -330,8 +330,8 @@
         "heading_border": false,
         "description": "",
         "text_alignment": "text-center",
-        "container": "strecth-width",
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "container": "container",
+        "color_scheme": "default-color-scheme",
         "design_layout": "carousel",
         "design_collection": "design-2",
         "hover_effect": "border-inset",
@@ -371,7 +371,7 @@
         "color_scheme": "",
         "collection": "all-activewear-for-women",
         "limit_products": 8,
-        "item_desktop": 4,
+        "item_desktop": 5,
         "column_gap": 30,
         "item_mobile": false,
         "carousel_autoplay": false,
