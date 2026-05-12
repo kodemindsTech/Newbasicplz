@@ -862,166 +862,50 @@
         "reset_spacing": true
       }
     },
-    "banner_with_text_MFqmbz": {
-      "type": "banner-with-text",
+    "bpz_brand_values_MMjx4f": {
+      "type": "bpz-brand-values",
       "blocks": {
-        "subheading_FHrVat": {
-          "type": "subheading",
-          "disabled": true,
+        "value_item_UrrG4r": {
+          "type": "value_item",
           "settings": {
-            "sub_title": "DEAL OF THE WEEK",
-            "subheading_fs": 14,
-            "subheading_fw": "default",
-            "subheading_tf": "uppercase",
-            "subheading_mt": 0,
-            "subheading_mb": 10
+            "icon_svg": "",
+            "title": "India-Fit Essentials",
+            "description": "Engineered for the Indian body, not resized from foreign patterns. Every piece is developed to move with you."
           }
         },
-        "heading_BW9WEk": {
-          "type": "heading",
-          "disabled": true,
+        "value_item_piDdip": {
+          "type": "value_item",
           "settings": {
-            "title": "One-Time Only",
-            "heading_fs": 45,
-            "heading_fw": "default",
-            "heading_tf": "unset",
-            "heading_mt": 0,
-            "heading_mb": 0
+            "icon_svg": "",
+            "title": "Zero-Distraction Comfort",
+            "description": "No chafe, no sag, and no see-through. Engineered with clean, quiet seams for absolute focus."
           }
         },
-        "text_37wNd9": {
-          "type": "text",
-          "disabled": true,
+        "value_item_RM3Jzh": {
+          "type": "value_item",
           "settings": {
-            "txt_content": "<p>Explore our latest considered collection for the new season.</p>",
-            "txt_fs": 18,
-            "txt_fw": "default",
-            "txt_tf": "unset",
-            "txt_mt": 0,
-            "txt_mb": 20
-          }
-        },
-        "countdown_bn_wqeApM": {
-          "type": "countdown_bn",
-          "disabled": true,
-          "settings": {
-            "countdown_design": "countdown_design_1",
-            "bn_end_time": "12-24-2025",
-            "bn_txt_fs": 18,
-            "number_txt_fs": 36,
-            "bn_txt_fw": 400,
-            "bn_txt_tf": "unset",
-            "bn_txt_mt": 0,
-            "bn_txt_mb": 40
-          }
-        },
-        "buttons_WJCgfp": {
-          "type": "buttons",
-          "disabled": true,
-          "settings": {
-            "btn_content": "Get at Only $58.00",
-            "button_type": "secondary",
-            "button_link": "shopify://collections",
-            "button_target": false,
-            "b_mt": 0,
-            "b_mb": 15
+            "icon_svg": "",
+            "title": "Tech-Driven Fabrics",
+            "description": "Using tech polyester and breathable spandex blends, made for the Indian climate and busy lives."
           }
         }
       },
       "block_order": [
-        "subheading_FHrVat",
-        "heading_BW9WEk",
-        "text_37wNd9",
-        "countdown_bn_wqeApM",
-        "buttons_WJCgfp"
+        "value_item_UrrG4r",
+        "value_item_piDdip",
+        "value_item_RM3Jzh"
       ],
-      "disabled": true,
+      "name": "BPZ Brand Values",
       "settings": {
-        "container": "full-width",
-        "color_scheme": "scheme-b808185a-cae7-47ba-9fe9-7d81ddf7e485",
-        "image_behavior": "fixed",
-        "banner_type": "video",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "video_local": "shopify://files/videos/Untitled design (8).mp4",
-        "link": "",
-        "open_link": "_blank",
-        "image_position": "left",
-        "bn_design": "text_overlay",
-        "text_align": "text-center",
-        "text_horizontal_position": "center",
-        "text_position": "center",
-        "content_bg_color": "#111111",
-        "background_gradient": "",
-        "content_width": 100,
-        "banner_height": "custom-height",
-        "height_dk": 600,
-        "height_tb": 500,
-        "height_mb": 360,
-        "height_full": false,
-        "content_box": "content_in_container_fullwidth",
-        "bg_opacity": 50,
-        "full_box": true,
-        "text_bellow_mobile": false,
-        "img_position": "left",
-        "banner_width": "col-md-6",
-        "column_gap": 0,
-        "hover_effect": "none",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": true
-      }
-    },
-    "scrolling_text_ippXrq": {
-      "type": "scrolling-text",
-      "blocks": {
-        "scrolling_text_FgaAaR": {
-          "type": "scrolling_text",
-          "settings": {
-            "content": "<p>PREMIUM QUALITY GUARANTEED</p>",
-            "text_link": ""
-          }
-        },
-        "scrolling_text_MXR3jf": {
-          "type": "scrolling_text",
-          "settings": {
-            "content": "<p>NEW ARRIVALS EVERY WEEK</p>",
-            "text_link": ""
-          }
-        },
-        "scrolling_text_YHXAXn": {
-          "type": "scrolling_text",
-          "settings": {
-            "content": "<p>FREE SHIPPING ON ALL ORDERS</p>",
-            "text_link": ""
-          }
-        },
-        "scrolling_text_zPywm9": {
-          "type": "scrolling_text",
-          "settings": {
-            "content": "<p>EASY RETURNS & EXCHANGES WITHIN 15 DAYS</p>",
-            "text_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "scrolling_text_FgaAaR",
-        "scrolling_text_MXR3jf",
-        "scrolling_text_YHXAXn",
-        "scrolling_text_zPywm9"
-      ],
-      "disabled": true,
-      "settings": {
-        "container": "full-width",
-        "color_scheme": "scheme-a7934d7b-8af4-45c2-aba0-0f889cae386b",
-        "text_font_size": 12,
-        "text_font_weight": 600,
-        "text_time": 30,
-        "text_spacing": 50,
-        "text_title": false,
-        "spacing_icon": "icon_circle",
-        "padding_top": 10,
-        "padding_bottom": 10,
-        "reset_spacing": true
+        "heading": "OUR VALUES",
+        "intro_text": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns.",
+        "mission_text": "<p><strong>Move more, live better, and feel confident doing it.</strong></p><p>Because fitness should be accessible, effortless, and always comfortable.</p>",
+        "featured_image": "shopify://shop_images/About_us_2_desktop_1.png",
+        "overlay_text": "",
+        "bg_color": "#ffffff",
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "basicplz_values_t96pNT": {
@@ -1756,8 +1640,7 @@
     "shopable_video_4yVjtz",
     "collection_tab_Uxi4jp",
     "product_testimonials_64i6j9",
-    "banner_with_text_MFqmbz",
-    "scrolling_text_ippXrq",
+    "bpz_brand_values_MMjx4f",
     "basicplz_values_t96pNT",
     "lookbook_REhNwB",
     "banner_image_mXzjML",
