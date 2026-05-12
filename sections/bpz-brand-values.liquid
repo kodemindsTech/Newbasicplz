@@ -31,10 +31,19 @@
   /* Main Grid Layout */
   .bpz-values-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: {% if st.desktop_layout == '70-30' %}7fr 3fr{% elsif st.desktop_layout == '30-70' %}3fr 7fr{% elsif st.desktop_layout == '50-50' %}1fr 1fr{% else %}1fr 1.2fr{% endif %};
     gap: 40px;
     align-items: stretch;
   }
+
+  {% if st.image_position == 'left' %}
+  .bpz-values-left {
+    order: 2 !important;
+  }
+  .bpz-values-featured-image-wrapper {
+    order: 1 !important;
+  }
+  {% endif %}
 
   /* Left Side: Header, Mission Box, and Cards */
   .bpz-values-left {
@@ -45,7 +54,7 @@
 
   .bpz-values-top-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: {% if st.desktop_layout == '70-30' %}1fr{% else %}1fr 1fr{% endif %};
     gap: 20px;
     align-items: stretch;
   }
@@ -112,7 +121,7 @@
   /* Cards Row */
   .bpz-cards-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: {% if st.desktop_layout == '70-30' %}1fr{% else %}repeat(3, 1fr){% endif %};
     gap: 15px;
   }
 
@@ -357,6 +366,28 @@
         { "value": "container", "label": "Default" },
         { "value": "strecth-width", "label": "Stretch width" },
         { "value": "full-width", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Desktop Image Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop Layout Ratio",
+      "default": "70-30",
+      "options": [
+        { "value": "70-30", "label": "70/30 (Image 70%)" },
+        { "value": "30-70", "label": "30/70 (Image 30%)" },
+        { "value": "45-55", "label": "45/55 (Default)" },
+        { "value": "50-50", "label": "50/50" }
       ]
     },
     {
