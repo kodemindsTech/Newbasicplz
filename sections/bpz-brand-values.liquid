@@ -1,0 +1,394 @@
+{%- liquid
+  assign st = section.settings
+  assign container = st.container
+  assign color_scheme = st.color_scheme
+-%}
+
+<style>
+  .bpz-values-{{ section.id }} {
+    padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
+    background-color: {{ st.bg_color }};
+  }
+
+  .bpz-values-{{ section.id }} .tp-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Main Grid Layout */
+  .bpz-values-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  /* Left Side: Header, Mission Box, and Cards */
+  .bpz-values-left {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .bpz-values-top-row {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+    align-items: stretch;
+  }
+
+  .bpz-values-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bpz-values-header .h2 {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 900;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+
+  .bpz-values-header .intro-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+    margin: 0;
+    max-width: 90%;
+  }
+
+  .bpz-mission-box {
+    background: #000;
+    color: #fff;
+    padding: 40px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bpz-mission-box .mission-content {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .bpz-mission-box strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  /* Cards Row */
+  .bpz-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .bpz-value-card {
+    background: #f9f9f9;
+    padding: 40px 30px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .bpz-value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  .bpz-value-card .icon-wrap {
+    width: 50px;
+    height: 50px;
+    background: #eee;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  
+  .bpz-value-card .icon-wrap img,
+  .bpz-value-card .icon-wrap svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bpz-value-card .card-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    color: #000;
+  }
+
+  .bpz-value-card .card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+  }
+
+  /* Right Side: Featured Image */
+  .bpz-values-featured-image {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 500px;
+  }
+
+  .bpz-values-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bpz-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+    display: flex;
+    align-items: flex-start;
+    padding: 60px 40px;
+  }
+
+  .bpz-image-overlay .overlay-text {
+    color: #fff;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    max-width: 300px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 1024px) {
+    .bpz-values-grid {
+      grid-template-columns: 1fr;
+    }
+    .bpz-values-top-row {
+      grid-template-columns: 1fr;
+    }
+    .bpz-values-featured-image {
+      min-height: 400px;
+      order: -1;
+    }
+    .bpz-cards-row {
+      grid-template-columns: 1fr;
+    }
+    .bpz-value-card {
+        padding: 30px;
+    }
+  }
+</style>
+
+<section class="bpz-values-{{ section.id }} color-{{ color_scheme }} gradient">
+  <div class="tp-container">
+    <div class="bpz-values-grid">
+      
+      {% comment %} Left Content Column {% endcomment %}
+      <div class="bpz-values-left">
+        
+        <div class="bpz-values-top-row">
+          <div class="bpz-values-header">
+            <h2 class="h2">{{ st.heading }}</h2>
+            <div class="intro-text">{{ st.intro_text }}</div>
+          </div>
+          
+          <div class="bpz-mission-box">
+            <div class="mission-content">
+              {{ st.mission_text }}
+            </div>
+          </div>
+        </div>
+
+        <div class="bpz-cards-row">
+          {%- for block in section.blocks -%}
+            <div class="bpz-value-card" {{ block.shopify_attributes }}>
+              <div class="icon-wrap">
+                {%- if block.settings.icon_svg != blank -%}
+                  {{ block.settings.icon_svg }}
+                {%- elsif block.settings.icon_image != blank -%}
+                  {{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy' }}
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {%- endif -%}
+              </div>
+              <h3 class="card-title">{{ block.settings.title }}</h3>
+              <p class="card-desc">{{ block.settings.description }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+
+      </div>
+
+      {% comment %} Right Featured Image Column {% endcomment %}
+      <div class="bpz-values-featured-image">
+        {%- if st.featured_image != blank -%}
+          {{ st.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        
+        <div class="bpz-image-overlay">
+          <h2 class="overlay-text">{{ st.overlay_text }}</h2>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BPZ Brand Values",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Section"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OUR VALUES"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "Intro Paragraph",
+      "default": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns."
+    },
+    {
+      "type": "richtext",
+      "id": "mission_text",
+      "label": "Mission Box Text",
+      "default": "<p><strong>Move more, live better, and feel confident doing it.</strong></p><p>Because fitness should be accessible, effortless, and always comfortable.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Featured Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured Image"
+    },
+    {
+      "type": "textarea",
+      "id": "overlay_text",
+      "label": "Overlay Text",
+      "default": "ALL ABOUT PREMIUM FEEL AND FABRIC"
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value_item",
+      "name": "Value Item",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image"
+        },
+        {
+          "type": "textarea",
+          "id": "icon_svg",
+          "label": "Icon SVG (Optional override)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "India-Fit Essentials"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Engineered for the Indian body, not resized from foreign patterns. Every piece is developed to move with you."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BPZ Brand Values",
+      "blocks": [
+        {
+          "type": "value_item",
+          "settings": {
+            "title": "India-Fit Essentials",
+            "description": "Engineered for the Indian body, not resized from foreign patterns. Every piece is developed to move with you."
+          }
+        },
+        {
+          "type": "value_item",
+          "settings": {
+            "title": "Zero-Distraction Comfort",
+            "description": "No chafe, no sag, and no see-through. Engineered with clean, quiet seams for absolute focus."
+          }
+        },
+        {
+          "type": "value_item",
+          "settings": {
+            "title": "Tech-Driven Fabrics",
+            "description": "Using tech polyester and breathable spandex blends, made for the Indian climate and busy lives."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
