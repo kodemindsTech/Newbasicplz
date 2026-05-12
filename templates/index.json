@@ -369,7 +369,7 @@
         "text_alignment": "text-left",
         "container": "strecth-width",
         "color_scheme": "",
-        "collection": "new-arrivals",
+        "collection": "new-drop",
         "limit_products": 8,
         "item_desktop": 5,
         "column_gap": 30,
