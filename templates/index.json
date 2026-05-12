@@ -897,6 +897,7 @@
       ],
       "name": "BPZ Brand Values",
       "settings": {
+        "container": "strecth-width",
         "heading": "OUR VALUES",
         "intro_text": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns.",
         "mission_text": "<p><strong>Move more, live better, and feel confident doing it.</strong></p><p>Because fitness should be accessible, effortless, and always comfortable.</p>",
