@@ -768,6 +768,100 @@
         "reset_spacing": false
       }
     },
+    "product_testimonials_64i6j9": {
+      "type": "product-testimonials",
+      "blocks": {
+        "testimonials_JYgkzC": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/1_50ace66b-f203-41b7-ad4d-1d63344c4e28.jpg",
+            "description": "<p>Perfect length! It hits right at the waist and doesn't ride up during high-intensity workouts. The fabric is thick enough to feel supportive but still very breathable. My go-to for gym days.</p>",
+            "text_name": "Tanvi R.",
+            "product_item": "core-crop-top-black"
+          }
+        },
+        "testimonials_M83akM": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/1_d38c0fb3-dbf6-4115-a789-50bca1f4499f.jpg",
+            "description": "<p>The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs. Best activewear investment I've made this year!</p>",
+            "text_name": "Ishani M.",
+            "product_item": "cloud-stride-pants-flared-yoga-pants-for-women-2"
+          }
+        },
+        "testimonials_JFyN4N": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/6_b47ff7c4-5cba-4514-bdf8-7297c84d7342.jpg",
+            "description": "<p>The fit of this sports bra is incredible. It offers great support while still feeling super comfortable. The straps sit perfectly without digging in, and the fabric is soft yet holds everything in place. Perfect for workouts or all-day wear. Dries really fast too!</p>",
+            "text_name": "Kritika G.",
+            "product_item": "elevate-bra-air-force"
+          }
+        },
+        "testimonials_3xdPYi": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/2_3490cc09-1499-48f5-99b4-a93f8ee07f2b.jpg",
+            "description": "<p>No chafe, no sag, and no see-through - they really mean it! The seams are so flat you don't even feel them. Extremely breathable for the humid weather in Pune. Best for long runs.</p>",
+            "text_name": "Ananya S.",
+            "product_item": "ascent-edge-pitch-blue-legging"
+          }
+        },
+        "testimonials_dijxg6": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/1_a31a4ad7-5a34-4dcd-ae22-2d959cba958a.jpg",
+            "description": "<p>Keeps me so warm during my morning walks! The lining is super soft and it doesn't feel bulky at all. I love the oversized yet structured look. Perfect for chilly mornings.</p>",
+            "text_name": "Tanvi R.",
+            "product_item": "limitless-womens-winter-pullover"
+          }
+        },
+        "testimonials_XyR4ih": {
+          "type": "testimonials",
+          "settings": {
+            "image": "shopify://shop_images/4_a66f2a0b-93ba-4a09-9881-69b243e8b07e.jpg",
+            "description": "<p>Finally a sports tee that isn't too tight or too loose. The moisture-wicking fabric is a lifesaver for heavy sweat sessions. It stays fresh even after an hour of cardio.</p>",
+            "text_name": "Simran K.",
+            "product_item": "flow-fit-womens-sports-t-shirt"
+          }
+        }
+      },
+      "block_order": [
+        "testimonials_JYgkzC",
+        "testimonials_M83akM",
+        "testimonials_JFyN4N",
+        "testimonials_3xdPYi",
+        "testimonials_dijxg6",
+        "testimonials_XyR4ih"
+      ],
+      "name": "t:sections.testimonials_product.name",
+      "settings": {
+        "heading": "What People Are Saying",
+        "heading_border": false,
+        "description": "",
+        "text_align": "text-center",
+        "container": "strecth-width",
+        "color_scheme": "",
+        "show_rating": true,
+        "show_image": false,
+        "show_verified": true,
+        "img_view": "default",
+        "img_position": "position-left",
+        "aspect_ratio": "3/4",
+        "custom_ratio": "21:9",
+        "content_width": 50,
+        "car_gap": 30,
+        "carousel_item_desktop": 4,
+        "autoplay": false,
+        "loop": false,
+        "show_arrow": false,
+        "reveal_on_scroll": false,
+        "carousel_pagination": "carousel_none",
+        "padding_top": 50,
+        "padding_bottom": 34,
+        "reset_spacing": true
+      }
+    },
     "banner_with_text_MFqmbz": {
       "type": "banner-with-text",
       "blocks": {
@@ -1534,100 +1628,6 @@
         "reset_spacing": false
       }
     },
-    "product_testimonials_64i6j9": {
-      "type": "product-testimonials",
-      "blocks": {
-        "testimonials_JYgkzC": {
-          "type": "testimonials",
-          "settings": {
-            "image": "shopify://shop_images/1_50ace66b-f203-41b7-ad4d-1d63344c4e28.jpg",
-            "description": "<p>Perfect length! It hits right at the waist and doesn't ride up during high-intensity workouts. The fabric is thick enough to feel supportive but still very breathable. My go-to for gym days.</p>",
-            "text_name": "Tanvi R.",
-            "product_item": "core-crop-top-black"
-          }
-        },
-        "testimonials_M83akM": {
-          "type": "testimonials",
-          "settings": {
-            "image": "shopify://shop_images/1_d38c0fb3-dbf6-4115-a789-50bca1f4499f.jpg",
-            "description": "<p>The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs. Best activewear investment I've made this year!</p>",
-            "text_name": "Ishani M.",
-            "product_item": "cloud-stride-pants-flared-yoga-pants-for-women-2"
-          }
-        },
-        "testimonials_JFyN4N": {
-          "type": "testimonials",
-          "settings": {
-            "image": "shopify://shop_images/6_b47ff7c4-5cba-4514-bdf8-7297c84d7342.jpg",
-            "description": "<p>The fit of this sports bra is incredible. It offers great support while still feeling super comfortable. The straps sit perfectly without digging in, and the fabric is soft yet holds everything in place. Perfect for workouts or all-day wear. Dries really fast too!</p>",
-            "text_name": "Kritika G.",
-            "product_item": "elevate-bra-air-force"
-          }
-        },
-        "testimonials_3xdPYi": {
-          "type": "testimonials",
-          "settings": {
-            "image": "shopify://shop_images/2_3490cc09-1499-48f5-99b4-a93f8ee07f2b.jpg",
-            "description": "<p>No chafe, no sag, and no see-through - they really mean it! The seams are so flat you don't even feel them. Extremely breathable for the humid weather in Pune. Best for long runs.</p>",
-            "text_name": "Ananya S.",
-            "product_item": "ascent-edge-pitch-blue-legging"
-          }
-        },
-        "testimonials_dijxg6": {
-          "type": "testimonials",
-          "settings": {
-            "image": "shopify://shop_images/1_a31a4ad7-5a34-4dcd-ae22-2d959cba958a.jpg",
-            "description": "<p>Keeps me so warm during my morning walks! The lining is super soft and it doesn't feel bulky at all. I love the oversized yet structured look. Perfect for chilly mornings.</p>",
-            "text_name": "Tanvi R.",
-            "product_item": "limitless-womens-winter-pullover"
-          }
-        },
-        "testimonials_XyR4ih": {
-          "type": "testimonials",
-          "settings": {
-            "image": "shopify://shop_images/4_a66f2a0b-93ba-4a09-9881-69b243e8b07e.jpg",
-            "description": "<p>Finally a sports tee that isn't too tight or too loose. The moisture-wicking fabric is a lifesaver for heavy sweat sessions. It stays fresh even after an hour of cardio.</p>",
-            "text_name": "Simran K.",
-            "product_item": "flow-fit-womens-sports-t-shirt"
-          }
-        }
-      },
-      "block_order": [
-        "testimonials_JYgkzC",
-        "testimonials_M83akM",
-        "testimonials_JFyN4N",
-        "testimonials_3xdPYi",
-        "testimonials_dijxg6",
-        "testimonials_XyR4ih"
-      ],
-      "name": "t:sections.testimonials_product.name",
-      "settings": {
-        "heading": "What People Are Saying",
-        "heading_border": false,
-        "description": "",
-        "text_align": "text-center",
-        "container": "strecth-width",
-        "color_scheme": "",
-        "show_rating": true,
-        "show_image": false,
-        "show_verified": true,
-        "img_view": "default",
-        "img_position": "position-left",
-        "aspect_ratio": "3/4",
-        "custom_ratio": "21:9",
-        "content_width": 50,
-        "car_gap": 30,
-        "carousel_item_desktop": 4,
-        "autoplay": false,
-        "loop": false,
-        "show_arrow": false,
-        "reveal_on_scroll": false,
-        "carousel_pagination": "carousel_none",
-        "padding_top": 50,
-        "padding_bottom": 34,
-        "reset_spacing": true
-      }
-    },
     "1775503173641a051d": {
       "type": "apps",
       "blocks": {
@@ -1645,7 +1645,7 @@
             "item_cta": "SEE MORE",
             "item_product_cta": "SHOP THIS LOOK",
             "item_ratio": "4/5",
-            "blocktitle": "",
+            "blocktitle": "Follow Us @basicplz.offical",
             "heading_lg": 36,
             "heading_xs": 36,
             "description": "",
@@ -1654,10 +1654,10 @@
             "text_alignment": "center",
             "spacing_text_vs_posts_lg": 24,
             "spacing_text_vs_posts_xs": 24,
-            "top_padding_lg": 0,
-            "bottom_padding_lg": 0,
-            "top_padding_xs": 0,
-            "bottom_padding_xs": 0,
+            "top_padding_lg": 30,
+            "bottom_padding_lg": 30,
+            "top_padding_xs": 20,
+            "bottom_padding_xs": 20,
             "custom_css": ""
           }
         }
@@ -1755,6 +1755,7 @@
     "shop_by_shade_RkW8jQ",
     "shopable_video_4yVjtz",
     "collection_tab_Uxi4jp",
+    "product_testimonials_64i6j9",
     "banner_with_text_MFqmbz",
     "scrolling_text_ippXrq",
     "basicplz_values_t96pNT",
@@ -1765,7 +1766,6 @@
     "sport_usage_scenarios_fbCF6D",
     "counter_ENzqVc",
     "instagram_shop_jygw9E",
-    "product_testimonials_64i6j9",
     "1775503173641a051d",
     "gallery_RJywBH"
   ]
