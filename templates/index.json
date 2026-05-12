@@ -697,7 +697,7 @@
         "container": "strecth-width",
         "color_scheme": "",
         "section_type": "carousel",
-        "custom_column": 4,
+        "custom_column": 5,
         "column_gap": 30,
         "aspect_ratio": "custom_aspect_ratio",
         "custom_ratio": "3:5",
