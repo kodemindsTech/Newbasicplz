@@ -629,9 +629,9 @@
         "loop": true,
         "show_arrows": true,
         "show_pagination": false,
-        "padding_top": 50,
-        "padding_bottom": 50,
-        "reset_spacing": false
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": true
       }
     },
     "shopable_video_4yVjtz": {
