@@ -12,9 +12,20 @@
 
   .bpz-values-{{ section.id }} .tp-container {
     width: 100%;
-    max-width: 1440px;
     margin: 0 auto;
-    padding: 0 20px;
+    {% if container == 'container' %}
+      max-width: 1440px;
+      padding: 0 20px;
+    {% elsif container == 'strecth-width' %}
+      max-width: 1700px;
+      padding: 0 40px;
+    {% elsif container == 'full-width' %}
+      max-width: 100%;
+      padding: 0 60px;
+    {% else %}
+      max-width: 1440px;
+      padding: 0 20px;
+    {% endif %}
   }
 
   /* Main Grid Layout */
@@ -272,6 +283,21 @@
 {
   "name": "BPZ Brand Values",
   "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Default" },
+        { "value": "strecth-width", "label": "Stretch width" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    },
     {
       "type": "header",
       "content": "Header Section"
