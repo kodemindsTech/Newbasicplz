@@ -20,53 +20,52 @@
   /* Main Grid Layout */
   .bpz-values-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
-    align-items: start;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: stretch;
   }
 
   /* Left Side: Header, Mission Box, and Cards */
   .bpz-values-left {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 40px;
   }
 
   .bpz-values-top-row {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 30px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
     align-items: stretch;
   }
 
   .bpz-values-header {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .bpz-values-header .h2 {
-    font-size: clamp(32px, 4vw, 44px);
+    font-size: clamp(28px, 3.5vw, 40px);
     font-weight: 900;
-    margin: 0 0 20px;
+    margin: 0 0 15px;
     text-transform: uppercase;
     letter-spacing: -0.5px;
     line-height: 1;
   }
 
   .bpz-values-header .intro-text {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
     margin: 0;
-    max-width: 90%;
   }
 
   .bpz-mission-box {
     background: #000;
     color: #fff;
-    padding: 40px;
-    border-radius: 24px;
+    padding: 30px;
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -74,8 +73,8 @@
   }
 
   .bpz-mission-box .mission-content {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   .bpz-mission-box .mission-content p,
@@ -86,13 +85,13 @@
   }
 
   .bpz-mission-box .mission-content p + p {
-    margin-top: 15px;
+    margin-top: 10px;
   }
 
   .bpz-mission-box strong {
     display: block;
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 16px;
+    margin-bottom: 8px;
     font-weight: 700;
     line-height: 1.2;
   }
@@ -101,16 +100,16 @@
   .bpz-cards-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 15px;
   }
 
   .bpz-value-card {
     background: #f9f9f9;
-    padding: 40px 30px;
-    border-radius: 24px;
+    padding: 30px 20px;
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
@@ -120,14 +119,14 @@
   }
 
   .bpz-value-card .icon-wrap {
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
     background: #eee;
-    border-radius: 12px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 10px;
   }
   
   .bpz-value-card .icon-wrap img,
@@ -138,15 +137,15 @@
   }
 
   .bpz-value-card .card-title {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     margin: 0;
     color: #000;
   }
 
   .bpz-value-card .card-desc {
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.5;
     color: #666;
     margin: 0;
   }
@@ -154,10 +153,10 @@
   /* Right Side: Featured Image */
   .bpz-values-featured-image {
     position: relative;
-    border-radius: 30px;
+    border-radius: 40px;
     overflow: hidden;
     height: 100%;
-    min-height: 500px;
+    min-height: 600px;
   }
 
   .bpz-values-featured-image img {
@@ -173,19 +172,19 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
     display: flex;
     align-items: flex-start;
-    padding: 60px 40px;
+    padding: 10%;
   }
 
   .bpz-image-overlay .overlay-text {
     color: #fff;
-    font-size: clamp(28px, 3vw, 40px);
+    font-size: clamp(24px, 3vw, 36px);
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.2;
     text-transform: uppercase;
-    max-width: 300px;
+    max-width: 400px;
   }
 
   /* Mobile Responsive */
