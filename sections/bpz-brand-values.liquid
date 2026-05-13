@@ -5,339 +5,329 @@
 -%}
 
 <style>
+  /* ===== SECTION WRAPPER ===== */
   .bpz-values-{{ section.id }} {
     padding: {{ st.padding_top }}px 0 {{ st.padding_bottom }}px;
     background-color: {{ st.bg_color }};
   }
 
-  .bpz-values-{{ section.id }} .tp-container {
+  .bpz-values-{{ section.id }} .bpz-values-container {
     width: 100%;
     margin: 0 auto;
     {% if container == 'container' %}
-      max-width: 1440px !important;
-      padding: 0 20px !important;
+      max-width: 1440px;
+      padding: 0 20px;
     {% elsif container == 'strecth-width' %}
-      max-width: 1700px !important;
-      padding: 0 40px !important;
+      max-width: 1700px;
+      padding: 0 40px;
     {% elsif container == 'full-width' %}
-      max-width: 100% !important;
-      padding: 0 60px !important;
+      max-width: 100%;
+      padding: 0 60px;
     {% else %}
-      max-width: 1440px !important;
-      padding: 0 20px !important;
+      max-width: 1440px;
+      padding: 0 20px;
     {% endif %}
   }
 
-  /* Main Grid Layout */
-  .bpz-values-grid {
+  /* ===== TOP ROW: 3-Column Grid ===== */
+  .bpz-values-{{ section.id }} .bpz-top-row {
     display: grid;
-    grid-template-columns: 7fr 3fr;
-    gap: 50px;
-    align-items: stretch;
-  }
-
-  /* Left Side: Header, Mission Box, and Cards */
-  .bpz-values-left {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .bpz-values-top-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 0.6fr 1fr;
     gap: 20px;
     align-items: stretch;
+    margin-bottom: 20px;
   }
 
-  .bpz-values-header {
+  /* --- Column 1: Heading + Paragraph --- */
+  .bpz-values-{{ section.id }} .bpz-header-col {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    padding-right: 10px;
   }
 
-  .bpz-values-header .h2 {
-    font-size: clamp(24px, 3vw, 36px) !important;
-    font-weight: 900 !important;
-    margin: 0 0 15px !important;
-    text-transform: uppercase !important;
-    letter-spacing: -0.5px !important;
-    line-height: 1.1 !important;
-    color: #000 !important;
+  .bpz-values-{{ section.id }} .bpz-header-col .bpz-heading {
+    font-size: 28px;
+    font-weight: 900;
+    margin: 0 0 18px 0;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: #000;
+    font-family: inherit;
   }
 
-  .bpz-values-header .intro-text {
-    font-size: 14px !important;
-    line-height: 1.5 !important;
-    color: #666 !important;
-    margin: 0 !important;
+  .bpz-values-{{ section.id }} .bpz-header-col .bpz-intro {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
   }
 
-  .bpz-mission-box {
-    background: #000 !important;
-    color: #fff !important;
-    padding: 25px !important;
-    border-radius: 20px !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .bpz-mission-box .mission-content {
-    font-size: 13px !important;
-    line-height: 1.4 !important;
-  }
-
-  .bpz-mission-box .mission-content p,
-  .bpz-mission-box .mission-content strong,
-  .bpz-mission-box .mission-content span {
-    color: #fff !important;
-    margin: 0 !important;
-  }
-
-  .bpz-mission-box .mission-content p + p {
-    margin-top: 10px !important;
-  }
-
-  .bpz-mission-box strong {
-    display: block;
-    font-size: 15px !important;
-    margin-bottom: 5px !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-    color: #fff !important;
-  }
-
-  /* Cards Row */
-  .bpz-cards-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-  }
-
-  .bpz-value-card {
-    background: #f9f9f9 !important;
-    padding: 25px 15px !important;
-    border-radius: 20px !important;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .bpz-value-card:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
-  }
-
-  .bpz-value-card .icon-wrap {
-    width: 40px !important;
-    height: 40px !important;
-    background: #eee !important;
-    border-radius: 8px !important;
+  /* --- Column 2: Mission Box --- */
+  .bpz-values-{{ section.id }} .bpz-mission-col {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px !important;
-  }
-  
-  .bpz-value-card .icon-wrap img,
-  .bpz-value-card .icon-wrap svg {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
   }
 
-  .bpz-value-card .card-title {
-    font-size: 16px !important;
-    font-weight: 800 !important;
-    margin: 0 !important;
-    color: #000 !important;
-  }
-
-  .bpz-value-card .card-desc {
-    font-size: 12px !important;
-    line-height: 1.4 !important;
-    color: #666 !important;
-    margin: 0 !important;
-  }
-
-  /* Right Side: Featured Image */
-  .bpz-values-featured-image {
-    position: relative;
-    border-radius: 40px !important;
-    overflow: hidden !important;
+  .bpz-values-{{ section.id }} .bpz-mission-box {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 30px 24px;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
     height: 100%;
-    min-height: 550px;
-  }
-
-  .bpz-values-featured-image img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
-  }
-
-  .bpz-values-featured-image:hover img {
-    transform: scale(1.05) !important;
-  }
-
-  /* 3-Image Layout Styles */
-  .bpz-values-featured-image-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-mission-box .mission-quote {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    margin: 0 0 12px 0;
+    font-style: italic;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-mission-box .mission-sub {
+    font-size: 10px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+  }
+
+  /* --- Column 3: Featured Image --- */
+  .bpz-values-{{ section.id }} .bpz-image-col {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    min-height: 280px;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-image-col img {
+    width: 100%;
     height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 
-  .bpz-values-featured-image-wrapper.has-multiple-images {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 2fr 1fr;
-    gap: 20px;
+  .bpz-values-{{ section.id }} .bpz-image-col:hover img {
+    transform: scale(1.04);
   }
 
-  .bpz-values-secondary-images {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-
-  .secondary-image {
-    min-height: 180px !important;
-    border-radius: 30px !important;
-    overflow: hidden !important;
-  }
-
-  .bpz-image-overlay {
+  .bpz-values-{{ section.id }} .bpz-image-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)) !important;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 100%);
     display: flex;
     align-items: flex-start;
-    padding: 60px !important; /* Increased padding to be safe */
+    justify-content: flex-start;
+    padding: 35px 30px;
+    pointer-events: none;
   }
 
-  .bpz-image-overlay .overlay-text {
-    color: #fff !important;
-    font-size: clamp(18px, 2.5vw, 24px) !important; 
-    font-weight: 800 !important;
-    line-height: 1.1 !important;
-    text-transform: uppercase !important;
-    max-width: 320px !important;
-    margin: 0 !important;
-    text-align: left !important;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.2) !important;
+  .bpz-values-{{ section.id }} .bpz-image-overlay .overlay-heading {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    max-width: 260px;
+    margin: 0;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    letter-spacing: 0.5px;
   }
 
-  /* Mobile Responsive */
+  /* ===== BOTTOM ROW: 3 Value Cards ===== */
+  .bpz-values-{{ section.id }} .bpz-cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-card {
+    background: #f5f5f5;
+    padding: 28px 22px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  }
+
+  .bpz-values-{{ section.id }} .bpz-card .card-icon {
+    width: 42px;
+    height: 42px;
+    background: #e8e8e8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-card .card-icon img,
+  .bpz-values-{{ section.id }} .bpz-card .card-icon svg {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-card .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    color: #000;
+    line-height: 1.2;
+  }
+
+  .bpz-values-{{ section.id }} .bpz-card .card-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+    margin: 0;
+  }
+
+  /* ===== RESPONSIVE ===== */
+
+  /* Tablet */
   @media (max-width: 1024px) {
-    .bpz-values-grid {
-      grid-template-columns: 1fr;
-    }
-    .bpz-values-top-row {
-      grid-template-columns: 1fr;
-    }
-    .bpz-values-featured-image {
-      min-height: 400px;
-      order: -1;
-    }
-    .bpz-values-featured-image-wrapper.has-multiple-images {
-      grid-template-rows: auto auto;
-      order: -1;
-    }
-    .bpz-values-secondary-images {
+    .bpz-values-{{ section.id }} .bpz-top-row {
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 16px;
     }
-    .secondary-image {
-        min-height: 180px !important;
+
+    .bpz-values-{{ section.id }} .bpz-header-col {
+      grid-column: 1 / -1;
+      padding-right: 0;
     }
-    .bpz-cards-row {
+
+    .bpz-values-{{ section.id }} .bpz-image-col {
+      min-height: 260px;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-cards-row {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 749px) {
+    .bpz-values-{{ section.id }} .bpz-top-row {
       grid-template-columns: 1fr;
+      gap: 16px;
     }
-    .bpz-value-card {
-        padding: 30px;
+
+    .bpz-values-{{ section.id }} .bpz-header-col {
+      grid-column: auto;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-heading {
+      font-size: 24px !important;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-image-col {
+      min-height: 300px;
+      border-radius: 20px;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-image-overlay {
+      padding: 24px 20px;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-image-overlay .overlay-heading {
+      font-size: 20px;
+      max-width: 200px;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-cards-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .bpz-values-{{ section.id }} .bpz-card {
+      padding: 24px 20px;
     }
   }
 </style>
 
 <section class="bpz-values-{{ section.id }} color-{{ color_scheme }} gradient">
-  <div class="tp-container">
-    <div class="bpz-values-grid">
-      
-      {% comment %} Left Content Column {% endcomment %}
-      <div class="bpz-values-left">
-        
-        <div class="bpz-values-top-row">
-          <div class="bpz-values-header">
-            <h2 class="h2">{{ st.heading }}</h2>
-            <div class="intro-text">{{ st.intro_text }}</div>
-          </div>
-          
-          <div class="bpz-mission-box">
-            <div class="mission-content">
-              {{ st.mission_text }}
-            </div>
-          </div>
-        </div>
+  <div class="bpz-values-container">
 
-        <div class="bpz-cards-row">
-          {%- for block in section.blocks -%}
-            <div class="bpz-value-card" {{ block.shopify_attributes }}>
-              <div class="icon-wrap">
-                {%- if block.settings.icon_svg != blank -%}
-                  {{ block.settings.icon_svg }}
-                {%- elsif block.settings.icon_image != blank -%}
-                  {{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy' }}
-                {%- else -%}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                {%- endif -%}
-              </div>
-              <h3 class="card-title">{{ block.settings.title }}</h3>
-              <p class="card-desc">{{ block.settings.description }}</p>
-            </div>
-          {%- endfor -%}
-        </div>
+    {%- comment -%} ===== TOP ROW ===== {%- endcomment -%}
+    <div class="bpz-top-row">
 
+      {%- comment -%} Column 1: Heading + Paragraph {%- endcomment -%}
+      <div class="bpz-header-col">
+        <h2 class="bpz-heading">{{ st.heading }}</h2>
+        <p class="bpz-intro">{{ st.intro_text }}</p>
       </div>
 
-      {% comment %} Right Featured Image Column {% endcomment %}
-      <div class="bpz-values-featured-image-wrapper {% if st.featured_image_2 != blank or st.featured_image_3 != blank %}has-multiple-images{% endif %}">
-        <div class="bpz-values-featured-image">
-          {%- if st.featured_image != blank -%}
-            {{ st.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
-          {%- else -%}
-            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
-          
-          <div class="bpz-image-overlay">
-            <h2 class="overlay-text">{{ st.overlay_text }}</h2>
-          </div>
+      {%- comment -%} Column 2: Dark Mission Box {%- endcomment -%}
+      <div class="bpz-mission-col">
+        <div class="bpz-mission-box">
+          <p class="mission-quote">{{ st.mission_quote }}</p>
+          <p class="mission-sub">{{ st.mission_sub }}</p>
         </div>
+      </div>
 
-        {%- if st.featured_image_2 != blank or st.featured_image_3 != blank -%}
-          <div class="bpz-values-secondary-images">
-            {%- if st.featured_image_2 != blank -%}
-              <div class="bpz-values-featured-image secondary-image">
-                {{ st.featured_image_2 | image_url: width: 800 | image_tag: loading: 'lazy' }}
-              </div>
-            {%- endif -%}
-            {%- if st.featured_image_3 != blank -%}
-              <div class="bpz-values-featured-image secondary-image">
-                {{ st.featured_image_3 | image_url: width: 800 | image_tag: loading: 'lazy' }}
-              </div>
-            {%- endif -%}
-          </div>
+      {%- comment -%} Column 3: Featured Image with Overlay {%- endcomment -%}
+      <div class="bpz-image-col">
+        {%- if st.featured_image != blank -%}
+          {{ st.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
         {%- endif -%}
+        <div class="bpz-image-overlay">
+          <h3 class="overlay-heading">{{ st.overlay_text }}</h3>
+        </div>
       </div>
 
     </div>
+
+    {%- comment -%} ===== BOTTOM ROW: Value Cards ===== {%- endcomment -%}
+    <div class="bpz-cards-row">
+      {%- for block in section.blocks -%}
+        <div class="bpz-card" {{ block.shopify_attributes }}>
+          <div class="card-icon">
+            {%- if block.settings.icon_svg != blank -%}
+              {{ block.settings.icon_svg }}
+            {%- elsif block.settings.icon_image != blank -%}
+              {{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              {%- case forloop.index -%}
+                {%- when 1 -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                {%- when 2 -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {%- when 3 -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              {%- endcase -%}
+            {%- endif -%}
+          </div>
+          <h3 class="card-title">{{ block.settings.title }}</h3>
+          <p class="card-desc">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
   </div>
 </section>
 
@@ -362,7 +352,7 @@
     },
     {
       "type": "header",
-      "content": "Header Section"
+      "content": "Heading & Intro"
     },
     {
       "type": "text",
@@ -374,13 +364,23 @@
       "type": "textarea",
       "id": "intro_text",
       "label": "Intro Paragraph",
-      "default": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns."
+      "default": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns. Every piece is thoughtfully developed to move with you, offering zero-distraction comfort with no chafe, no sag, and no see-through, so you can focus on what truly matters: your fitness, health, and overall well-being."
     },
     {
-      "type": "richtext",
-      "id": "mission_text",
-      "label": "Mission Box Text",
-      "default": "<p><strong>Move more, live better, and feel confident doing it.</strong></p><p>Because fitness should be accessible, effortless, and always comfortable.</p>"
+      "type": "header",
+      "content": "Mission Box"
+    },
+    {
+      "type": "textarea",
+      "id": "mission_quote",
+      "label": "Mission Quote",
+      "default": "Move more, live better, and feel confident doing it."
+    },
+    {
+      "type": "textarea",
+      "id": "mission_sub",
+      "label": "Mission Subtext",
+      "default": "Because fitness should be accessible, effortless, and always comfortable."
     },
     {
       "type": "header",
@@ -389,17 +389,7 @@
     {
       "type": "image_picker",
       "id": "featured_image",
-      "label": "Featured Image (Main)"
-    },
-    {
-      "type": "image_picker",
-      "id": "featured_image_2",
-      "label": "Featured Image 2"
-    },
-    {
-      "type": "image_picker",
-      "id": "featured_image_3",
-      "label": "Featured Image 3"
+      "label": "Featured Image"
     },
     {
       "type": "textarea",
@@ -446,7 +436,7 @@
   "blocks": [
     {
       "type": "value_item",
-      "name": "Value Item",
+      "name": "Value Card",
       "limit": 3,
       "settings": [
         {
