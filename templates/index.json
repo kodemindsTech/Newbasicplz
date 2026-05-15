@@ -198,7 +198,7 @@
         "subheading_weight_mb": "500",
         "padding_top_mb": 20,
         "padding_bottom_mb": 20,
-        "column_mobile": "1",
+        "column_mobile": "3",
         "gap_mb": 15
       }
     },
