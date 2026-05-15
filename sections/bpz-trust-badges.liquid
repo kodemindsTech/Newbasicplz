@@ -26,7 +26,7 @@
   display: flex;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: {{ st.column_gap }}px;
+  gap: {{ st.grid_gap }}px;
 }
 .bpz-trust-badge-item {
   flex: 1;
@@ -72,7 +72,7 @@
     padding-bottom: {{ st.padding_bottom_mb }}px;
   }
   .bpz-trust-badges__grid {
-    gap: {{ st.column_gap | divided_by: 2 }}px; /* Tighter gap for mobile */
+    gap: {{ st.grid_gap_mb }}px;
   }
   .bpz-trust-badge-inner {
     padding: 12px 5px;
@@ -155,6 +155,16 @@
     },
     {
       "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Grid Gap (Desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
       "id": "padding_top",
       "min": 0,
       "max": 100,
@@ -172,16 +182,6 @@
       "unit": "px",
       "label": "Padding Bottom",
       "default": 40
-    },
-    {
-      "type": "range",
-      "id": "column_gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "Column Gap",
-      "default": 30
     },
     {
       "type": "header",
@@ -240,6 +240,16 @@
       "unit": "px",
       "label": "Padding Top (Mobile)",
       "default": 20
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mb",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Grid Gap (Mobile)",
+      "default": 15
     },
     {
       "type": "range",
