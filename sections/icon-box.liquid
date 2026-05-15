@@ -72,15 +72,20 @@
   --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --bls-gutter-x:
   {{ column_gap }}px;
 {%- endcapture -%}
-<style>
   .bls__section-{{ section.id }} {
     --icon-width: {{ st.icon_width }}px;
     --ib-heading-font-size: {{ st.ib_h_font_size }}px;
+  }
+  .bls__section-{{ section.id }} .row > * {
+    margin-bottom: {{ st.column_margin_bottom }}px !important;
   }
   @media (max-width: 767px) {
     .bls__section-{{ section.id }} {
       --icon-width: {{ st.icon_width_mb }}px;
       --ib-heading-font-size: {{ st.ib_h_font_size_mb }}px;
+    }
+    .bls__section-{{ section.id }} .row > * {
+      margin-bottom: {{ st.column_margin_bottom_mb }}px !important;
     }
   }
 </style>
@@ -322,6 +327,26 @@
       "default": 30,
       "label": "t:sections.all.padding.column_gap",
       "id": "column_gap"
+    },
+    {
+      "type": "range",
+      "id": "column_margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Column bottom margin",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "column_margin_bottom_mb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Column bottom margin (Mobile)",
+      "default": 25
     },
     {
       "type": "header",
