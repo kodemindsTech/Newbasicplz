@@ -72,10 +72,40 @@
   --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --bls-gutter-x:
   {{ column_gap }}px;
 {%- endcapture -%}
-<style>
   .bls__section-{{ section.id }} {
     --icon-width: {{ st.icon_width }}px;
     --ib-heading-font-size: {{ st.ib_h_font_size }}px;
+    {% if st.item_bg_color != blank and st.item_bg_color != 'rgba(0,0,0,0)' %}
+      --item-bg-color: {{ st.item_bg_color }};
+    {% endif %}
+    {% if st.item_text_color != blank and st.item_text_color != 'rgba(0,0,0,0)' %}
+      --item-text-color: {{ st.item_text_color }};
+    {% endif %}
+    --item-border-radius: {{ st.item_border_radius }}px;
+    --item-padding: {{ st.item_padding }}px;
+    {% if st.item_border_color != blank and st.item_border_color != 'rgba(0,0,0,0)' %}
+      --item-border-color: {{ st.item_border_color }};
+      --item-border-width: {{ st.item_border_width }}px;
+    {% endif %}
+  }
+  .bls__section-{{ section.id }} .bls__section_shipping-inner {
+    {% if st.item_bg_color != blank and st.item_bg_color != 'rgba(0,0,0,0)' %}
+      background-color: var(--item-bg-color);
+    {% endif %}
+    {% if st.item_text_color != blank and st.item_text_color != 'rgba(0,0,0,0)' %}
+      color: var(--item-text-color);
+    {% endif %}
+    border-radius: var(--item-border-radius);
+    padding: var(--item-padding);
+    {% if st.item_border_color != blank and st.item_border_color != 'rgba(0,0,0,0)' %}
+      border: var(--item-border-width) solid var(--item-border-color);
+    {% endif %}
+  }
+  .bls__section-{{ section.id }} .bls__section_shipping-inner h3,
+  .bls__section-{{ section.id }} .bls__section_shipping-inner .ib-description {
+    {% if st.item_text_color != blank and st.item_text_color != 'rgba(0,0,0,0)' %}
+      color: inherit;
+    {% endif %}
   }
   @media (max-width: 767px) {
     .bls__section-{{ section.id }} {
@@ -113,7 +143,7 @@
             style="--animation-order: {{ forloop.index }};"
           {% endif %}
         >
-          <div class="bls__section_shipping-inner  {% if st.img_position == 'position-right' or st.img_position == 'position-left' %}d-inline-flex align-items-center h-full{% else %}d-flex{% endif %} {{ img_position }} {{ view_position }} {{ content_text_alignment }} {{ img_view }} {% if img_view == 'border' %}p-30{% endif %}">
+          <div class="bls__section_shipping-inner h-full {% if st.img_position == 'position-right' or st.img_position == 'position-left' %}d-inline-flex align-items-center{% else %}d-flex{% endif %} {{ img_position }} {{ view_position }} {{ content_text_alignment }} {{ img_view }} {% if img_view == 'border' %}p-30{% endif %}">
             <div
               class="bls__section_shipping-image bls_img-ratio"
               style="--icon-spacing: {{ icon_spacing }}px;"
@@ -494,6 +524,58 @@
           "label": "t:sections.all.horizontal_alignment.options__3.label"
         }
       ]
+    },
+    {
+      "type": "header",
+      "content": "Item Style"
+    },
+    {
+      "type": "color",
+      "id": "item_bg_color",
+      "label": "Item Background Color",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "item_text_color",
+      "label": "Item Text Color",
+      "default": "transparent"
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "label": "Item Inner Padding",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "item_border_radius",
+      "label": "Item Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "item_border_color",
+      "label": "Item Border Color",
+      "default": "transparent"
+    },
+    {
+      "type": "range",
+      "id": "item_border_width",
+      "label": "Item Border Width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1
     },
     {
       "type": "select",
