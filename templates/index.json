@@ -170,8 +170,8 @@
         "badge_6e6yz6": {
           "type": "badge",
           "settings": {
-            "heading": "4 Platforms",
-            "subheading": "Myntra · Nykaa · Ajio · Amazon"
+            "heading": "5 Platforms",
+            "subheading": "Myntra · Nykaa · Ajio · Amazon · Flipkart"
           }
         }
       },
@@ -200,69 +200,6 @@
         "padding_bottom_mb": 20,
         "column_mobile": "1",
         "gap_mb": 15
-      }
-    },
-    "icon_box_a94hU4": {
-      "type": "icon-box",
-      "blocks": {
-        "iconbox_mD8GGm": {
-          "type": "iconbox",
-          "settings": {
-            "icon_type": "svg",
-            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-truck\" viewbox=\"0 0 16 16\">\n  <path d=\"M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2\"></path>\n</svg>",
-            "heading": "FREE SHIPPING",
-            "description": ""
-          }
-        },
-        "iconbox_xpjDqD": {
-          "type": "iconbox",
-          "settings": {
-            "icon_type": "svg",
-            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-clockwise\" viewbox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z\"></path>\n  <path d=\"M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466\"></path>\n</svg>",
-            "heading": "15-DAY EASY RETURNS",
-            "description": ""
-          }
-        },
-        "iconbox_WHfMDK": {
-          "type": "iconbox",
-          "settings": {
-            "icon_type": "svg",
-            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-credit-card-2-front\" viewbox=\"0 0 16 16\">\n  <path d=\"M14 3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z\"></path>\n  <path d=\"M2 5.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5zm0 3a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5\"></path>\n</svg>",
-            "heading": "SECURE PAYMENTS",
-            "description": ""
-          }
-        }
-      },
-      "block_order": [
-        "iconbox_mD8GGm",
-        "iconbox_xpjDqD",
-        "iconbox_WHfMDK"
-      ],
-      "settings": {
-        "heading": "",
-        "heading_border": false,
-        "description": "",
-        "text_alignment": "text-center",
-        "container": "strecth-width",
-        "color_scheme": "",
-        "custom_column": 3,
-        "column_mobile": "3",
-        "column_gap": 25,
-        "icon_width": 20,
-        "icon_width_mb": 15,
-        "icon_spacing": 6,
-        "carousel_mobile": false,
-        "ib_h_font_size": 15,
-        "ib_h_font_size_mb": 10,
-        "ib_h_font_weight": "default",
-        "ib_spacing": 20,
-        "ib_desc_font_size": 10,
-        "ib_img_view": "default",
-        "img_position": "position-top",
-        "content_text_alignment": "text-center",
-        "padding_top": 20,
-        "padding_bottom": 0,
-        "reset_spacing": true
       }
     },
     "icon_box_NLUkmA": {
@@ -1700,7 +1637,6 @@
     "slideshow_XYYdkn",
     "spacing_7G3TUN",
     "bpz_trust_badges_NQMJNA",
-    "icon_box_a94hU4",
     "icon_box_NLUkmA",
     "collection_list_qrTzwR",
     "products_carousel_eaXTT8",
