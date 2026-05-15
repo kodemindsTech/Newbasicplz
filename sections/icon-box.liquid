@@ -66,11 +66,18 @@
   if st.padding_bottom > 30
     assign spb_mobile = ' spb-mobile'
   endif
+  if st.padding_top_mb > 0 or st.padding_bottom_mb > 0
+    assign spt_mobile = ''
+    assign spb_mobile = ''
+  endif
 -%}
 
 {%- capture style -%}
-  --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --bls-gutter-x:
-  {{ column_gap }}px;
+  --section-padding-top: {{ st.padding_top }}px; 
+  --section-padding-bottom: {{ st.padding_bottom }}px; 
+  --section-padding-top-mb: {{ st.padding_top_mb }}px; 
+  --section-padding-bottom-mb: {{ st.padding_bottom_mb }}px;
+  --bls-gutter-x: {{ column_gap }}px;
 {%- endcapture -%}
 <style>
   .bls__section-{{ section.id }} {
@@ -81,6 +88,8 @@
     .bls__section-{{ section.id }} {
       --icon-width: {{ st.icon_width_mb }}px;
       --ib-heading-font-size: {{ st.ib_h_font_size_mb }}px;
+      --section-padding-top: var(--section-padding-top-mb);
+      --section-padding-bottom: var(--section-padding-bottom-mb);
     }
   }
 </style>
@@ -533,6 +542,26 @@
       "type": "range",
       "id": "padding_bottom",
       "label": "t:sections.all.padding.padding_bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "label": "Padding Top (Mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "label": "Padding Bottom (Mobile)",
       "default": 0,
       "min": 0,
       "max": 100,

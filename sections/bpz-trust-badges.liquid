@@ -182,6 +182,10 @@
       ]
     },
     {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
       "type": "range",
       "id": "padding_top",
       "min": 0,
@@ -200,6 +204,32 @@
       "unit": "px",
       "label": "Padding Bottom",
       "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove default space between sections",
+      "default": false
     },
     {
       "type": "range",
@@ -260,26 +290,6 @@
       ]
     },
     {
-      "type": "range",
-      "id": "padding_top_mb",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "Padding Top (Mobile)",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_mb",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "Padding Bottom (Mobile)",
-      "default": 20
-    },
-    {
       "type": "select",
       "id": "column_mobile",
       "label": "Columns (Mobile)",
@@ -303,7 +313,7 @@
     {
       "type": "checkbox",
       "id": "reset_spacing",
-      "label": "Remove bottom spacing",
+      "label": "Remove default space between sections",
       "default": false
     }
   ],
