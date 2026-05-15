@@ -185,6 +185,7 @@
         "bg_color": "#000000",
         "text_color": "#ffffff",
         "container": "strecth-width",
+        "badge_padding_v": 15,
         "heading_size": 15,
         "heading_weight": "700",
         "subheading_size": 10,
@@ -196,6 +197,7 @@
         "subheading_weight_mb": "500",
         "column_mobile": "3",
         "gap_mb": 0,
+        "badge_padding_v_mb": 8,
         "padding_top": 13,
         "padding_bottom": 10,
         "padding_top_mb": 5,
@@ -261,7 +263,7 @@
         "ib_img_view": "default",
         "img_position": "position-top",
         "content_text_alignment": "text-center",
-        "padding_top": 0,
+        "padding_top": 21,
         "padding_bottom": 0,
         "reset_spacing": true
       }
