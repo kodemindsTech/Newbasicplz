@@ -189,17 +189,18 @@
         "heading_weight": "700",
         "subheading_size": 10,
         "subheading_weight": "500",
-        "padding_top": 13,
-        "padding_bottom": 10,
         "gap": 30,
         "heading_size_mb": 10,
         "heading_weight_mb": "700",
         "subheading_size_mb": 8,
         "subheading_weight_mb": "500",
-        "padding_top_mb": 20,
-        "padding_bottom_mb": 0,
         "column_mobile": "3",
-        "gap_mb": 0
+        "gap_mb": 0,
+        "padding_top": 13,
+        "padding_bottom": 10,
+        "padding_top_mb": 5,
+        "padding_bottom_mb": 0,
+        "reset_spacing": true
       }
     },
     "icon_box_NLUkmA": {
