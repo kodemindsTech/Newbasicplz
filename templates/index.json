@@ -116,7 +116,7 @@
         "container": "full-width",
         "slide_height": "adapt",
         "color_scheme": "default-color-scheme",
-        "image_behavior": "zoom-in",
+        "image_behavior": "none",
         "height_dk": 630,
         "height_tb": 500,
         "height_mb": 500,
