@@ -4,12 +4,14 @@
 
 <div class="bpz-trust-badges section-{{ section.id }}-padding" style="background-color: {{ st.bg_color }}; color: {{ st.text_color }};">
   <div class="container">
-    <div class="bpz-trust-badges__grid">
+    <div class="row row-cols-{{ st.gap_mb | divided_by: st.gap_mb | times: 1 }} row-cols-md-{{ section.blocks.size }} bpz-trust-badges__grid" style="--bs-gutter-x: {{ st.gap }}px; --bs-gutter-y: {{ st.gap_mb }}px;">
       {%- for block in section.blocks -%}
-        <div class="bpz-trust-badge-item" {{ block.shopify_attributes }}>
-          <div class="bpz-trust-badge-inner">
-            <h3 class="bpz-trust-badge-heading">{{ block.settings.heading }}</h3>
-            <p class="bpz-trust-badge-subheading">{{ block.settings.subheading }}</p>
+        <div class="col" {{ block.shopify_attributes }}>
+          <div class="bpz-trust-badge-item">
+            <div class="bpz-trust-badge-inner">
+              <h3 class="bpz-trust-badge-heading">{{ block.settings.heading }}</h3>
+              <p class="bpz-trust-badge-subheading">{{ block.settings.subheading }}</p>
+            </div>
           </div>
         </div>
       {%- endfor -%}
@@ -22,16 +24,8 @@
   padding-top: {{ st.padding_top }}px;
   padding-bottom: {{ st.padding_bottom }}px;
 }
-.bpz-trust-badges__grid {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  gap: {{ st.gap }}px;
-}
 .bpz-trust-badge-item {
-  flex: 1;
-  min-width: 0; /* Allow shrinking */
-  text-align: center;
+  height: 100%;
 }
 .bpz-trust-badge-inner {
   padding: 15px 10px;
