@@ -95,12 +95,25 @@
     {% if st.item_text_color != blank and st.item_text_color != 'rgba(0,0,0,0)' %}
       color: var(--item-text-color);
     {% endif %}
-    border-radius: var(--item-border-radius);
-    padding: var(--item-padding);
-    {% if st.item_border_color != blank and st.item_border_color != 'rgba(0,0,0,0)' %}
-      border: var(--item-border-width) solid var(--item-border-color);
+    {% if st.show_item_bg %}
+      background: rgba(255, 255, 255, 0.04);
+      padding: 20px 15px;
+      border-radius: 8px;
+    {% else %}
+      border-radius: var(--item-border-radius);
+      padding: var(--item-padding);
+      {% if st.item_border_color != blank and st.item_border_color != 'rgba(0,0,0,0)' %}
+        border: var(--item-border-width) solid var(--item-border-color);
+      {% endif %}
     {% endif %}
   }
+  {% if st.show_item_bg %}
+    .bls__section-{{ section.id }} .bls__section_shipping-inner:hover {
+       background: rgba(255, 255, 255, 0.07);
+       transform: translateY(-3px);
+       transition: all 0.3s ease;
+    }
+  {% endif %}
   .bls__section-{{ section.id }} .bls__section_shipping-inner h3,
   .bls__section-{{ section.id }} .bls__section_shipping-inner .ib-description {
     {% if st.item_text_color != blank and st.item_text_color != 'rgba(0,0,0,0)' %}
