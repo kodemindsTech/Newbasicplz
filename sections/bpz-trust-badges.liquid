@@ -26,7 +26,7 @@
   display: flex;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: 15px;
+  gap: {{ st.column_gap }}px;
 }
 .bpz-trust-badge-item {
   flex: 1;
@@ -72,7 +72,7 @@
     padding-bottom: {{ st.padding_bottom_mb }}px;
   }
   .bpz-trust-badges__grid {
-    gap: 8px; /* Tighter gap for mobile */
+    gap: {{ st.column_gap | divided_by: 2 }}px; /* Tighter gap for mobile */
   }
   .bpz-trust-badge-inner {
     padding: 12px 5px;
@@ -172,6 +172,16 @@
       "unit": "px",
       "label": "Padding Bottom",
       "default": 40
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Column Gap",
+      "default": 30
     },
     {
       "type": "header",
