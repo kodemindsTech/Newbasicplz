@@ -76,6 +76,39 @@
 
   --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --bls_product-item-vertical-space: 0px;
 {%- endcapture -%}
+<style>
+  .bls__product .bls__grid .bls__swiper.hover__show-nav .swipper-next-back {
+    display: block !important;
+    width: 0;
+  }
+  .bls__product .bls__grid .bls__swiper.hover__show-nav .swipper-next-back .swiper-arrow {
+    position: absolute !important;
+    top: 40% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 10;
+    background-color: var(--color-white);
+    border: 1px solid var(--border-color-base);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .bls__product .bls__grid .bls__swiper.hover__show-nav .swipper-next-back .swiper-next {
+    right: 10px !important;
+    left: auto !important;
+  }
+  .bls__product .bls__grid .bls__swiper.hover__show-nav .swipper-next-back .swiper-prev {
+    left: 10px !important;
+    right: auto !important;
+  }
+  @media (max-width: 767px) {
+    .bls__product .bls__grid .bls__swiper.hover__show-nav .swipper-next-back .swiper-arrow {
+      top: 35% !important;
+      width: 40px !important;
+      height: 40px !important;
+    }
+  }
+</style>
 <section
   class="bls__section color-{{ color_scheme }} gradient {{ spt_tablet }}{{ spb_tablet }}{{ spt_mobile }}{{ spb_mobile }} bls__product{{ reset_spacing }} {% if reveal_on_scroll %}reveal_on_scroll{% endif %} {% if section.settings.container == "full-width" or section.settings.column_gap == 0 %} not-radius {% endif %}"
   style="{{ style | strip | strip_newlines }}"
