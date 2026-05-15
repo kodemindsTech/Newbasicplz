@@ -26,7 +26,7 @@
   display: flex;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: 15px;
+  gap: {{ st.gap }}px;
 }
 .bpz-trust-badge-item {
   flex: 1;
@@ -72,7 +72,7 @@
     padding-bottom: {{ st.padding_bottom_mb }}px;
   }
   .bpz-trust-badges__grid {
-    gap: 8px; /* Tighter gap for mobile */
+    gap: {{ st.gap_mb }}px;
   }
   .bpz-trust-badge-inner {
     padding: 12px 5px;
@@ -174,6 +174,16 @@
       "default": 40
     },
     {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap between items",
+      "default": 30
+    },
+    {
       "type": "header",
       "content": "Mobile Settings"
     },
@@ -240,6 +250,16 @@
       "unit": "px",
       "label": "Padding Bottom (Mobile)",
       "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap_mb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap between items (Mobile)",
+      "default": 15
     }
   ],
   "blocks": [
