@@ -192,14 +192,14 @@
         "padding_top": 13,
         "padding_bottom": 10,
         "gap": 30,
-        "heading_size_mb": 13,
+        "heading_size_mb": 10,
         "heading_weight_mb": "700",
-        "subheading_size_mb": 9,
+        "subheading_size_mb": 8,
         "subheading_weight_mb": "500",
         "padding_top_mb": 20,
-        "padding_bottom_mb": 20,
+        "padding_bottom_mb": 16,
         "column_mobile": "3",
-        "gap_mb": 15
+        "gap_mb": 0
       }
     },
     "icon_box_NLUkmA": {
