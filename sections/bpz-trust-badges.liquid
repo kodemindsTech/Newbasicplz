@@ -12,7 +12,7 @@
   endif
 -%}
 
-<div class="bpz-trust-badges section-{{ section.id }}-padding bls__section" style="background-color: {{ st.bg_color }}; color: {{ st.text_color }};">
+<div class="bpz-trust-badges section-{{ section.id }}-padding bls__section {% if st.reset_spacing %}remove_spacing{% endif %}" style="background-color: {{ st.bg_color }}; color: {{ st.text_color }};">
   <div class="{{ container }} section-full">
     <div class="row row-cols-lg-{{ custom_column }} row-cols-{{ st.column_mobile }} bpz-trust-badges__grid text-center" style="--bs-gutter-x: {{ st.gap }}px; --bs-gutter-y: {{ st.gap_mb }}px;">
       {%- for block in section.blocks -%}
@@ -299,6 +299,12 @@
       "unit": "px",
       "label": "Gap between items (Mobile)",
       "default": 15
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove bottom spacing",
+      "default": false
     }
   ],
   "blocks": [
