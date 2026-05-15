@@ -74,6 +74,8 @@
 {%- endcapture -%}
 <style>
   .bls__section-{{ section.id }} {
+    padding-top: {{ st.padding_top }}px;
+    padding-bottom: {{ st.padding_bottom }}px;
     --icon-width: {{ st.icon_width }}px;
     --ib-heading-font-size: {{ st.ib_h_font_size }}px;
     {% if st.item_bg_color != blank and st.item_bg_color != 'rgba(0,0,0,0)' %}
@@ -123,6 +125,8 @@
   }
   @media (max-width: 767px) {
     .bls__section-{{ section.id }} {
+      padding-top: {{ st.padding_top_mb }}px;
+      padding-bottom: {{ st.padding_bottom_mb }}px;
       --icon-width: {{ st.icon_width_mb }}px;
       --ib-heading-font-size: {{ st.ib_h_font_size_mb }}px;
     }
@@ -636,6 +640,26 @@
       "id": "padding_bottom",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "label": "Padding Top (Mobile)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "label": "Padding Bottom (Mobile)",
+      "default": 20,
       "min": 0,
       "max": 100,
       "step": 1,
