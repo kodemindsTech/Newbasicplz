@@ -3,7 +3,7 @@
 -%}
 
 <div class="bpz-trust-badges section-{{ section.id }}-padding" style="background-color: {{ st.bg_color }}; color: {{ st.text_color }};">
-  <div class="container">
+  <div class="{{ st.container }} section-full">
     <div class="row row-cols-{{ st.column_mobile }} row-cols-md-{{ section.blocks.size }} bpz-trust-badges__grid" style="--bs-gutter-x: {{ st.gap }}px; --bs-gutter-y: {{ st.gap_mb }}px;">
       {%- for block in section.blocks -%}
         <div class="col" {{ block.shopify_attributes }}>
@@ -97,6 +97,30 @@
       "id": "text_color",
       "label": "Text Color",
       "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Layout",
+      "default": "container",
+      "options": [
+        {
+          "value": "container",
+          "label": "Container"
+        },
+        {
+          "value": "container-fluid",
+          "label": "Container Fluid"
+        },
+        {
+          "value": "strecth-width",
+          "label": "Stretch Width"
+        },
+        {
+          "value": "full-width",
+          "label": "Full Width"
+        }
+      ]
     },
     {
       "type": "header",
