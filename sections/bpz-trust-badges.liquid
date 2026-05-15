@@ -31,15 +31,15 @@
 
 <style>
 .section-{{ section.id }}-padding {
-  padding-top: {{ st.padding_top }}px;
-  padding-bottom: {{ st.padding_bottom }}px;
+  padding-top: {{ st.padding_top }}px !important;
+  padding-bottom: {{ st.padding_bottom }}px !important;
 }
 .bpz-trust-badge-item {
   height: 100%;
   text-align: center;
 }
 .bpz-trust-badge-inner {
-  padding: 15px 10px;
+  padding: {{ st.badge_padding_v }}px 10px;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 8px;
   height: 100%;
@@ -73,13 +73,13 @@
 
 @media (max-width: 767px) {
   .section-{{ section.id }}-padding {
-    padding-top: {{ st.padding_top_mb }}px;
-    padding-bottom: {{ st.padding_bottom_mb }}px;
+    padding-top: {{ st.padding_top_mb }}px !important;
+    padding-bottom: {{ st.padding_bottom_mb }}px !important;
   }
   .bpz-trust-badges__grid {
   }
   .bpz-trust-badge-inner {
-    padding: 10px 2px;
+    padding: {{ st.badge_padding_v_mb }}px 2px;
   }
   .bpz-trust-badge-heading {
     font-size: {{ st.heading_size_mb }}px;
@@ -131,6 +131,16 @@
           "label": "Full Width"
         }
       ]
+    },
+    {
+      "type": "range",
+      "id": "badge_padding_v",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge vertical padding",
+      "default": 15
     },
     {
       "type": "header",
@@ -259,6 +269,16 @@
       "unit": "px",
       "label": "Gap between items (Mobile)",
       "default": 15
+    },
+    {
+      "type": "range",
+      "id": "badge_padding_v_mb",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge vertical padding (Mobile)",
+      "default": 8
     },
     {
       "type": "header",
