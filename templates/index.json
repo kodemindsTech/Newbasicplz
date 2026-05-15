@@ -113,7 +113,7 @@
         "slider_item_U3jjRx"
       ],
       "settings": {
-        "container": "full-width",
+        "container": "container",
         "slide_height": "adapt",
         "color_scheme": "default-color-scheme",
         "image_behavior": "none",
