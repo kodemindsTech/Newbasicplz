@@ -39,8 +39,8 @@
         "slider_item_U3jjRx": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_7848_JPG.jpg",
-            "image_mobile": "shopify://shop_images/IMG_7851_JPG.jpg",
+            "image": "shopify://shop_images/4_1ab518c6-086c-44f8-ae9d-29e2e589b4de.png",
+            "image_mobile": "shopify://shop_images/4_d605462d-3cb8-4780-be4f-048d2f82aa38.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
@@ -62,8 +62,8 @@
         "slider_item_LmqchK": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_7849_JPG.jpg",
-            "image_mobile": "shopify://shop_images/IMG_7852_JPG.jpg",
+            "image": "shopify://shop_images/5_0f73b054-b96b-4ed5-ac77-1e0da3085923.png",
+            "image_mobile": "shopify://shop_images/5_755b58c5-97a8-4746-9382-dd99ec305c20.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
@@ -85,8 +85,8 @@
         "slider_item_DMPNta": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_7850_JPG.jpg",
-            "image_mobile": "shopify://shop_images/IMG_7853_JPG.jpg",
+            "image": "shopify://shop_images/6_3638ca40-12c7-446d-88d4-385694fe450a.png",
+            "image_mobile": "shopify://shop_images/6_2ec86ede-26bb-4b9d-8356-1827138d4fe7.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
@@ -900,7 +900,8 @@
         "container": "strecth-width",
         "heading": "OUR VALUES",
         "intro_text": "At BASICPLZ, we believe in the power of simplicity and the strength of movement. Our sportswear redefines everyday essentials by blending functionality with modern design—engineered for the Indian body, not resized from foreign patterns.",
-        "mission_text": "<p><strong>Move more, live better, and feel confident doing it.</strong></p><p>Because fitness should be accessible, effortless, and always comfortable.</p>",
+        "mission_quote": "Move more, live better, and feel confident doing it.",
+        "mission_sub": "Because fitness should be accessible, effortless, and always comfortable.",
         "featured_image": "shopify://shop_images/About_us_2_desktop_1.png",
         "overlay_text": "",
         "bg_color": "#ffffff",
