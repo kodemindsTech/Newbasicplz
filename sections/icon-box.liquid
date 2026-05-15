@@ -74,8 +74,6 @@
 {%- endcapture -%}
 <style>
   .bls__section-{{ section.id }} {
-    padding-top: {{ st.padding_top }}px;
-    padding-bottom: {{ st.padding_bottom }}px;
     --icon-width: {{ st.icon_width }}px;
     --ib-heading-font-size: {{ st.ib_h_font_size }}px;
     {% if st.item_bg_color != blank and st.item_bg_color != 'rgba(0,0,0,0)' %}
@@ -85,7 +83,8 @@
       --item-text-color: {{ st.item_text_color }};
     {% endif %}
     --item-border-radius: {{ st.item_border_radius }}px;
-    --item-padding: {{ st.item_padding }}px;
+    --item-padding-top: {{ st.item_padding_top }}px;
+    --item-padding-bottom: {{ st.item_padding_bottom }}px;
     {% if st.item_border_color != blank and st.item_border_color != 'rgba(0,0,0,0)' %}
       --item-border-color: {{ st.item_border_color }};
       --item-border-width: {{ st.item_border_width }}px;
@@ -104,7 +103,10 @@
       border-radius: 8px;
     {% else %}
       border-radius: var(--item-border-radius);
-      padding: var(--item-padding);
+      padding-top: var(--item-padding-top);
+      padding-bottom: var(--item-padding-bottom);
+      padding-left: 15px;
+      padding-right: 15px;
       {% if st.item_border_color != blank and st.item_border_color != 'rgba(0,0,0,0)' %}
         border: var(--item-border-width) solid var(--item-border-color);
       {% endif %}
@@ -125,8 +127,6 @@
   }
   @media (max-width: 767px) {
     .bls__section-{{ section.id }} {
-      padding-top: {{ st.padding_top_mb }}px;
-      padding-bottom: {{ st.padding_bottom_mb }}px;
       --icon-width: {{ st.icon_width_mb }}px;
       --ib-heading-font-size: {{ st.ib_h_font_size_mb }}px;
     }
@@ -567,13 +567,23 @@
     },
     {
       "type": "range",
-      "id": "item_padding",
-      "label": "Item Inner Padding",
+      "id": "item_padding_top",
+      "label": "Item Padding Top",
       "min": 0,
-      "max": 50,
+      "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "item_padding_bottom",
+      "label": "Item Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 10
     },
     {
       "type": "range",
@@ -640,26 +650,6 @@
       "id": "padding_bottom",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 0,
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_top_mb",
-      "label": "Padding Top (Mobile)",
-      "default": 20,
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_mb",
-      "label": "Padding Bottom (Mobile)",
-      "default": 20,
       "min": 0,
       "max": 100,
       "step": 1,
