@@ -867,6 +867,7 @@
         "content_width": 50,
         "car_gap": 30,
         "carousel_item_desktop": 4,
+        "item_mobile": 2,
         "autoplay": false,
         "loop": false,
         "show_arrow": false,
