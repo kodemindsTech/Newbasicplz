@@ -79,6 +79,46 @@
     #bls__swiper-{{ section.id }} .swiper-slide {
       width: calc((100% - {{ spacing_mobile }}px * ({{ st.item_mobile }} - 1)) / {{ st.item_mobile }}) !important;
     }
+    #bls__swiper-{{ section.id }} .bls-shopable-product {
+      left: 0.6rem !important;
+      right: 0.6rem !important;
+      bottom: 0.6rem !important;
+      padding: 0.5rem !important;
+      border-radius: 4px !important;
+    }
+    #bls__swiper-{{ section.id }} .bls-shopable-product::after {
+      border-radius: 4px !important;
+    }
+    #bls__swiper-{{ section.id }} .bls-shopable-product_image {
+      width: 2.8rem !important;
+      height: 2.8rem !important;
+      margin-right: 6px !important;
+    }
+    #bls__swiper-{{ section.id }} .bls-shopable-product-name {
+      font-size: 1.1rem !important;
+      line-height: 1.2 !important;
+      margin-bottom: 2px !important;
+    }
+    #bls__swiper-{{ section.id }} .bls__product-price {
+      margin-top: 0px !important;
+      gap: 2px !important;
+    }
+    #bls__swiper-{{ section.id }} .price__regular.price {
+      font-size: 1.1rem !important;
+      line-height: 1.2 !important;
+    }
+    #bls__swiper-{{ section.id }} .price__sale {
+      gap: 2px !important;
+      line-height: 1.1 !important;
+    }
+    #bls__swiper-{{ section.id }} .price-item.compare-price {
+      font-size: 0.9rem !important;
+    }
+    #bls__swiper-{{ section.id }} .price-save-badge {
+      font-size: 8px !important;
+      padding: 1px 3px !important;
+      border-radius: 2px !important;
+    }
   }
 </style>
 <section
