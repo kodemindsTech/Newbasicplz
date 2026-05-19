@@ -632,7 +632,7 @@
         "aspect_ratio": "4/5",
         "item_desktop": 4,
         "item_tablet": 2,
-        "item_mobile": 1.5,
+        "item_mobile": 2,
         "column_gap": 0,
         "autoplay": false,
         "loop": true,
