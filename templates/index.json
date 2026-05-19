@@ -1271,7 +1271,7 @@
         "text_alignment": "text-center",
         "mobile_text_alignment": "text-center",
         "columns_desktop": 4,
-        "columns_mobile": "2",
+        "columns_mobile": "4",
         "column_gap": 30,
         "original_image_size": false,
         "remove_circle_background": false,
