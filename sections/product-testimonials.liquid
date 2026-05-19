@@ -66,63 +66,55 @@
   {% endif %}
   --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;
 {%- endcapture -%}
-
-{%- liquid
-  assign spacing_mobile = gap_carousel
-  if gap_carousel > 15
-    assign spacing_mobile = 15
-  endif
--%}
 <style>
   @media (max-width: 767px) {
-    {% if st.item_mobile == 2 %}
-      #shopify-section-{{ section.id }} .bls__tes-item-product.framed .tes-content-info,
-      #shopify-section-{{ section.id }} .tes-content-info {
-        padding: 15px 12px !important;
-      }
-      #shopify-section-{{ section.id }} .bls__tes-rate i {
-        font-size: 11px !important;
-      }
-      #shopify-section-{{ section.id }} .bls__tes-author {
-        font-size: 12px !important;
-      }
-      #shopify-section-{{ section.id }} .verified-buyer {
-        font-size: 9px !important;
-      }
-      #shopify-section-{{ section.id }} .desc-quote-info {
-        font-size: 11px !important;
-        line-height: 1.3 !important;
-      }
-      #shopify-section-{{ section.id }} .item-product-testimonial {
-        margin-top: 10px !important;
-        padding-top: 10px !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        text-align: center !important;
-      }
-      #shopify-section-{{ section.id }} .product-testimonial-image {
-        width: 45px !important;
-        margin-right: 0 !important;
-        margin-bottom: 6px !important;
-      }
-      #shopify-section-{{ section.id }} .product-testimonial-info {
-        text-align: center !important;
-      }
-      #shopify-section-{{ section.id }} .product-testimonial-info .bls__product-name {
-        font-size: 10px !important;
-        margin-bottom: 2px !important;
-      }
-      #shopify-section-{{ section.id }} .product-testimonial-info .price {
-        font-size: 9px !important;
-      }
-      #shopify-section-{{ section.id }} .bls__quote-info .d-flex.flex-wrap {
-        justify-content: center !important;
-        gap: 5px !important;
-        margin-bottom: 10px !important;
-      }
-    {% endif %}
+    #shopify-section-{{ section.id }} .tes-content-info {
+      padding: 15px !important;
+    }
+    #shopify-section-{{ section.id }} .bls__tes-item-product.framed .tes-content-info {
+      padding: 15px !important;
+    }
+    #shopify-section-{{ section.id }} .bls__quote-info .bls__tes-author {
+      font-size: 13px !important;
+    }
+    #shopify-section-{{ section.id }} .bls__quote-info .verified-buyer {
+      font-size: 11px !important;
+    }
+    #shopify-section-{{ section.id }} .bls__quote-info .d-flex {
+      margin-bottom: 10px !important;
+      gap: 6px !important;
+      justify-content: {% if text_align == 'text-left' %}flex-start{% elsif text_align == 'text-right' %}flex-end{% else %}center{% endif %} !important;
+    }
+    #shopify-section-{{ section.id }} .desc-quote-info {
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+    }
+    #shopify-section-{{ section.id }} .bls__tes-rate.stars i {
+      font-size: 11px !important;
+    }
+    #shopify-section-{{ section.id }} .item-product-testimonial {
+      margin-top: 15px !important;
+      padding-top: 15px !important;
+    }
+    #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-image {
+      width: 40px !important;
+      margin-right: 8px !important;
+    }
+    #shopify-section-{{ section.id }} .item-product-testimonial .bls__product-name,
+    #shopify-section-{{ section.id }} .item-product-testimonial .bls__product-name a {
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+      margin-bottom: 3px !important;
+    }
+    #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price .price {
+      font-size: 11px !important;
+    }
+    #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price .compare-price {
+      font-size: 10px !important;
+    }
   }
 </style>
+
 <section
   class="color-{{ color_scheme }} gradient bls__section {{ spt_tablet }}{{ spb_tablet }}{{ spt_mobile }}{{ spb_mobile }} bls__testimonials-product {{ reset_spacing }} {% if reveal_on_scroll %}reveal_on_scroll{% endif %}"
   style="{{ style | strip | strip_newlines }}"
@@ -152,7 +144,7 @@
         data-section-id="{{ section.id }}"
         data-autoplay="{{ autoplay }}"
         data-loop="{{ loop }}"
-        data-mobile="{{ st.item_mobile }}"
+        data-mobile="{{ st.carousel_item_mobile | default: 2 }}"
         data-tablet="{% if item_desktop > 1 %}{% if st.img_position == 'position-left' or st.img_position == 'position-right' %}1{% else %}2{% endif %}{% else %}1{% endif %}"
         data-desktop="{{ item_desktop }}"
         data-spacing="{{ gap_carousel }}"
@@ -493,20 +485,27 @@
     {
       "type": "range",
       "min": 1,
-      "max": 6,
+      "max": 4,
       "step": 1,
       "id": "carousel_item_desktop",
       "default": 3,
       "label": "t:sections.testimonials.settings.carousel_item_desktop.label"
     },
     {
-      "type": "range",
-      "id": "item_mobile",
+      "type": "select",
+      "id": "carousel_item_mobile",
       "label": "Items on Mobile",
-      "min": 1,
-      "max": 2,
-      "step": 1,
-      "default": 2
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Item"
+        },
+        {
+          "value": "2",
+          "label": "2 Items"
+        }
+      ]
     },
     {
       "type": "checkbox",

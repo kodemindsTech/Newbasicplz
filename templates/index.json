@@ -707,8 +707,12 @@
         "color_scheme": "",
         "section_type": "carousel",
         "custom_column": 5,
+<<<<<<< HEAD
         "item_mobile": 2.5,
-        "hide_product_mobile": true,
+        "hide_product_mobile": false,
+=======
+        "item_mobile": 2,
+>>>>>>> f458cf9086343255b67ab4b0cde74f2872d1c372
         "column_gap": 30,
         "aspect_ratio": "custom_aspect_ratio",
         "custom_ratio": "3:5",
@@ -718,7 +722,7 @@
         "carousel_pagination": "carousel_none",
         "padding_top": 32,
         "padding_bottom": 0,
-        "reset_spacing": true
+        "reset_spacing": false
       }
     },
     "collection_tab_Uxi4jp": {
@@ -863,13 +867,14 @@
         "content_width": 50,
         "car_gap": 30,
         "carousel_item_desktop": 4,
+        "carousel_item_mobile": "2",
         "autoplay": false,
         "loop": false,
         "show_arrow": false,
         "reveal_on_scroll": false,
         "carousel_pagination": "carousel_none",
-        "padding_top": 0,
-        "padding_bottom": 0,
+        "padding_top": 50,
+        "padding_bottom": 34,
         "reset_spacing": true
       }
     },
