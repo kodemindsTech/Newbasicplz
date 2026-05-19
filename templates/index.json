@@ -706,6 +706,7 @@
         "section_type": "carousel",
         "custom_column": 5,
         "item_mobile": 2.5,
+        "hide_product_mobile": false,
         "column_gap": 30,
         "aspect_ratio": "custom_aspect_ratio",
         "custom_ratio": "3:5",
