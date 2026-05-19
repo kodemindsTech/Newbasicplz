@@ -68,6 +68,19 @@
 {%- capture style -%}
     --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --bls-gutter-x: {{ column_gap }}px;
   {%- endcapture -%}
+{%- liquid
+  assign spacing_mobile = column_gap
+  if column_gap > 15
+    assign spacing_mobile = 15
+  endif
+-%}
+<style>
+  @media (max-width: 767px) {
+    #bls__swiper-{{ section.id }} .swiper-slide {
+      width: calc((100% - {{ spacing_mobile }}px * ({{ st.item_mobile }} - 1)) / {{ st.item_mobile }}) !important;
+    }
+  }
+</style>
 <section
   class="{% if settings.image_style != blank and section.settings.container != "full-width" %} radius {% endif %} color-{{ color_scheme }} gradient bls__section {{ spt_tablet }}{{ spb_tablet }}{{ spt_mobile }}{{ spb_mobile }} bls__shopable {{ reset_spacing }}"
   style="{{ style | strip | strip_newlines }}"
@@ -95,7 +108,7 @@
           data-section-id="{{ section.id }}"
           data-autoplay="{{ carousel_autoplay }}"
           data-loop="{{ carousel_loop }}"
-          data-mobile="auto"
+          data-mobile="{{ st.item_mobile }}"
           data-tablet="auto"
           data-desktop="{{ custom_column }}"
           data-spacing="{{ column_gap }}"
@@ -496,6 +509,15 @@
       "max": 6,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "range",
+      "id": "item_mobile",
+      "label": "Items on Mobile",
+      "min": 1,
+      "max": 3,
+      "step": 0.5,
+      "default": 2.5
     },
     {
       "type": "range",
