@@ -344,24 +344,23 @@
 
     .block-{{ block.id }} .bls__custom-reviews-summary {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: {{ bk_st.alignment_desktop | replace: 'left', 'flex-start' | replace: 'right', 'flex-end' }};
       text-decoration: none;
       color: inherit;
+      gap: 8px;
     }
 
-    /* Judge.me */
     .block-{{ block.id }} .jdgm-prev-badge {
       display: flex !important;
       align-items: center !important;
-      gap: 4px !important;
+      gap: 6px !important;
       margin: 0 !important;
-      pointer-events: auto !important;
     }
 
-    .block-{{ block.id }} .jdgm-prev-badge__stars {
-      margin: 0 !important;
+    /* hide default Judge.me text */
+    .block-{{ block.id }} .jdgm-prev-badge__text {
+      display: none !important;
     }
 
     .block-{{ block.id }} .jdgm-star {
@@ -369,18 +368,16 @@
       color: #F5A623 !important;
     }
 
-    .block-{{ block.id }} .jdgm-prev-badge__text {
-      display: inline !important;
-      font-size: {{ bk_st.text_size_desktop }}px !important;
-      font-weight: 700 !important;
-      color: #222 !important;
-      text-decoration: underline;
+    .block-{{ block.id }} .custom-rating {
+      font-size: {{ bk_st.text_size_desktop }}px;
+      font-weight: 700;
+      color: #2167BD;
     }
 
-    .block-{{ block.id }} a {
-      pointer-events: auto !important;
-      cursor: pointer !important;
-      text-decoration: none !important;
+    .block-{{ block.id }} .custom-reviews {
+      font-size: {{ bk_st.text_size_desktop }}px;
+      color: #2167BD;
+      text-decoration: underline;
     }
 
     @media (max-width: 767px) {
@@ -392,32 +389,28 @@
         font-size: {{ bk_st.star_size_mobile }}px !important;
       }
 
-      .block-{{ block.id }} .jdgm-prev-badge__text {
-        font-size: {{ bk_st.text_size_mobile }}px !important;
+      .block-{{ block.id }} .custom-rating,
+      .block-{{ block.id }} .custom-reviews {
+        font-size: {{ bk_st.text_size_mobile }}px;
       }
     }
   </style>
 
-  <a href="#judgeme_product_reviews" class="bls__custom-reviews-summary pointer">
+  <a href="#judgeme_product_reviews" class="bls__custom-reviews-summary">
+    
     <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">
       {{ product.metafields.judgeme.badge }}
     </div>
-  </a>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const link = document.querySelector('.block-{{ block.id }} a[href="#judgeme_product_reviews"]');
-      if (link) {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          const target = document.getElementById('judgeme_product_reviews');
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      }
-    });
-  </script>
+    <span class="custom-rating">
+      {{ product.metafields.judgeme.all_reviews_rating | default: 4.8 }}
+    </span>
+
+    <span class="custom-reviews">
+      {{ product.metafields.judgeme.all_reviews_count | default: 18 }} reviews
+    </span>
+
+  </a>
 </div>
                   {%- when 'review_sold' -%}
                     <style>
