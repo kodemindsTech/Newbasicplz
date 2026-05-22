@@ -400,8 +400,11 @@
 
   <a href="#judgeme_product_reviews" class="bls__custom-reviews-summary pointer">
     <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">
-      {{ product.metafields.judgeme.badge }}
+      {{ product.metafields.judgeme.badge }}  <span class="custom-reviews">
+      {{ product.metafields.judgeme.all_reviews_count | default: 18 }} reviews
+    </span>
     </div>
+
   </a>
 
   <script>
