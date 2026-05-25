@@ -12,7 +12,7 @@
 <section
   class="bls__section color-{{ color_scheme }} gradient section-{{ section.id }} {% if st.reset_spacing %}remove_spacing{% endif %}"
   id="{{ section.id }}"
-  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
+  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --section-padding-top-mobile: {{ st.padding_top_mobile | default: st.padding_top }}px; --section-padding-bottom-mobile: {{ st.padding_bottom_mobile | default: st.padding_bottom }}px;"
 >
   <div class="{{ container }} section-full">
 
@@ -43,11 +43,10 @@
         {%- for block in blocks -%}
           <div class="swiper-slide shop-by-shade-item" {{ block.shopify_attributes }}>
             <div class="shade-card">
+              <a href="{{ block.settings.link | default: '#' }}" class="shade-entire-link" style="text-decoration: none; display: block;">
 
-              <!-- Clickable Image -->
-              <div class="shade-image">
-                <a href="{{ block.settings.link | default: '#' }}" class="shade-image-link">
-
+                <!-- Clickable Image -->
+                <div class="shade-image">
                   {%- if block.settings.image != blank -%}
                     <div class="bls__responsive-image bls-image-js" style="--aspect-ratio: {{ st.aspect_ratio }};">
                       {{
@@ -60,35 +59,33 @@
                     {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' | style: '--aspect-ratio: 1/1;' }}
                   {%- endif -%}
 
-                </a>
-              </div>
+                  <!-- Overlay Text Hidden per user request -->
+                  {%- comment -%}
+                  <div class="shade-overlay-content">
+                    {%- if block.settings.title != blank -%}
+                      <h3>{{ block.settings.title }}</h3>
+                    {%- endif -%}
 
-              <!-- Bottom CTA -->
-              {%- if block.settings.title != blank or block.settings.description != blank or block.settings.link_label != blank -%}
-              <div
-                class="shade-content"
-                style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
-              >
-                {%- if block.settings.title != blank -%}
-                  <h3 class="shade-title" style="color: {{ block.settings.text_color }};">{{ block.settings.title }}</h3>
-                {%- endif -%}
+                    {%- if block.settings.description != blank -%}
+                      <p>{{ block.settings.description }}</p>
+                    {%- endif -%}
+                  </div>
+                  {%- endcomment -%}
+                </div>
 
-                {%- if block.settings.description != blank -%}
-                  <p class="shade-desc" style="color: {{ block.settings.text_color }};">{{ block.settings.description }}</p>
-                {%- endif -%}
-
-                {%- if block.settings.link_label != blank -%}
-                <a
-                  href="{{ block.settings.link | default: '#' }}"
-                  class="shade-link"
-                  style="color: {{ block.settings.text_color }};"
+                <!-- Bottom CTA -->
+                <div
+                  class="shade-content"
+                  style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
                 >
-                  {{ block.settings.link_label }}
-                </a>
-                {%- endif -%}
-              </div>
-              {%- endif -%}
-
+                  <span
+                    class="shade-link"
+                    style="color: {{ block.settings.text_color }};"
+                  >
+                    {{ block.settings.link_label | default: 'Shop Now' }}
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
         {%- endfor -%}
@@ -139,27 +136,35 @@
   transform: scale(1.05);
 }
 
+.section-{{ section.id }} .shade-overlay-content {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  z-index: 2;
+  max-width: 70%;
+  color: {{ block.settings.text_color }};
+}
+
+.section-{{ section.id }} .shade-overlay-content h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.section-{{ section.id }} .shade-overlay-content p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: inherit;
+}
+
 .section-{{ section.id }} .shade-content {
   padding: 20px;
   min-height: 90px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.section-{{ section.id }} .shade-title {
-  font-size: 24px;
-  font-weight: 700;
-  margin: 0 0 10px;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.section-{{ section.id }} .shade-desc {
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0 0 15px;
+  align-items: center;
 }
 
 .section-{{ section.id }} .shade-link {
@@ -195,15 +200,21 @@
 
 @media (max-width: 767px) {
   .section-{{ section.id }} {
-    padding-top: {{ st.padding_top_mb | default: st.padding_top }}px !important;
-    padding-bottom: {{ st.padding_bottom_mb | default: st.padding_bottom }}px !important;
+    padding-top: var(--section-padding-top-mobile);
+    padding-bottom: var(--section-padding-bottom-mobile);
   }
 
-  .section-{{ section.id }} .shade-title {
+  .section-{{ section.id }} .shade-overlay-content {
+    top: 15px;
+    left: 15px;
+    max-width: 80%;
+  }
+
+  .section-{{ section.id }} .shade-overlay-content h3 {
     font-size: 20px;
   }
 
-  .section-{{ section.id }} .shade-desc {
+  .section-{{ section.id }} .shade-overlay-content p {
     font-size: 12px;
   }
 
@@ -268,54 +279,24 @@
       ]
     },
     {
-      "type": "header",
-      "content": "Section Padding"
-    },
-    {
       "type": "range",
-      "id": "padding_top",
-      "label": "Padding Top",
-      "default": 50,
-      "min": 0,
-      "max": 100,
-      "step": 2,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding Bottom",
-      "default": 0,
-      "min": 0,
-      "max": 100,
-      "step": 2,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_top_mb",
-      "label": "Padding Top (Mobile)",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
       "default": 30,
       "min": 0,
       "max": 100,
-      "step": 2,
+      "step": 5,
       "unit": "px"
     },
     {
       "type": "range",
-      "id": "padding_bottom_mb",
-      "label": "Padding Bottom (Mobile)",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
       "default": 0,
       "min": 0,
       "max": 100,
-      "step": 2,
+      "step": 5,
       "unit": "px"
-    },
-    {
-      "type": "checkbox",
-      "id": "reset_spacing",
-      "label": "Remove Default Spacing",
-      "default": false
     }
   ],
   "blocks": [
