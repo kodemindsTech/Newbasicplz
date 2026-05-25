@@ -573,8 +573,8 @@
             "image": "shopify://shop_images/IMG_8204.JPG_1.jpg",
             "shade_bg_color": "#7a2e31",
             "text_color": "#ffffff",
-            "title": "DUSTY ROSE",
-            "description": "Grace in every move, confidence in every step.",
+            "title": "",
+            "description": "",
             "link_label": "Shop DUSTY ROSE",
             "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189141385458"
           }
@@ -585,8 +585,8 @@
             "image": "shopify://shop_images/IMG_8205_JPG.jpg",
             "shade_bg_color": "#bc3f5a",
             "text_color": "#ffffff",
-            "title": "HOT PINK",
-            "description": "Bold energy designed for women who stand out.",
+            "title": "",
+            "description": "",
             "link_label": "Shop HOT PINK",
             "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189347299570"
           }
@@ -597,8 +597,8 @@
             "image": "shopify://shop_images/IMG_8203_JPG.jpg",
             "shade_bg_color": "#ebebeb",
             "text_color": "#111111",
-            "title": "MARSHMALLOW",
-            "description": "Minimal comfort crafted for effortless everyday performance.",
+            "title": "",
+            "description": "",
             "link_label": "Shop MARSHMALLO",
             "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F105001943282&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189347266802&sort_by=created-descending"
           }
@@ -609,8 +609,8 @@
             "image": "shopify://shop_images/IMG_8202.JPG_1.jpg",
             "shade_bg_color": "#e1bb28",
             "text_color": "#ffffff",
-            "title": "MornIng glory",
-            "description": "Bright, fresh, and made to power your active lifestyle.",
+            "title": "",
+            "description": "",
             "link_label": "Shop MornIng glory",
             "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189347332338&sort_by=created-descending"
           }
@@ -621,8 +621,8 @@
             "image": "shopify://shop_images/1_2.png",
             "shade_bg_color": "#a84c4b",
             "text_color": "#ffffff",
-            "title": "Power Coral",
-            "description": "Earth pigment, famously used since the Renaissance. It is deep, rich brown-orange ideal for skin tones in art, or as a cozy, grounding color",
+            "title": "",
+            "description": "",
             "link_label": "Shop Power Coral",
             "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F105002303730&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F104992538866&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F171698127090&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F142388789490&sort_by=created-descending"
           }
@@ -682,8 +682,19 @@
         "container": "container-fluid",
         "color_scheme": "default-color-scheme",
         "aspect_ratio": "4/5",
-        "padding_top_mobile": 30,
-        "padding_bottom_mobile": 0
+        "item_desktop": 5,
+        "item_tablet": 2,
+        "item_mobile": 1.5,
+        "column_gap": 0,
+        "autoplay": false,
+        "loop": false,
+        "show_arrows": true,
+        "show_pagination": true,
+        "padding_top": 50,
+        "padding_bottom": 0,
+        "padding_top_mb": 30,
+        "padding_bottom_mb": 0,
+        "reset_spacing": false
       }
     },
     "shopable_video_4yVjtz": {
