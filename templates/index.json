@@ -691,7 +691,7 @@
         "show_arrows": true,
         "show_pagination": false,
         "padding_top": 50,
-        "padding_bottom": 50,
+        "padding_bottom": 0,
         "reset_spacing": false
       }
     },
@@ -768,7 +768,7 @@
         "carousel_loop": false,
         "carousel_arrows": true,
         "carousel_pagination": "carousel_none",
-        "padding_top": 32,
+        "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": true
       }
