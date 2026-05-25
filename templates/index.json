@@ -690,6 +690,8 @@
         "loop": false,
         "show_arrows": true,
         "show_pagination": true,
+        "content_padding_desktop": 20,
+        "content_padding_mobile": 15,
         "padding_top": 50,
         "padding_bottom": 0,
         "padding_top_mb": 30,
@@ -849,7 +851,7 @@
           "type": "testimonials",
           "settings": {
             "image": "shopify://shop_images/1_d38c0fb3-dbf6-4115-a789-50bca1f4499f.jpg",
-            "description": "<p>The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs. Best activewear investment I've made this year!</p>",
+            "description": "<p>The Cloud Stride flared pants are like a second skin. So buttery soft but still gives enough compression. I wear them from gym to coffee runs.</p>",
             "text_name": "Ishani M.",
             "product_item": "cloud-stride-pants-flared-yoga-pants-for-women-2"
           }
@@ -858,7 +860,7 @@
           "type": "testimonials",
           "settings": {
             "image": "shopify://shop_images/6_b47ff7c4-5cba-4514-bdf8-7297c84d7342.jpg",
-            "description": "<p>The fit of this sports bra is incredible. It offers great support while still feeling super comfortable. The straps sit perfectly without digging in, and the fabric is soft yet holds everything in place. Perfect for workouts or all-day wear. Dries really fast too!</p>",
+            "description": "<p>The fit of this sports bra is incredible. It offers great support while still feeling super comfortable. Perfect for workouts or all-day wear. Dries really fast too!</p>",
             "text_name": "Kritika G.",
             "product_item": "elevate-bra-air-force"
           }
