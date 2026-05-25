@@ -60,28 +60,24 @@
                     {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' | style: '--aspect-ratio: 1/1;' }}
                   {%- endif -%}
 
-                  <!-- Overlay Text -->
-                  {%- if block.settings.title != blank or block.settings.description != blank -%}
-                  <div class="shade-overlay-content">
-                    {%- if block.settings.title != blank -%}
-                      <h3>{{ block.settings.title }}</h3>
-                    {%- endif -%}
-
-                    {%- if block.settings.description != blank -%}
-                      <p>{{ block.settings.description }}</p>
-                    {%- endif -%}
-                  </div>
-                  {%- endif -%}
-
                 </a>
               </div>
 
               <!-- Bottom CTA -->
-              {%- if block.settings.link_label != blank -%}
+              {%- if block.settings.title != blank or block.settings.description != blank or block.settings.link_label != blank -%}
               <div
                 class="shade-content"
                 style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
               >
+                {%- if block.settings.title != blank -%}
+                  <h3 class="shade-title" style="color: {{ block.settings.text_color }};">{{ block.settings.title }}</h3>
+                {%- endif -%}
+
+                {%- if block.settings.description != blank -%}
+                  <p class="shade-desc" style="color: {{ block.settings.text_color }};">{{ block.settings.description }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.link_label != blank -%}
                 <a
                   href="{{ block.settings.link | default: '#' }}"
                   class="shade-link"
@@ -89,6 +85,7 @@
                 >
                   {{ block.settings.link_label }}
                 </a>
+                {%- endif -%}
               </div>
               {%- endif -%}
 
@@ -142,35 +139,27 @@
   transform: scale(1.05);
 }
 
-.section-{{ section.id }} .shade-overlay-content {
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  z-index: 2;
-  max-width: 70%;
-  color: {{ block.settings.text_color }};
-}
-
-.section-{{ section.id }} .shade-overlay-content h3 {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 10px;
-  line-height: 1.2;
-  color: inherit;
-}
-
-.section-{{ section.id }} .shade-overlay-content p {
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0;
-  color: inherit;
-}
-
 .section-{{ section.id }} .shade-content {
   padding: 20px;
   min-height: 90px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.section-{{ section.id }} .shade-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.section-{{ section.id }} .shade-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 15px;
 }
 
 .section-{{ section.id }} .shade-link {
@@ -210,17 +199,11 @@
     padding-bottom: {{ st.padding_bottom_mb | default: st.padding_bottom }}px !important;
   }
 
-  .section-{{ section.id }} .shade-overlay-content {
-    top: 15px;
-    left: 15px;
-    max-width: 80%;
-  }
-
-  .section-{{ section.id }} .shade-overlay-content h3 {
+  .section-{{ section.id }} .shade-title {
     font-size: 20px;
   }
 
-  .section-{{ section.id }} .shade-overlay-content p {
+  .section-{{ section.id }} .shade-desc {
     font-size: 12px;
   }
 
