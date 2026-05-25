@@ -679,12 +679,11 @@
         "heading": "Shop Your Shade",
         "description": "",
         "text_alignment": "left",
-        "container": "strecth-width",
+        "container": "container-fluid",
         "color_scheme": "default-color-scheme",
         "aspect_ratio": "4/5",
-        "padding_top": 50,
-        "padding_bottom": 0,
-        "reset_spacing": true
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 0
       }
     },
     "shopable_video_4yVjtz": {
