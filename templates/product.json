@@ -470,7 +470,7 @@
           "settings": {
             "title": "Care Information",
             "tab_content": "content",
-            "content": "<p>{{ product.metafields.custom.care_information | metafield_tag }}</p>",
+            "content": "{{ product.metafields.custom.care_information_2 | metafield_tag }}",
             "page": ""
           }
         },
