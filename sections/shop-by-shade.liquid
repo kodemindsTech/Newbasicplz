@@ -167,10 +167,10 @@
 }
 
 .section-{{ section.id }} .shade-content {
-  padding: 20px;
-  min-height: 90px;
+  padding: {{ st.content_padding_desktop | default: 20 }}px;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .section-{{ section.id }} .shade-link {
@@ -225,8 +225,7 @@
   }
 
   .section-{{ section.id }} .shade-content {
-    padding: 15px;
-    min-height: 70px;
+    padding: {{ st.content_padding_mobile | default: 15 }}px;
   }
 }
 </style>
@@ -349,6 +348,30 @@
       "id": "show_pagination",
       "label": "Show Pagination Bullets",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bottom Box Padding"
+    },
+    {
+      "type": "range",
+      "id": "content_padding_desktop",
+      "label": "Padding (Desktop)",
+      "default": 20,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "content_padding_mobile",
+      "label": "Padding (Mobile)",
+      "default": 15,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
     },
     {
       "type": "header",
