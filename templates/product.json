@@ -98,7 +98,6 @@
         },
         "custom_reviews_summary_YfVtwh": {
           "type": "custom_reviews_summary",
-          "disabled": true,
           "settings": {
             "rating_metafield": "custom.rating",
             "count_metafield": "custom.reviews_count",
@@ -127,6 +126,7 @@
         },
         "judge_me_reviews_preview_badge_gQqBix": {
           "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
           "settings": {}
         },
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef": {
@@ -470,7 +470,7 @@
           "settings": {
             "title": "Care Information",
             "tab_content": "content",
-            "content": "<p>{{ product.metafields.custom.care_information | metafield_tag }}</p>",
+            "content": "{{ product.metafields.custom.care_information_2 | metafield_tag }}",
             "page": ""
           }
         },

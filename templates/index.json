@@ -430,8 +430,8 @@
         "slider_item_CjPeJq": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_7854_JPG.jpg",
-            "image_mobile": "shopify://shop_images/IMG_7855.JPG_1.jpg",
+            "image": "shopify://shop_images/Desktop_banner_size.png",
+            "image_mobile": "shopify://shop_images/Mobile_size.png",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
@@ -474,11 +474,11 @@
         "description_spacing": 30,
         "design": "s-text-overlay-image",
         "reset_color_mb": false,
-        "show_arrow_desktop": true,
+        "show_arrow_desktop": false,
         "show_arrow_mobile": false,
         "show_bullet_desktop": false,
-        "show_bullet_mobile": true,
-        "autoplay": true,
+        "show_bullet_mobile": false,
+        "autoplay": false,
         "autorotate_speed": 5,
         "padding_top": 0,
         "padding_bottom": 0,
@@ -494,7 +494,7 @@
         "text_alignment": "text-left",
         "container": "strecth-width",
         "color_scheme": "",
-        "collection": "all-activewear-for-women",
+        "collection": "bestseller",
         "limit_products": 8,
         "item_desktop": 5,
         "column_gap": 30,
@@ -567,6 +567,54 @@
     "shop_by_shade_RkW8jQ": {
       "type": "shop-by-shade",
       "blocks": {
+        "shade_dz8XVg": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8204.JPG_1.jpg",
+            "shade_bg_color": "#7a2e31",
+            "text_color": "#ffffff",
+            "title": "DUSTY ROSE",
+            "description": "Grace in every move, confidence in every step.",
+            "link_label": "Shop DUSTY ROSE",
+            "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189141385458"
+          }
+        },
+        "shade_GWfVfX": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8205_JPG.jpg",
+            "shade_bg_color": "#bc3f5a",
+            "text_color": "#ffffff",
+            "title": "HOT PINK",
+            "description": "Bold energy designed for women who stand out.",
+            "link_label": "Shop HOT PINK",
+            "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189347299570"
+          }
+        },
+        "shade_nNmATL": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8203_JPG.jpg",
+            "shade_bg_color": "#ebebeb",
+            "text_color": "#111111",
+            "title": "MARSHMALLOW",
+            "description": "Minimal comfort crafted for effortless everyday performance.",
+            "link_label": "Shop MARSHMALLO",
+            "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F105001943282&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189347266802&sort_by=created-descending"
+          }
+        },
+        "shade_k3KiDR": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/IMG_8202.JPG_1.jpg",
+            "shade_bg_color": "#e1bb28",
+            "text_color": "#ffffff",
+            "title": "MornIng glory",
+            "description": "Bright, fresh, and made to power your active lifestyle.",
+            "link_label": "Shop MornIng glory",
+            "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F189347332338&sort_by=created-descending"
+          }
+        },
         "shade_QcnjEN": {
           "type": "shade",
           "settings": {
@@ -617,6 +665,10 @@
         }
       },
       "block_order": [
+        "shade_dz8XVg",
+        "shade_GWfVfX",
+        "shade_nNmATL",
+        "shade_k3KiDR",
         "shade_QcnjEN",
         "shade_9dRYgR",
         "shade_dXxxCx",
@@ -638,7 +690,7 @@
         "loop": true,
         "show_arrows": true,
         "show_pagination": false,
-        "padding_top": 0,
+        "padding_top": 50,
         "padding_bottom": 0,
         "reset_spacing": true
       }
@@ -716,7 +768,7 @@
         "carousel_loop": false,
         "carousel_arrows": true,
         "carousel_pagination": "carousel_none",
-        "padding_top": 32,
+        "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": true
       }
@@ -918,8 +970,8 @@
         "overlay_text": "",
         "bg_color": "#ffffff",
         "color_scheme": "",
-        "padding_top": 16,
-        "padding_bottom": 80
+        "padding_top": 0,
+        "padding_bottom": 16
       }
     },
     "basicplz_values_t96pNT": {

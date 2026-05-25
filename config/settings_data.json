@@ -348,6 +348,13 @@
       "custom-colors": {
         "type": "custom-colors",
         "blocks": {
+          "color_8zFwDp": {
+            "type": "color",
+            "settings": {
+              "color_name": "Rose",
+              "color_code": "#8f4849"
+            }
+          },
           "color_i4hE3D": {
             "type": "color",
             "settings": {
@@ -546,6 +553,7 @@
           }
         },
         "block_order": [
+          "color_8zFwDp",
           "color_i4hE3D",
           "color_x9jmGE",
           "color_cwx4Tt",
@@ -1021,12 +1029,6 @@
     }
   },
   "platform_customizations": {
-    "custom_css": [
-      ".threesixty .threesixty_images img {display: none;}",
-      ".bls__product-label.fs-12.pointer-events-none.absolute {display: none;}",
-      ".bls__grid.bls__product-style-2 .bls__product-action-inner {top: 0.5rem; right: 0.2rem; border-color: white;}",
-      ".btn-reset {color: #fff;}",
-      ".bls__product-icon {color: black;}"
-    ]
+    "custom_css": []
   }
 }
