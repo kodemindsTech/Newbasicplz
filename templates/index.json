@@ -573,10 +573,10 @@
             "image": "shopify://shop_images/1_2.png",
             "shade_bg_color": "#a84c4b",
             "text_color": "#ffffff",
-            "title": "",
-            "description": "",
-            "link_label": "",
-            "link": ""
+            "title": "Power Coral",
+            "description": "Earth pigment, famously used since the Renaissance. It is deep, rich brown-orange ideal for skin tones in art, or as a cozy, grounding color",
+            "link_label": "Shop Power Coral",
+            "link": "https://www.basicplz.com/collections/all-activewear-for-women?filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F105002303730&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F104992538866&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F171698127090&filter.v.t.shopify.color-pattern=gid%3A%2F%2Fshopify%2FMetaobject%2F142388789490&sort_by=created-descending"
           }
         },
         "shade_9dRYgR": {
@@ -629,7 +629,18 @@
         "text_alignment": "left",
         "container": "strecth-width",
         "color_scheme": "default-color-scheme",
-        "aspect_ratio": "4/5"
+        "aspect_ratio": "4/5",
+        "item_desktop": 4,
+        "item_tablet": 2,
+        "item_mobile": 1.5,
+        "column_gap": 0,
+        "autoplay": false,
+        "loop": true,
+        "show_arrows": true,
+        "show_pagination": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "reset_spacing": false
       }
     },
     "shopable_video_4yVjtz": {
