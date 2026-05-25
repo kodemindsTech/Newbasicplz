@@ -61,6 +61,7 @@
                   {%- endif -%}
 
                   <!-- Overlay Text -->
+                  {%- if block.settings.title != blank or block.settings.description != blank -%}
                   <div class="shade-overlay-content">
                     {%- if block.settings.title != blank -%}
                       <h3>{{ block.settings.title }}</h3>
@@ -70,11 +71,13 @@
                       <p>{{ block.settings.description }}</p>
                     {%- endif -%}
                   </div>
+                  {%- endif -%}
 
                 </a>
               </div>
 
               <!-- Bottom CTA -->
+              {%- if block.settings.link_label != blank -%}
               <div
                 class="shade-content"
                 style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
@@ -84,9 +87,10 @@
                   class="shade-link"
                   style="color: {{ block.settings.text_color }};"
                 >
-                  {{ block.settings.link_label | default: 'Shop Now' }}
+                  {{ block.settings.link_label }}
                 </a>
               </div>
+              {%- endif -%}
 
             </div>
           </div>
@@ -201,6 +205,11 @@
 }
 
 @media (max-width: 767px) {
+  .section-{{ section.id }} {
+    padding-top: {{ st.padding_top_mb | default: st.padding_top }}px !important;
+    padding-bottom: {{ st.padding_bottom_mb | default: st.padding_bottom }}px !important;
+  }
+
   .section-{{ section.id }} .shade-overlay-content {
     top: 15px;
     left: 15px;
@@ -274,6 +283,56 @@
         { "value": "4/5", "label": "Portrait" },
         { "value": "auto", "label": "Auto" }
       ]
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
+      "label": "Padding Top (Mobile)",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mb",
+      "label": "Padding Bottom (Mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove Default Spacing",
+      "default": false
     }
   ],
   "blocks": [
