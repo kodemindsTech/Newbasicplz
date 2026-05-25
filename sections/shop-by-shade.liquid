@@ -60,12 +60,24 @@
                     {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' | style: '--aspect-ratio: 1/1;' }}
                   {%- endif -%}
 
-                  <!-- Removed Overlay Text as requested -->
+                  <!-- Overlay Text -->
+                  {%- if block.settings.title != blank or block.settings.description != blank -%}
+                  <div class="shade-overlay-content">
+                    {%- if block.settings.title != blank -%}
+                      <h3>{{ block.settings.title }}</h3>
+                    {%- endif -%}
+
+                    {%- if block.settings.description != blank -%}
+                      <p>{{ block.settings.description }}</p>
+                    {%- endif -%}
+                  </div>
+                  {%- endif -%}
 
                 </a>
               </div>
 
               <!-- Bottom CTA -->
+              {%- if block.settings.link_label != blank -%}
               <div
                 class="shade-content"
                 style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
@@ -75,9 +87,10 @@
                   class="shade-link"
                   style="color: {{ block.settings.text_color }};"
                 >
-                  {{ block.settings.link_label | default: 'Shop Now' }}
+                  {{ block.settings.link_label }}
                 </a>
               </div>
+              {%- endif -%}
 
             </div>
           </div>
@@ -103,13 +116,6 @@
 </section>
 
 <style>
-@media (max-width: 767px) {
-  .section-{{ section.id }} {
-    --section-padding-top: {{ st.padding_top_mobile | default: 30 }}px !important;
-    --section-padding-bottom: {{ st.padding_bottom_mobile | default: 30 }}px !important;
-  }
-}
-
 .section-{{ section.id }} .shade-card {
   background: #fff;
   overflow: hidden;
@@ -136,7 +142,29 @@
   transform: scale(1.05);
 }
 
+.section-{{ section.id }} .shade-overlay-content {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  z-index: 2;
+  max-width: 70%;
+  color: {{ block.settings.text_color }};
+}
 
+.section-{{ section.id }} .shade-overlay-content h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.section-{{ section.id }} .shade-overlay-content p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: inherit;
+}
 
 .section-{{ section.id }} .shade-content {
   padding: 20px;
@@ -177,7 +205,24 @@
 }
 
 @media (max-width: 767px) {
+  .section-{{ section.id }} {
+    padding-top: {{ st.padding_top_mb | default: st.padding_top }}px !important;
+    padding-bottom: {{ st.padding_bottom_mb | default: st.padding_bottom }}px !important;
+  }
 
+  .section-{{ section.id }} .shade-overlay-content {
+    top: 15px;
+    left: 15px;
+    max-width: 80%;
+  }
+
+  .section-{{ section.id }} .shade-overlay-content h3 {
+    font-size: 20px;
+  }
+
+  .section-{{ section.id }} .shade-overlay-content p {
+    font-size: 12px;
+  }
 
   .section-{{ section.id }} .shade-content {
     padding: 15px;
@@ -220,7 +265,8 @@
       "options": [
         { "value": "container", "label": "Default" },
         { "value": "container-fluid", "label": "Fluid" },
-        { "value": "full-width", "label": "Full Width" }
+        { "value": "full-width", "label": "Full Width" },
+        { "value": "strecth-width", "label": "Strecth width" }
       ]
     },
     {
@@ -235,17 +281,102 @@
       "default": "4/5",
       "options": [
         { "value": "1/1", "label": "Square" },
-        { "value": "4/5", "label": "Portrait" },
+        { "value": "4/5", "label": "Portrait (4:5)" },
         { "value": "auto", "label": "Auto" }
       ]
     },
     {
       "type": "header",
-      "content": "Mobile Padding"
+      "content": "Carousel Settings"
     },
     {
       "type": "range",
-      "id": "padding_top_mobile",
+      "id": "item_desktop",
+      "label": "Items on Desktop",
+      "default": 4,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "item_tablet",
+      "label": "Items on Tablet",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "type": "range",
+      "id": "item_mobile",
+      "label": "Items on Mobile",
+      "default": 1.5,
+      "min": 1,
+      "max": 3,
+      "step": 0.5
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap between items",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Enable Loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show Pagination Bullets",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mb",
       "label": "Padding Top (Mobile)",
       "default": 30,
       "min": 0,
@@ -255,13 +386,19 @@
     },
     {
       "type": "range",
-      "id": "padding_bottom_mobile",
+      "id": "padding_bottom_mb",
       "label": "Padding Bottom (Mobile)",
-      "default": 30,
+      "default": 0,
       "min": 0,
       "max": 100,
       "step": 2,
       "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "reset_spacing",
+      "label": "Remove Default Spacing",
+      "default": false
     }
   ],
   "blocks": [
@@ -286,7 +423,18 @@
           "label": "Text Color",
           "default": "#ffffff"
         },
-
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Overlay Title",
+          "default": "POWER CORAL"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Overlay Description",
+          "default": "17-1544 TCX Burnt Sienna"
+        },
         {
           "type": "text",
           "id": "link_label",
