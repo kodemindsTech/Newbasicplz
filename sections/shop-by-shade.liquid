@@ -12,7 +12,7 @@
 <section
   class="bls__section color-{{ color_scheme }} gradient section-{{ section.id }} {% if st.reset_spacing %}remove_spacing{% endif %}"
   id="{{ section.id }}"
-  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px; --section-padding-top-mobile: {{ st.padding_top_mobile | default: st.padding_top }}px; --section-padding-bottom-mobile: {{ st.padding_bottom_mobile | default: st.padding_bottom }}px;"
+  style="--section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;"
 >
   <div class="{{ container }} section-full">
 
@@ -43,10 +43,11 @@
         {%- for block in blocks -%}
           <div class="swiper-slide shop-by-shade-item" {{ block.shopify_attributes }}>
             <div class="shade-card">
-              <a href="{{ block.settings.link | default: '#' }}" class="shade-entire-link" style="text-decoration: none; display: block;">
 
-                <!-- Clickable Image -->
-                <div class="shade-image">
+              <!-- Clickable Image -->
+              <div class="shade-image">
+                <a href="{{ block.settings.link | default: '#' }}" class="shade-image-link">
+
                   {%- if block.settings.image != blank -%}
                     <div class="bls__responsive-image bls-image-js" style="--aspect-ratio: {{ st.aspect_ratio }};">
                       {{
@@ -59,33 +60,25 @@
                     {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' | style: '--aspect-ratio: 1/1;' }}
                   {%- endif -%}
 
-                  <!-- Overlay Text Hidden per user request -->
-                  {%- comment -%}
-                  <div class="shade-overlay-content">
-                    {%- if block.settings.title != blank -%}
-                      <h3>{{ block.settings.title }}</h3>
-                    {%- endif -%}
+                  <!-- Removed Overlay Text as requested -->
 
-                    {%- if block.settings.description != blank -%}
-                      <p>{{ block.settings.description }}</p>
-                    {%- endif -%}
-                  </div>
-                  {%- endcomment -%}
-                </div>
+                </a>
+              </div>
 
-                <!-- Bottom CTA -->
-                <div
-                  class="shade-content"
-                  style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
+              <!-- Bottom CTA -->
+              <div
+                class="shade-content"
+                style="background-color: {{ block.settings.shade_bg_color }}; color: {{ block.settings.text_color }};"
+              >
+                <a
+                  href="{{ block.settings.link | default: '#' }}"
+                  class="shade-link"
+                  style="color: {{ block.settings.text_color }};"
                 >
-                  <span
-                    class="shade-link"
-                    style="color: {{ block.settings.text_color }};"
-                  >
-                    {{ block.settings.link_label | default: 'Shop Now' }}
-                  </span>
-                </div>
-              </a>
+                  {{ block.settings.link_label | default: 'Shop Now' }}
+                </a>
+              </div>
+
             </div>
           </div>
         {%- endfor -%}
@@ -110,6 +103,13 @@
 </section>
 
 <style>
+@media (max-width: 767px) {
+  .section-{{ section.id }} {
+    --section-padding-top: {{ st.padding_top_mobile | default: 30 }}px !important;
+    --section-padding-bottom: {{ st.padding_bottom_mobile | default: 30 }}px !important;
+  }
+}
+
 .section-{{ section.id }} .shade-card {
   background: #fff;
   overflow: hidden;
@@ -136,29 +136,7 @@
   transform: scale(1.05);
 }
 
-.section-{{ section.id }} .shade-overlay-content {
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  z-index: 2;
-  max-width: 70%;
-  color: {{ block.settings.text_color }};
-}
 
-.section-{{ section.id }} .shade-overlay-content h3 {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 10px;
-  line-height: 1.2;
-  color: inherit;
-}
-
-.section-{{ section.id }} .shade-overlay-content p {
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0;
-  color: inherit;
-}
 
 .section-{{ section.id }} .shade-content {
   padding: 20px;
@@ -199,24 +177,7 @@
 }
 
 @media (max-width: 767px) {
-  .section-{{ section.id }} {
-    padding-top: var(--section-padding-top-mobile);
-    padding-bottom: var(--section-padding-bottom-mobile);
-  }
 
-  .section-{{ section.id }} .shade-overlay-content {
-    top: 15px;
-    left: 15px;
-    max-width: 80%;
-  }
-
-  .section-{{ section.id }} .shade-overlay-content h3 {
-    font-size: 20px;
-  }
-
-  .section-{{ section.id }} .shade-overlay-content p {
-    font-size: 12px;
-  }
 
   .section-{{ section.id }} .shade-content {
     padding: 15px;
@@ -279,23 +240,27 @@
       ]
     },
     {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
       "type": "range",
       "id": "padding_top_mobile",
-      "label": "Mobile Padding Top",
+      "label": "Padding Top (Mobile)",
       "default": 30,
       "min": 0,
       "max": 100,
-      "step": 5,
+      "step": 2,
       "unit": "px"
     },
     {
       "type": "range",
       "id": "padding_bottom_mobile",
-      "label": "Mobile Padding Bottom",
-      "default": 0,
+      "label": "Padding Bottom (Mobile)",
+      "default": 30,
       "min": 0,
       "max": 100,
-      "step": 5,
+      "step": 2,
       "unit": "px"
     }
   ],
@@ -321,18 +286,7 @@
           "label": "Text Color",
           "default": "#ffffff"
         },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Overlay Title",
-          "default": "POWER CORAL"
-        },
-        {
-          "type": "textarea",
-          "id": "description",
-          "label": "Overlay Description",
-          "default": "17-1544 TCX Burnt Sienna"
-        },
+
         {
           "type": "text",
           "id": "link_label",
