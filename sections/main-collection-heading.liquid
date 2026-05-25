@@ -71,10 +71,18 @@
                       assign all_active_labels = 'Ice blue'
                     elsif check_labels contains 'black' and check_labels contains 'sand grey'
                       assign all_active_labels = 'Midnight luxe'
+                    elsif check_labels contains 'rose'
+                      assign all_active_labels = 'Dusty rose'
+                    elsif check_labels contains 'yellow'
+                      assign all_active_labels = 'Morning glory'
+                    elsif check_labels contains 'ivory' and check_labels contains 'sand grey'
+                      assign all_active_labels = 'MARSHMALLOW'
+                    elsif check_labels contains 'pink'
+                      assign all_active_labels = 'Hot pink'
                     endif
                   -%}
-                  {% comment %} {%- if all_active_labels != '' -%}
-                    {{ all_active_labels }} {% endcomment %}
+                  {%- if all_active_labels != '' -%}
+                    {{ all_active_labels }}
                   {%- else -%}
                     {{ collection.title }}
                   {%- endif -%}
