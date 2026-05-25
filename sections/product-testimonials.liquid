@@ -67,6 +67,21 @@
   --section-padding-top: {{ st.padding_top }}px; --section-padding-bottom: {{ st.padding_bottom }}px;
 {%- endcapture -%}
 <style>
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .desc-quote-info,
+    #shopify-section-{{ section.id }} .desc-quote-info p {
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      text-align: left !important;
+    }
+    #shopify-section-{{ section.id }} .bls__quote-info .bls__tes-author {
+      font-size: 15px !important;
+    }
+    #shopify-section-{{ section.id }} .bls__quote-info .verified-buyer {
+      font-size: 12px !important;
+    }
+  }
+
   @media (max-width: 767px) {
     #shopify-section-{{ section.id }} .tes-content-info {
       padding: 15px !important;
