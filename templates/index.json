@@ -911,7 +911,7 @@
         "color_scheme": "",
         "show_rating": true,
         "show_image": false,
-        "show_verified": true,
+        "show_verified": false,
         "img_view": "framed",
         "img_position": "position-left",
         "aspect_ratio": "custom",
