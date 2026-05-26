@@ -918,7 +918,7 @@
         "custom_ratio": "21:9",
         "content_width": 50,
         "car_gap": 30,
-        "carousel_item_desktop": 6,
+        "carousel_item_desktop": 4,
         "carousel_item_mobile": "2",
         "autoplay": false,
         "loop": false,
