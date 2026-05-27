@@ -13,6 +13,12 @@
   assign item_desktop = st.carousel_item_desktop
   assign gap_carousel = st.car_gap
   assign content_width = st.content_width
+  assign star_user_gap_desktop = st.star_user_gap_desktop | default: 10
+  assign star_user_gap_mobile = st.star_user_gap_mobile | default: 5
+  assign user_content_gap_desktop = st.user_content_gap_desktop | default: 18
+  assign user_content_gap_mobile = st.user_content_gap_mobile | default: 10
+  assign content_product_gap_desktop = st.content_product_gap_desktop | default: 24
+  assign content_product_gap_mobile = st.content_product_gap_mobile | default: 12
   assign show_verified_buyer = st.show_verified
   assign reset_spacing = ''
   assign enabled_animations = settings.animations_enabled
@@ -81,10 +87,13 @@
       font-size: 12px !important;
     }
     #shopify-section-{{ section.id }} .bls__quote-info .d-flex {
-      gap: 6px !important;
+      gap: {{ star_user_gap_desktop }}px !important;
+    }
+    #shopify-section-{{ section.id }} .desc-quote-info {
+      margin-top: {{ user_content_gap_desktop }}px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial {
-      margin-top: 0 !important;
+      margin-top: {{ content_product_gap_desktop }}px !important;
       padding-top: 0 !important;
       border-top: none !important;
     }
@@ -122,10 +131,11 @@
     }
     #shopify-section-{{ section.id }} .bls__quote-info .d-flex {
       margin-bottom: 10px !important;
-      gap: 5px !important;
-      justify-content: {% if text_align == 'text-left' %}flex-start{% elsif text_align == 'text-right' %}flex-end{% else %}center{% endif %} !important;
+      gap: {{ star_user_gap_mobile }}px !important;
+      justify-content: flex-start !important;
     }
     #shopify-section-{{ section.id }} .desc-quote-info {
+      margin-top: {{ user_content_gap_mobile }}px !important;
       font-size: 12px !important;
       line-height: 1.4 !important;
     }
@@ -133,7 +143,7 @@
       font-size: 11px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial {
-      margin-top: 0 !important;
+      margin-top: {{ content_product_gap_mobile }}px !important;
       padding-top: 0 !important;
       border-top: none !important;
     }
@@ -522,6 +532,64 @@
       "default": 30,
       "id": "car_gap",
       "label": "t:sections.testimonials.settings.car_gap.label"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "star_user_gap_desktop",
+      "label": "Star-to-user gap (Desktop)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "star_user_gap_mobile",
+      "label": "Star-to-user gap (Mobile)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "user_content_gap_desktop",
+      "label": "User-to-content gap (Desktop)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "user_content_gap_mobile",
+      "label": "User-to-content gap (Mobile)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "content_product_gap_desktop",
+      "label": "Content-to-product gap (Desktop)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "content_product_gap_mobile",
+      "label": "Content-to-product gap (Mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12
     },
     {
       "type": "range",
