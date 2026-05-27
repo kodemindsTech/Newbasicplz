@@ -80,35 +80,39 @@
     #shopify-section-{{ section.id }} .bls__quote-info .verified-buyer {
       font-size: 12px !important;
     }
+    #shopify-section-{{ section.id }} .bls__quote-info .d-flex {
+      gap: 6px !important;
+    }
     #shopify-section-{{ section.id }} .item-product-testimonial {
-      margin-top: 20px !important;
-      padding-top: 20px !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      border-top: none !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-image {
-      width: 60px !important;
-      margin-right: 12px !important;
+      width: 50px !important;
+      margin-right: 8px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .bls__product-name,
     #shopify-section-{{ section.id }} .item-product-testimonial .bls__product-name a {
-      font-size: 14px !important;
-      line-height: 1.3 !important;
+      font-size: 13px !important;
+      line-height: 1.2 !important;
       margin-bottom: 4px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price,
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price .price {
-      font-size: 13px !important;
+      font-size: 12px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price .compare-price {
-      font-size: 11px !important;
+      font-size: 10px !important;
     }
   }
 
   @media (max-width: 767px) {
     #shopify-section-{{ section.id }} .tes-content-info {
-      padding: 15px !important;
+      padding: 12px 10px !important;
     }
     #shopify-section-{{ section.id }} .bls__tes-item-product.framed .tes-content-info {
-      padding: 15px !important;
+      padding: 12px 10px !important;
     }
     #shopify-section-{{ section.id }} .bls__quote-info .bls__tes-author {
       font-size: 13px !important;
@@ -118,7 +122,7 @@
     }
     #shopify-section-{{ section.id }} .bls__quote-info .d-flex {
       margin-bottom: 10px !important;
-      gap: 6px !important;
+      gap: 5px !important;
       justify-content: {% if text_align == 'text-left' %}flex-start{% elsif text_align == 'text-right' %}flex-end{% else %}center{% endif %} !important;
     }
     #shopify-section-{{ section.id }} .desc-quote-info {
@@ -129,24 +133,25 @@
       font-size: 11px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial {
-      margin-top: 15px !important;
-      padding-top: 15px !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      border-top: none !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-image {
-      width: 40px !important;
-      margin-right: 8px !important;
+      width: 34px !important;
+      margin-right: 6px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .bls__product-name,
     #shopify-section-{{ section.id }} .item-product-testimonial .bls__product-name a {
-      font-size: 12px !important;
+      font-size: 11px !important;
       line-height: 1.2 !important;
-      margin-bottom: 3px !important;
+      margin-bottom: 2px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price .price {
-      font-size: 11px !important;
+      font-size: 10px !important;
     }
     #shopify-section-{{ section.id }} .item-product-testimonial .product-testimonial-price .compare-price {
-      font-size: 10px !important;
+      font-size: 9px !important;
     }
   }
 </style>
@@ -268,7 +273,7 @@
                     assign img = product.media
                   %}
                   {% if product != blank %}
-                    <div class="item-product-testimonial d-flex align-items-center pt-30 mt-30 border-top">
+                    <div class="item-product-testimonial d-flex align-items-center">
                       <div class="product-testimonial-image mr-10">
                         {%- if img[0] != blank -%}
                           {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
