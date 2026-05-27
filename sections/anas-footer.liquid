@@ -326,16 +326,29 @@
     display: flex;
     gap: 15px;
     align-items: center;
-    background: rgba(255,255,255,0.1);
-    padding: 8px 15px;
+    background: rgba(255,255,255,0.12);
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+
+  .anas-footer .af-market-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+    background: rgba(255,255,255,0.08);
     border-radius: 8px;
   }
 
   .anas-footer .af-market-icons img {
-    height: auto;
-    max-height: 25px;
+    display: block;
+    max-height: 28px;
+    max-width: 80px;
     width: auto;
+    height: auto;
     transition: transform 0.3s;
+    opacity: 1;
   }
 
   .anas-footer .af-market-icons a:hover img {
@@ -437,7 +450,7 @@
       "type": "textarea",
       "id": "copyright",
       "label": "Copyright Text",
-      "default": "© [year] BASICPLZ. BASICPLZ - Promoted by Dreamgazer Private Ltd, A-82, Block A, Sector 83 Noida- 201305 Uttar Pradesh India. All right reserved."
+      "default": "© [year] BASICPLZ - Promoted by Dreamgazer Private Ltd, A-82, Block A, Sector 83 Noida- 201305 Uttar Pradesh India. All rights reserved."
     },
     {
       "type": "header",
