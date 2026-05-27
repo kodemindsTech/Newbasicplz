@@ -912,7 +912,7 @@
         "show_rating": true,
         "show_image": false,
         "show_verified": false,
-        "img_view": "default",
+        "img_view": "framed",
         "img_position": "position-left",
         "aspect_ratio": "custom",
         "custom_ratio": "21:9",
