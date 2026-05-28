@@ -324,14 +324,17 @@
 
   .anas-footer .af-market-icons {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 12px;
     align-items: center;
     background: rgba(255,255,255,0.12);
-    padding: 10px 14px;
+    padding: 8px 10px;
     border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.16);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
 
   .anas-footer .af-market-icons a {
@@ -339,18 +342,27 @@
     align-items: center;
     justify-content: center;
     padding: 4px 6px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    flex: 0 0 auto;
   }
 
   .anas-footer .af-market-icons img {
     display: block;
     max-height: 28px;
-    max-width: 80px;
     width: auto;
     height: auto;
+    object-fit: contain;
     transition: transform 0.3s;
     opacity: 1;
+  }
+
+  .anas-footer .af-market-icons::-webkit-scrollbar {
+    height: 6px;
+  }
+  .anas-footer .af-market-icons::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.15);
+    border-radius: 3px;
   }
 
   .anas-footer .af-market-icons a:hover img {
