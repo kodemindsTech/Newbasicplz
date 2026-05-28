@@ -648,6 +648,21 @@
         "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": false,
         "settings": {}
+      },
+      "15057469007021297262": {
+        "type": "shopify://apps/retner-smartpush-live/blocks/retner-tracking/019b3eb4-ff99-70c6-be0e-47a365c0b7c2",
+        "disabled": false,
+        "settings": {
+          "enabled": true
+        }
+      },
+      "12350215853660646554": {
+        "type": "shopify://apps/retner-smartpush-live/blocks/retner-widget/019b3eb4-ff99-70c6-be0e-47a365c0b7c2",
+        "disabled": false,
+        "settings": {
+          "enable_spin_wheel": true,
+          "api_base_url": "https://edgar-pseudoaggressive-conception.ngrok-free.dev"
+        }
       }
     },
     "color_schemes": {
