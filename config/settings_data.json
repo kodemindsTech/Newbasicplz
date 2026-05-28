@@ -462,6 +462,7 @@
           },
           "d0549bcc-1ca2-4876-a6a2-44990ff960ae": {
             "type": "color",
+            "name": "Blue",
             "settings": {
               "color_name": "Blue",
               "color_code": "#3f8ad1"
@@ -475,6 +476,13 @@
             }
           },
           "color_LgQCBN": {
+            "type": "color",
+            "settings": {
+              "color_name": "",
+              "color_code": ""
+            }
+          },
+          "color_JQaBAM": {
             "type": "color",
             "settings": {
               "color_name": "",
@@ -497,6 +505,7 @@
           },
           "d36ae270-68d1-421f-9447-0e21c3bafc7d": {
             "type": "color",
+            "name": "Purple",
             "settings": {
               "color_name": "Purple",
               "color_code": "#800080"
@@ -504,9 +513,10 @@
           },
           "d96c2d21-33d0-462b-90dd-6d4199ddb0a4": {
             "type": "color",
+            "name": "Pink",
             "settings": {
               "color_name": "Pink",
-              "color_code": "#fcd1db"
+              "color_code": "#bc3f5a"
             }
           },
           "e00eeac1-ed3d-42b6-b578-4d6885a1b5c4": {
@@ -593,6 +603,7 @@
           "d0549bcc-1ca2-4876-a6a2-44990ff960ae",
           "0fa4f211-5f8c-4479-b34a-79b2cbdcbb24",
           "color_LgQCBN",
+          "color_JQaBAM",
           "b9fda091-7c72-4838-a759-21a42584ec30",
           "color_xN8F4f",
           "d36ae270-68d1-421f-9447-0e21c3bafc7d",
