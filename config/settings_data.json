@@ -661,7 +661,7 @@
         "type": "shopify://apps/retner-smartpush-live/blocks/retner-tracking/019b3eb4-ff99-70c6-be0e-47a365c0b7c2",
         "disabled": true,
         "settings": {
-          "enabled": true
+          "enabled": false
         }
       }
     },
