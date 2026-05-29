@@ -658,7 +658,7 @@
       },
       "12350215853660646554": {
         "type": "shopify://apps/retner-smartpush-live/blocks/retner-widget/019b3eb4-ff99-70c6-be0e-47a365c0b7c2",
-        "disabled": true,
+        "disabled": false,
         "settings": {
           "enable_spin_wheel": true,
           "api_base_url": "https://edgar-pseudoaggressive-conception.ngrok-free.dev"
