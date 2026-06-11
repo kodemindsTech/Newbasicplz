@@ -85,8 +85,8 @@
         "slider_item_U3jjRx": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_8189.png",
-            "image_mobile": "shopify://shop_images/IMG_8192_JPG.jpg",
+            "image": "shopify://shop_images/IMG_9612_JPG.jpg",
+            "image_mobile": "shopify://shop_images/IMG_9613.png",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
@@ -932,7 +932,7 @@
         "reveal_on_scroll": false,
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
-        "padding_bottom": 0,
+        "padding_bottom": 24,
         "reset_spacing": true
       }
     },
