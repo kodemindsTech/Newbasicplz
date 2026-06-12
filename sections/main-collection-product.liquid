@@ -381,6 +381,7 @@
                     endif
                   -%}
 
+                  {%- assign card_items_str = "" -%}
                   {%- for product in collection.products -%}
                     {%- liquid
                       assign color_option_index = -1
@@ -420,26 +421,56 @@
                           -%}
 
                           {%- if should_show -%}
-                            <div class="bls__grid__item">
-                              {%- if view == 'list' -%}
-                                {%- render 'product-list-item', product: product, color_to_show: color_value -%}
-                              {%- else -%}
-                                {%- render 'product-item', product: product, color_to_show: color_value -%}
-                              {%- endif -%}
-                            </div>
+                            {%- capture card_html -%}
+                              <div class="bls__grid__item">
+                                {%- if view == 'list' -%}
+                                  {%- render 'product-list-item', product: product, color_to_show: color_value -%}
+                                {%- else -%}
+                                  {%- render 'product-item', product: product, color_to_show: color_value -%}
+                                {%- endif -%}
+                              </div>
+                            {%- endcapture -%}
+                            {%- assign hash = variant.id | modulo: 1000 -%}
+                            {%- assign random_key = hash | prepend: '000' | slice: -3, 3 -%}
+                            {%- assign card_entry = random_key | append: '__KEY_DELIMITER__' | append: card_html -%}
+                            {%- if card_items_str == "" -%}
+                              {%- assign card_items_str = card_entry -%}
+                            {%- else -%}
+                              {%- assign card_items_str = card_items_str | append: '__CARD_DELIMITER__' | append: card_entry -%}
+                            {%- endif -%}
                           {%- endif -%}
                         {%- endunless -%}
                       {%- endfor -%}
                     {%- else -%}
-                      <div class="bls__grid__item">
-                        {%- if view == 'list' -%}
-                          {%- render 'product-list-item', product: product -%}
-                        {%- else -%}
-                          {%- render 'product-item', product: product -%}
-                        {%- endif -%}
-                      </div>
+                      {%- capture card_html -%}
+                        <div class="bls__grid__item">
+                          {%- if view == 'list' -%}
+                            {%- render 'product-list-item', product: product -%}
+                          {%- else -%}
+                            {%- render 'product-item', product: product -%}
+                          {%- endif -%}
+                        </div>
+                      {%- endcapture -%}
+                      {%- assign hash = product.id | modulo: 1000 -%}
+                      {%- assign random_key = hash | prepend: '000' | slice: -3, 3 -%}
+                      {%- assign card_entry = random_key | append: '__KEY_DELIMITER__' | append: card_html -%}
+                      {%- if card_items_str == "" -%}
+                        {%- assign card_items_str = card_entry -%}
+                      {%- else -%}
+                        {%- assign card_items_str = card_items_str | append: '__CARD_DELIMITER__' | append: card_entry -%}
+                      {%- endif -%}
                     {%- endif -%}
                   {%- endfor -%}
+
+                  {%- if card_items_str != "" -%}
+                    {%- assign card_items = card_items_str | split: '__CARD_DELIMITER__' -%}
+                    {%- assign sorted_card_items = card_items | sort -%}
+                    {%- for sorted_card in sorted_card_items -%}
+                      {%- assign card_parts = sorted_card | split: '__KEY_DELIMITER__' -%}
+                      {%- assign card_html = card_parts[1] -%}
+                      {{ card_html }}
+                    {%- endfor -%}
+                  {%- endif -%}
                 </div>
                 {%- if paginate.pages > 1 -%}
                   {% render 'pagination',
