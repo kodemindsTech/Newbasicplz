@@ -62,8 +62,8 @@
         "slider_item_LmqchK": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_8190.png",
-            "image_mobile": "shopify://shop_images/IMG_8193_JPG.jpg",
+            "image": "shopify://shop_images/5_3.png",
+            "image_mobile": "shopify://shop_images/Mobile_banner.png",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
