@@ -17,6 +17,7 @@
   lang="{{ iso_code }}"
 >
   <head>
+    <meta name="google-site-verification" content="MqmzRImzTfbT0-LFjZcuFbNDrBPjzCI1iTuCMmpY1Ys" />
 <!-- n-identify START -->
 {% if customer %}<script>(function(){var s=window.nitroSettings=window.nitroSettings||{},p=typeof s.ready==='function'?s.ready:null;s.ready=function(a,b,c){if(p){try{p.call(this,a,b,c)}catch(e){}}try{window.nitro.identify({{ customer.email | base64_encode | base64_encode | json }},null,null,{source:'shfp'})}catch(e){}}})();</script>{% endif %}
 <!-- n-identify END -->
