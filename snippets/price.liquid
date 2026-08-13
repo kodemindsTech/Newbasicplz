@@ -7,9 +7,9 @@
   assign compare_at_price = target.compare_at_price
   assign price = target.price | default: 1999
   assign available = target.available | default: false
-  assign money_price = price | money
+  assign money_price = price | money_without_trailing_zeros
   if settings.currency_code_enabled
-    assign money_price = price | money_with_currency
+    assign money_price = price | money_without_trailing_zeros
   endif
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
@@ -31,7 +31,7 @@
       {%- unless product.price_varies == false and product.compare_at_price_varies %}
         <div class="price__sale grey-color" style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
               <s class="price-item compare-price" style="color: #777;">
-                MRP. &#8377;{{ compare_at_price | money | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
+                MRP. &#8377;{{ compare_at_price | money_without_trailing_zeros | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
               </s>
               {%- assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
               <span class="price-save-badge" style="background-color: #C49A6C; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase;">Save {{ savings }}%</span>
