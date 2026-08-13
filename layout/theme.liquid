@@ -89,11 +89,17 @@
         }
       </style>
       <script>
-        window.addEventListener('load', function () {
+        document.addEventListener('DOMContentLoaded', function () {
           setTimeout(() => {
-            document.getElementById('preloader').style.display = 'none';
+            var pre = document.getElementById('preloader');
+            if(pre) pre.style.display = 'none';
             document.querySelector('html').classList.remove('overflow-hidden');
-          }, 500);
+          }, 100);
+        });
+        window.addEventListener('load', function () {
+          var pre = document.getElementById('preloader');
+          if(pre) pre.style.display = 'none';
+          document.querySelector('html').classList.remove('overflow-hidden');
         });
       </script>
     {% endif %}
