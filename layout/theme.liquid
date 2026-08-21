@@ -103,7 +103,8 @@
         });
       </script>
     {% endif %}
-  </head>
+    <script src="https://unpkg.com/spf-analytics@1.0.0/index.js" defer></script>
+</head>
   <body class="gradient {% if template.name == 'collection' %}template-collection{% endif %}{% if template.name == 'product' %}template-product {% endif %}{% if template.name == 'index' %}template-index{% endif %} {%- if settings.general_layout == 'boxed' -%}box-layout{% elsif settings.general_layout == 'full_width' %}full-width-layout{% else %}{%- endif -%} {% if settings.content_center %}item-center{% endif %} {% if settings.image_style != blank %}product-images-style-radius{% endif %} {% if template.suffix contains 'layout-2' %}product-digital-layout-2{% endif %}">
     <div class="bls-wrapper">
       {% if settings.pre_load_page %}
