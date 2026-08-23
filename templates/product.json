@@ -280,6 +280,15 @@
             "label_quantity_product_information": false
           }
         },
+        "custom_printing_widget_TgpWbi": {
+          "type": "custom_printing_widget",
+          "settings": {
+            "toggle_label": "Add Custom Team Name, Slogan, or Personalization",
+            "pricing_rate": 2,
+            "min_base_fee": 50,
+            "surcharge_variant_id": ""
+          }
+        },
         "prepaid_offer_NX8PNX": {
           "type": "prepaid_offer",
           "disabled": true,
@@ -419,6 +428,7 @@
         "f98b666a-7c37-41ed-be7b-4a28f4a1e8b4",
         "offers_slider_LhUAV6",
         "37f20969-8bae-47ff-89e1-b0be3169e19a",
+        "custom_printing_widget_TgpWbi",
         "prepaid_offer_NX8PNX",
         "icon_row_XBfNJV",
         "estimate_delivery_NwBjzN",
