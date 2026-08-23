@@ -192,31 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
         appendHiddenInput('Dimensions', dims);
 
         // Note: For adding the Customization Surcharge product dynamically, we'd ideally
-        // use fetch('/cart/add.js') to add both the main product and the fee product.
-        // If the theme handles AJAX carts automatically on submit, adding the fee product
-        // will require overriding the default cart behavior or hooking into it.
-        // 
-        // For this native JS implementation: we need the Variant ID of the "Customization Surcharge" product.
         const surchargeVariantId = container.dataset.surchargeVariantId;
         
         if (surchargeVariantId && currentFee > 0) {
-           e.preventDefault(); // Stop default submit
+           // We do NOT prevent default here. We let the theme's default AJAX cart handle adding the main product.
+           // We just fire a background fetch to add the Surcharge product at the same time.
            
-           // We will send a fetch request with multiple items
-           const formData = new FormData(productForm);
-           const mainItem = {
-              id: formData.get('id'),
-              quantity: formData.get('quantity') || 1,
-              properties: {
-                 '_bundle_id': bundleId,
-                 'Custom Text': text,
-                 'Font Style': font,
-                 'Print Color': selectedColor,
-                 'Placement': selectedPlacement,
-                 'Dimensions': dims
-              }
-           };
-
            const feeItem = {
               id: surchargeVariantId,
               quantity: Math.round(currentFee), // adding quantity = fee amount
@@ -231,14 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
              headers: {
                'Content-Type': 'application/json'
              },
-             body: JSON.stringify({ items: [mainItem, feeItem] })
+             body: JSON.stringify({ items: [feeItem] })
            })
            .then(response => {
-             // Theme specific code to open mini-cart or redirect
-             window.location.href = '/cart';
+             console.log('Customization fee added to cart');
            })
            .catch((error) => {
-             console.error('Error adding customization to cart:', error);
+             console.error('Error adding customization fee to cart:', error);
            });
         }
       }

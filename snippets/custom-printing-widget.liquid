@@ -3,7 +3,7 @@
 <div class="custom-printing-widget" 
      data-rate="{{ block.settings.pricing_rate | default: 2 }}" 
      data-min-fee="{{ block.settings.min_base_fee | default: 50 }}"
-     data-surcharge-variant-id="{{ block.settings.surcharge_variant_id }}">
+     data-surcharge-variant-id="{{ block.settings.surcharge_product.selected_or_first_available_variant.id }}">
   
   <label class="custom-printing-toggle">
     <input type="checkbox" id="CustomPrintingToggle">
