@@ -1,0 +1,71 @@
+{{ 'custom-printing.css' | asset_url | stylesheet_tag }}
+
+<div class="custom-printing-widget" 
+     data-rate="{{ block.settings.pricing_rate | default: 2 }}" 
+     data-min-fee="{{ block.settings.min_base_fee | default: 50 }}"
+     data-surcharge-variant-id="{{ block.settings.surcharge_variant_id }}">
+  
+  <label class="custom-printing-toggle">
+    <input type="checkbox" id="CustomPrintingToggle">
+    {{ block.settings.toggle_label | default: 'Add Custom Team Name, Slogan, or Personalization' }}
+  </label>
+
+  <div class="custom-printing-content">
+    <div class="custom-printing-field">
+      <label>Placement</label>
+      <div class="custom-printing-placement-grid">
+        <div class="custom-printing-badge active" data-placement="Chest Front">Chest Front</div>
+        <div class="custom-printing-badge" data-placement="Upper Back">Upper Back</div>
+        <div class="custom-printing-badge" data-placement="Lower Back">Lower Back</div>
+        <div class="custom-printing-badge" data-placement="Sleeve">Sleeve</div>
+      </div>
+    </div>
+
+    <div class="custom-printing-field">
+      <label>Custom Text / Team Name</label>
+      <input type="text" id="CustomPrintingText" class="custom-printing-input" placeholder="Enter your text here...">
+    </div>
+
+    <div class="custom-printing-field">
+      <label>Font Style</label>
+      <select id="CustomPrintingFont" class="custom-printing-input">
+        <option value="'Inter', sans-serif">Bold Sans</option>
+        <option value="'Impact', sans-serif">Athletic Block</option>
+        <option value="'Brush Script MT', cursive">Script</option>
+      </select>
+    </div>
+
+    <div class="custom-printing-field">
+      <label>Print Color</label>
+      <div class="custom-printing-colors">
+        <div class="custom-printing-color-btn active" data-color="#ffffff" style="background-color: #ffffff;" title="White"></div>
+        <div class="custom-printing-color-btn" data-color="#111111" style="background-color: #111111;" title="Matte Black"></div>
+        <div class="custom-printing-color-btn" data-color="#C0C0C0" style="background-color: #C0C0C0;" title="Metallic Silver"></div>
+        <div class="custom-printing-color-btn" data-color="#FFD700" style="background-color: #FFD700;" title="Gold"></div>
+        <div class="custom-printing-color-btn" data-color="#ccff00" style="background-color: #ccff00;" title="Neon Yellow"></div>
+      </div>
+    </div>
+
+    <div class="custom-printing-field">
+      <label>Dimensions</label>
+      <div class="custom-printing-presets">
+        <div class="custom-printing-preset-btn active" data-w="2" data-h="4">Small (2"x4")</div>
+        <div class="custom-printing-preset-btn" data-w="3" data-h="8">Medium (3"x8")</div>
+        <div class="custom-printing-preset-btn" data-w="4" data-h="10">Large (4"x10")</div>
+      </div>
+      <div class="custom-printing-custom-size">
+        <span>Custom:</span>
+        <input type="number" id="CustomPrintingWidth" value="2" min="1" max="20" step="0.5">
+        <span>x</span>
+        <input type="number" id="CustomPrintingHeight" value="4" min="1" max="20" step="0.5">
+        <span>inches</span>
+      </div>
+    </div>
+
+    <div id="CustomPrintingPricePreview" class="custom-printing-price-preview">
+      + ₹{{ block.settings.min_base_fee | default: 50 }}.00
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'custom-printing.js' | asset_url }}" defer="defer"></script>

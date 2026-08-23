@@ -977,6 +977,8 @@
                     </div>
                   {%- when 'more_colors' -%}
                     {% render 'more-colors', product: product, sectionId: section.id, block: block.settings %}
+                  {%- when 'custom_printing_widget' -%}
+                    {% render 'custom-printing-widget', block: block %}
                   {%- when 'product_form' -%}
                     {%- if product.metafields.custom.external_affiliate == blank -%}
                       {%- if products_group == blank -%}
@@ -3073,6 +3075,37 @@
           "id": "show_share",
           "label": "t:sections.main-product.blocks.product_addons.settings.show_share.label",
           "default": true
+        }
+      ]
+    },
+    {
+      "type": "custom_printing_widget",
+      "name": "Custom Printing Widget",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "toggle_label",
+          "label": "Toggle Label",
+          "default": "Add Custom Team Name, Slogan, or Personalization"
+        },
+        {
+          "type": "number",
+          "id": "pricing_rate",
+          "label": "Rate per Sq. Inch (₹)",
+          "default": 2
+        },
+        {
+          "type": "number",
+          "id": "min_base_fee",
+          "label": "Minimum Base Fee (₹)",
+          "default": 50
+        },
+        {
+          "type": "text",
+          "id": "surcharge_variant_id",
+          "label": "Surcharge Product Variant ID",
+          "info": "Create a hidden product for the customization fee (priced at ₹1) and paste its Variant ID here."
         }
       ]
     },
