@@ -295,16 +295,68 @@
             return false;
           }
 
-          syncHiddenFields();
+          // ATOMIC MULTI-ITEM ADD TO CART
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          const mainVariantInput = form.querySelector('[name="id"]');
+          const mainVariantId = mainVariantInput ? mainVariantInput.value : '';
+          const mainQtyInput = form.querySelector('[name="quantity"]');
+          const mainQuantity = mainQtyInput ? (parseInt(mainQtyInput.value) || 1) : 1;
+
+          const submitBtn = form.querySelector('[type="submit"], .add-cart-button');
+          if (submitBtn) {
+            submitBtn.setAttribute('disabled', 'true');
+            submitBtn.classList.add('btn-loading');
+          }
 
           const productTitle = getProductTitle();
           const fontName = getSelectedFontName();
           const dims = `${selectedWidth} x ${selectedHeight} inches`;
 
+          const cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+
+          const payload = {
+            items: [
+              {
+                id: Number(mainVariantId),
+                quantity: mainQuantity,
+                properties: {
+                  'Custom Text': text,
+                  'Placement': selectedPlacement,
+                  'Font Style': fontName,
+                  'Print Color': selectedColorName,
+                  'Dimensions': dims,
+                  'Customization Fee': `₹${currentFee.toFixed(2)}`,
+                  '_bundle_id': bundleId
+                }
+              },
+              {
+                id: Number(selectedVariantId),
+                quantity: 1,
+                properties: {
+                  'Customized Item': productTitle,
+                  'Custom Text': text,
+                  'Placement': selectedPlacement,
+                  'Font Style': fontName,
+                  'Print Color': selectedColorName,
+                  'Dimensions': dims,
+                  'Customization Fee': `₹${currentFee.toFixed(2)}`,
+                  '_bundle_id': bundleId
+                }
+              }
+            ]
+          };
+
+          if (cart && typeof cart.getSectionsToRender === 'function') {
+            payload.sections = cart.getSectionsToRender().map(s => s.id);
+            payload.sections_url = window.location.pathname;
+          }
+
           // Complete Customization Note for Order Note
           const orderNoteText = `[Customization] Item: ${productTitle} | Text: "${text}" | Placement: ${selectedPlacement} | Font: ${fontName} | Color: ${selectedColorName} | Size: ${dims} | Fee: ₹${currentFee.toFixed(2)}`;
 
-          // Update cart note
+          // 1. Update cart note
           fetch('/cart/update.js', {
             method: 'POST',
             headers: {
@@ -314,55 +366,73 @@
             body: JSON.stringify({ note: orderNoteText })
           }).catch(e => console.warn('Cart note update:', e));
 
-          // Add surcharge variant with EXACT quantity 1
-          if (selectedVariantId) {
-            const feeItem = {
-              id: Number(selectedVariantId),
-              quantity: 1,
-              properties: {
-                'Customized Item': productTitle,
-                'Custom Text': text,
-                'Placement': selectedPlacement,
-                'Font Style': fontName,
-                'Print Color': selectedColorName,
-                'Dimensions': dims,
-                'Customization Fee': `₹${currentFee.toFixed(2)}`,
-                '_bundle_id': bundleId
-              }
-            };
+          // 2. Add both items simultaneously
+          fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify(payload)
+          })
+          .then(res => res.json())
+          .then(parsedState => {
+            console.log('Both customized product and surcharge added:', parsedState);
 
-            fetch('/cart/add.js', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-              },
-              body: JSON.stringify({ items: [feeItem] })
-            })
-            .then(res => res.json())
-            .then(data => {
-              console.log('Customization surcharge added (Qty 1):', data);
-              setTimeout(() => {
-                fetch('/cart.json')
-                  .then(r => r.json())
-                  .then(cart => {
-                    document.querySelectorAll(".cart-count").forEach((el) => {
-                      if (el.classList.contains('cart-count-drawer')) {
-                        el.innerHTML = `(${cart.item_count})`;
-                      } else {
-                        el.innerHTML = cart.item_count;
-                      }
-                    });
-                    if (document.querySelector("header-total-price")) {
-                      document.querySelector("header-total-price").updateTotal(cart);
+            fetch('/cart.json')
+              .then(r => r.json())
+              .then(cartData => {
+                if (cartData.item_count !== undefined) {
+                  document.querySelectorAll(".cart-count").forEach((el) => {
+                    if (el.classList.contains('cart-count-drawer')) {
+                      el.innerHTML = `(${cartData.item_count})`;
+                    } else {
+                      el.innerHTML = cartData.item_count;
                     }
                   });
-              }, 400);
-            })
-            .catch(err => {
-              console.warn('Error adding surcharge to cart:', err);
-            });
-          }
+                  if (document.querySelector("header-total-price")) {
+                    document.querySelector("header-total-price").updateTotal(cartData);
+                  }
+                  const cart_free_ship = document.querySelector("free-ship-progress-bar");
+                  if (cart_free_ship) {
+                    cart_free_ship.init(cartData.items_subtotal_price);
+                  }
+                }
+              });
+
+            if (cart && parsedState.sections) {
+              cart.getSectionsToRender().forEach((section) => {
+                const elementToReplace = document.getElementById(section.id);
+                if (elementToReplace && parsedState.sections[section.id]) {
+                  const html = new DOMParser().parseFromString(
+                    parsedState.sections[section.id],
+                    "text/html"
+                  );
+                  const miniCartInner = html.querySelector("#form-mini-cart");
+                  if (miniCartInner) {
+                    elementToReplace.innerHTML = miniCartInner.innerHTML;
+                  }
+                  const countdown = cart.querySelector(".cart-countdown-time");
+                  const html_countdown = html.querySelector(".cart-countdown-time");
+                  if (countdown && html_countdown) {
+                    countdown.innerHTML = html_countdown.innerHTML;
+                    if (typeof cart.countdownTimer === 'function') cart.countdownTimer();
+                  }
+                }
+              });
+              if (typeof cart.cartAction === 'function') cart.cartAction();
+              if (typeof cart.open === 'function') cart.open();
+            }
+          })
+          .catch(err => {
+            console.error('Error adding items to cart:', err);
+          })
+          .finally(() => {
+            if (submitBtn) {
+              submitBtn.removeAttribute('disabled');
+              submitBtn.classList.remove('btn-loading');
+            }
+          });
         }
       }, true); // Use capture phase
     });
