@@ -286,7 +286,7 @@
             "toggle_label": "Add Custom Team Name, Slogan, or Personalization",
             "pricing_rate": 2,
             "min_base_fee": 50,
-            "surcharge_variant_id": "9212694593778"
+            "surcharge_product": "customization-surcharge"
           }
         },
         "prepaid_offer_NX8PNX": {

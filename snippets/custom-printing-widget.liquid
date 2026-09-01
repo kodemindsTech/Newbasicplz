@@ -1,9 +1,21 @@
 {{ 'custom-printing.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign surcharge_variant_id = ''
+  if block.settings.surcharge_product != blank
+    assign surcharge_variant_id = block.settings.surcharge_product.selected_or_first_available_variant.id
+  elsif all_products['customization-surcharge'] != blank
+    assign surcharge_variant_id = all_products['customization-surcharge'].selected_or_first_available_variant.id
+  elsif block.settings.surcharge_variant_id != blank
+    assign surcharge_variant_id = block.settings.surcharge_variant_id
+  endif
+-%}
+
 <div class="custom-printing-widget" 
      data-rate="{{ block.settings.pricing_rate | default: 2 }}" 
      data-min-fee="{{ block.settings.min_base_fee | default: 50 }}"
-     data-surcharge-variant-id="{{ block.settings.surcharge_product.selected_or_first_available_variant.id }}">
+     data-surcharge-variant-id="{{ surcharge_variant_id }}"
+     data-surcharge-handle="{{ block.settings.surcharge_product.handle | default: 'customization-surcharge' }}">
   
   <label class="custom-printing-toggle">
     <input type="checkbox" id="CustomPrintingToggle">
@@ -29,20 +41,20 @@
     <div class="custom-printing-field">
       <label>Font Style</label>
       <select id="CustomPrintingFont" class="custom-printing-input">
-        <option value="'Inter', sans-serif">Bold Sans</option>
-        <option value="'Impact', sans-serif">Athletic Block</option>
-        <option value="'Brush Script MT', cursive">Script</option>
+        <option value="'Inter', sans-serif" data-font-name="Bold Sans">Bold Sans</option>
+        <option value="'Impact', sans-serif" data-font-name="Athletic Block">Athletic Block</option>
+        <option value="'Brush Script MT', cursive" data-font-name="Script">Script</option>
       </select>
     </div>
 
     <div class="custom-printing-field">
       <label>Print Color</label>
       <div class="custom-printing-colors">
-        <div class="custom-printing-color-btn active" data-color="#ffffff" style="background-color: #ffffff;" title="White"></div>
-        <div class="custom-printing-color-btn" data-color="#111111" style="background-color: #111111;" title="Matte Black"></div>
-        <div class="custom-printing-color-btn" data-color="#C0C0C0" style="background-color: #C0C0C0;" title="Metallic Silver"></div>
-        <div class="custom-printing-color-btn" data-color="#FFD700" style="background-color: #FFD700;" title="Gold"></div>
-        <div class="custom-printing-color-btn" data-color="#ccff00" style="background-color: #ccff00;" title="Neon Yellow"></div>
+        <div class="custom-printing-color-btn active" data-color="#ffffff" data-color-name="White" style="background-color: #ffffff;" title="White"></div>
+        <div class="custom-printing-color-btn" data-color="#111111" data-color-name="Matte Black" style="background-color: #111111;" title="Matte Black"></div>
+        <div class="custom-printing-color-btn" data-color="#C0C0C0" data-color-name="Metallic Silver" style="background-color: #C0C0C0;" title="Metallic Silver"></div>
+        <div class="custom-printing-color-btn" data-color="#FFD700" data-color-name="Gold" style="background-color: #FFD700;" title="Gold"></div>
+        <div class="custom-printing-color-btn" data-color="#ccff00" data-color-name="Neon Yellow" style="background-color: #ccff00;" title="Neon Yellow"></div>
       </div>
     </div>
 
@@ -69,3 +81,4 @@
 </div>
 
 <script src="{{ 'custom-printing.js' | asset_url }}" defer="defer"></script>
+
