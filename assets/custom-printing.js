@@ -8,6 +8,7 @@
     const content = container.querySelector('.custom-printing-content');
     const textInput = container.querySelector('#CustomPrintingText');
     const fontSelect = container.querySelector('#CustomPrintingFont');
+    const propsHolder = container.querySelector('.custom-printing-properties-holder');
     
     // Placement badges
     const placements = container.querySelectorAll('.custom-printing-badge[data-placement]');
@@ -26,55 +27,51 @@
     let selectedHeight = 4;
 
     const pricePreview = container.querySelector('#CustomPrintingPricePreview');
-    const ratePerSqInch = parseFloat(container.dataset.rate) || 2;
-    const minBaseFee = parseFloat(container.dataset.minFee) || 50;
-    let currentFee = minBaseFee;
 
+    // Variants Mapping
+    const VARIANTS = {
+      small: { id: 50010503446770, price: 50, name: '2"x4"' },
+      medium: { id: 50010503479538, price: 80, name: '3"x8"' },
+      large: { id: 50010503512306, price: 100, name: '4"x10"' }
+    };
+
+    let selectedVariantId = VARIANTS.small.id;
+    let currentFee = VARIANTS.small.price;
     let bundleId = 'print_' + Date.now();
 
-    // Surcharge variant resolution
-    let surchargeVariantId = container.dataset.surchargeVariantId || '';
-    const surchargeHandle = container.dataset.surchargeHandle || 'customization-surcharge';
-
-    if (!surchargeVariantId || surchargeVariantId === 'undefined' || surchargeVariantId.length < 5) {
-      fetch(`/products/${surchargeHandle}.js`)
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.variants && data.variants.length > 0) {
-            surchargeVariantId = data.variants[0].id;
-            container.dataset.surchargeVariantId = surchargeVariantId;
-          }
-        })
-        .catch(err => {
-          console.warn('Could not auto-fetch customization surcharge variant:', err);
-        });
+    function getAllProductForms() {
+      return document.querySelectorAll(
+        'product-form form, form[data-type="add-to-cart-form"], form[action*="/cart/add"], .bls__product-details-infor form'
+      );
     }
 
-    function getProductForm() {
+    function getSelectedFontName() {
+      if (fontSelect && fontSelect.selectedOptions && fontSelect.selectedOptions[0]) {
+        return fontSelect.selectedOptions[0].dataset.fontName || fontSelect.selectedOptions[0].text;
+      }
+      return 'Bold Sans';
+    }
+
+    function getProductTitle() {
       return (
-        document.querySelector('product-form form') ||
-        document.querySelector('form[data-type="add-to-cart-form"]') ||
-        document.querySelector('form[action*="/cart/add"]') ||
-        container.closest('.bls__product-details-infor, .product-single__info, .product__info-container')?.querySelector('form')
+        document.querySelector('.product-title, .product__title, h1.product-title, h1')?.innerText?.trim() ||
+        'Custom Item'
       );
     }
 
     function syncHiddenFields() {
-      const productForm = getProductForm();
-      if (!productForm) return;
+      const forms = getAllProductForms();
+      
+      forms.forEach(form => {
+        const oldHidden = form.querySelector('.custom-printing-hidden-fields');
+        if (oldHidden) oldHidden.remove();
+      });
 
-      let hiddenContainer = productForm.querySelector('.custom-printing-hidden-fields');
-      if (hiddenContainer) {
-        hiddenContainer.remove();
-      }
+      if (propsHolder) propsHolder.innerHTML = '';
 
       if (toggle && toggle.checked) {
-        hiddenContainer = document.createElement('div');
-        hiddenContainer.className = 'custom-printing-hidden-fields';
-        hiddenContainer.style.display = 'none';
-
         const text = textInput ? textInput.value.trim() : '';
-        const fontName = fontSelect && fontSelect.selectedOptions[0] ? (fontSelect.selectedOptions[0].dataset.fontName || fontSelect.selectedOptions[0].text) : 'Bold Sans';
+        const fontName = getSelectedFontName();
         const dims = `${selectedWidth} x ${selectedHeight} inches`;
 
         const properties = {
@@ -87,15 +84,33 @@
           '_bundle_id': bundleId
         };
 
-        for (const [key, value] of Object.entries(properties)) {
-          const input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = `properties[${key}]`;
-          input.value = value;
-          hiddenContainer.appendChild(input);
-        }
+        forms.forEach(form => {
+          const hiddenContainer = document.createElement('div');
+          hiddenContainer.className = 'custom-printing-hidden-fields';
+          hiddenContainer.style.display = 'none';
 
-        productForm.appendChild(hiddenContainer);
+          for (const [key, value] of Object.entries(properties)) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = `properties[${key}]`;
+            input.value = value;
+            hiddenContainer.appendChild(input);
+          }
+          form.appendChild(hiddenContainer);
+        });
+
+        if (propsHolder) {
+          for (const [key, value] of Object.entries(properties)) {
+            const propEl = document.createElement('product-property');
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.className = 'text';
+            input.name = `properties[${key}]`;
+            input.value = value;
+            propEl.appendChild(input);
+            propsHolder.appendChild(propEl);
+          }
+        }
       }
     }
 
@@ -116,7 +131,6 @@
       });
     }
 
-    // Event Listeners for inputs
     if (textInput) {
       textInput.addEventListener('input', () => {
         updateLivePreview();
@@ -158,10 +172,17 @@
         e.currentTarget.classList.add('active');
         selectedWidth = parseFloat(e.currentTarget.dataset.w) || 2;
         selectedHeight = parseFloat(e.currentTarget.dataset.h) || 4;
+        selectedVariantId = Number(e.currentTarget.dataset.variantId) || VARIANTS.small.id;
+        currentFee = parseFloat(e.currentTarget.dataset.price) || 50;
+
         if (widthInput) widthInput.value = selectedWidth;
         if (heightInput) heightInput.value = selectedHeight;
+
+        if (pricePreview) {
+          pricePreview.innerHTML = `+ ₹${currentFee.toFixed(2)}`;
+        }
+
         updateLivePreview();
-        updatePrice();
         syncHiddenFields();
       });
     });
@@ -170,8 +191,24 @@
       sizePresets.forEach(b => b.classList.remove('active'));
       selectedWidth = parseFloat(widthInput.value) || 2;
       selectedHeight = parseFloat(heightInput.value) || 2;
+      
+      const area = selectedWidth * selectedHeight;
+      if (area <= 12) {
+        selectedVariantId = VARIANTS.small.id;
+        currentFee = VARIANTS.small.price;
+      } else if (area <= 28) {
+        selectedVariantId = VARIANTS.medium.id;
+        currentFee = VARIANTS.medium.price;
+      } else {
+        selectedVariantId = VARIANTS.large.id;
+        currentFee = VARIANTS.large.price;
+      }
+
+      if (pricePreview) {
+        pricePreview.innerHTML = `+ ₹${currentFee.toFixed(2)}`;
+      }
+
       updateLivePreview();
-      updatePrice();
       syncHiddenFields();
     };
 
@@ -179,8 +216,6 @@
     if (heightInput) heightInput.addEventListener('input', handleCustomSize);
 
     function updatePrice() {
-      const calculatedFee = (selectedWidth * selectedHeight) * ratePerSqInch;
-      currentFee = Math.max(calculatedFee, minBaseFee);
       if (pricePreview) {
         pricePreview.innerHTML = `+ ₹${currentFee.toFixed(2)}`;
       }
@@ -241,11 +276,10 @@
       overlayContainers.forEach(el => el.remove());
     }
 
-    // Attach to product form submit / button
-    const productForm = getProductForm();
-    if (productForm) {
-      // Validate on submit before ajax requests proceed
-      productForm.addEventListener('submit', function(e) {
+    // Attach to all product forms on page
+    const productForms = getAllProductForms();
+    productForms.forEach(form => {
+      form.addEventListener('submit', function(e) {
         if (toggle && toggle.checked) {
           const text = textInput ? textInput.value.trim() : '';
           if (!text) {
@@ -253,7 +287,7 @@
             e.stopImmediatePropagation();
             alert('Please enter your custom text or team name.');
             if (textInput) textInput.focus();
-            const submitBtn = productForm.querySelector('[type="submit"], .add-cart-button');
+            const submitBtn = form.querySelector('[type="submit"], .add-cart-button');
             if (submitBtn) {
               submitBtn.removeAttribute('disabled');
               submitBtn.classList.remove('btn-loading');
@@ -263,17 +297,37 @@
 
           syncHiddenFields();
 
-          // If surcharge product is configured, add surcharge item to cart in parallel/background
-          const resolvedVariantId = container.dataset.surchargeVariantId || surchargeVariantId;
-          if (resolvedVariantId && currentFee > 0) {
-            const productTitle = document.querySelector('.product-title, .product__title, h1.product-title, h1')?.innerText?.trim() || 'Customized Item';
+          const productTitle = getProductTitle();
+          const fontName = getSelectedFontName();
+          const dims = `${selectedWidth} x ${selectedHeight} inches`;
+
+          // Complete Customization Note for Order Note
+          const orderNoteText = `[Customization] Item: ${productTitle} | Text: "${text}" | Placement: ${selectedPlacement} | Font: ${fontName} | Color: ${selectedColorName} | Size: ${dims} | Fee: ₹${currentFee.toFixed(2)}`;
+
+          // Update cart note
+          fetch('/cart/update.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ note: orderNoteText })
+          }).catch(e => console.warn('Cart note update:', e));
+
+          // Add surcharge variant with EXACT quantity 1
+          if (selectedVariantId) {
             const feeItem = {
-              id: Number(resolvedVariantId),
-              quantity: Math.round(currentFee),
+              id: Number(selectedVariantId),
+              quantity: 1,
               properties: {
-                '_bundle_id': bundleId,
-                '_linked_to': text,
-                'Customization For': productTitle
+                'Customized Item': productTitle,
+                'Custom Text': text,
+                'Placement': selectedPlacement,
+                'Font Style': fontName,
+                'Print Color': selectedColorName,
+                'Dimensions': dims,
+                'Customization Fee': `₹${currentFee.toFixed(2)}`,
+                '_bundle_id': bundleId
               }
             };
 
@@ -287,8 +341,7 @@
             })
             .then(res => res.json())
             .then(data => {
-              console.log('Customization surcharge added:', data);
-              // Trigger cart update after slight delay to ensure both main item and surcharge are reflected
+              console.log('Customization surcharge added (Qty 1):', data);
               setTimeout(() => {
                 fetch('/cart.json')
                   .then(r => r.json())
@@ -311,8 +364,8 @@
             });
           }
         }
-      }, true); // Use capture phase so validation happens before other submit handlers
-    }
+      }, true); // Use capture phase
+    });
 
     // Initial sync
     if (toggle && toggle.checked) {
@@ -331,4 +384,5 @@
   // Support Shopify theme editor reloads
   document.addEventListener('shopify:section:load', initCustomPrinting);
 })();
+
 
