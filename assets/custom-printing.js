@@ -335,14 +335,8 @@
                 id: Number(selectedVariantId),
                 quantity: 1,
                 properties: {
-                  'Customized Item': productTitle,
-                  'Custom Text': text,
-                  'Placement': selectedPlacement,
-                  'Font Style': fontName,
-                  'Print Color': selectedColorName,
-                  'Dimensions': dims,
-                  'Customization Fee': `₹${currentFee.toFixed(2)}`,
-                  '_bundle_id': bundleId
+                  '_bundle_id': bundleId,
+                  '_linked_to': productTitle
                 }
               }
             ]
