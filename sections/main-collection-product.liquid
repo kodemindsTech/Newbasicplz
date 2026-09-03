@@ -353,124 +353,15 @@
                   class="{% if view == 'list' %}list product-list{% else %}grid product-grid {{ product_style }}{% endif %} container-products-switch bls__grid row row-cols-2 row-cols-lg-{{ products_column }}"
                   data-view-mode="{{ products_column }}"
                 >
-                  {%- liquid
-                    assign color_options = th_st.option_name_color | split: ','
-                    assign active_color_filters = ""
-                    for filter in collection.filters
-                      assign filter_label_down = filter.label | downcase
-                      assign is_color_filter = false
-                      for color_opt in color_options
-                        assign color_opt_down = color_opt | downcase | strip
-                        if filter_label_down contains color_opt_down
-                          assign is_color_filter = true
-                          break
-                        endif
-                      endfor
-
-                      if is_color_filter
-                        for value in filter.active_values
-                          assign active_color_filters = active_color_filters | append: value.label | append: ","
-                        endfor
-                      endif
-                    endfor
-
-                    if active_color_filters == "" and current_tags.size > 0
-                       for tag in current_tags
-                         assign active_color_filters = active_color_filters | append: tag | append: ","
-                       endfor
-                    endif
-                  -%}
-
-                  {%- assign card_items_str = "" -%}
                   {%- for product in collection.products -%}
-                    {%- liquid
-                      assign color_option_index = -1
-                      for option in product.options_with_values
-                        for color_opt in color_options
-                          assign color_opt_down = color_opt | downcase | strip
-                          assign opt_name_down = option.name | downcase
-                          if opt_name_down == color_opt_down
-                            assign color_option_index = forloop.parentloop.index0
-                            break
-                          endif
-                        endfor
-                      endfor
-                    -%}
-
-                    {%- if color_option_index != -1 -%}
-                      {%- assign printed_colors = "," -%}
-                      {%- for variant in product.variants -%}
-                        {%- assign color_value = variant.options[color_option_index] -%}
-                        {%- assign color_value_check = "," | append: color_value | append: "," -%}
-                        {%- unless printed_colors contains color_value_check -%}
-                          {%- assign printed_colors = printed_colors | append: color_value | append: "," -%}
-                          {%- liquid
-                            assign should_show = true
-                            if active_color_filters != ""
-                              assign should_show = false
-                              assign active_color_array = active_color_filters | split: ','
-                              for active_color in active_color_array
-                                assign active_color_down = active_color | downcase | strip
-                                assign color_value_down = color_value | downcase | strip
-                                if color_value_down == active_color_down or color_value_down contains active_color_down or active_color_down contains color_value_down
-                                  assign should_show = true
-                                  break
-                                endif
-                              endfor
-                            endif
-                          -%}
-
-                          {%- if should_show -%}
-                            {%- capture card_html -%}
-                              <div class="bls__grid__item">
-                                {%- if view == 'list' -%}
-                                  {%- render 'product-list-item', product: product, color_to_show: color_value -%}
-                                {%- else -%}
-                                  {%- render 'product-item', product: product, color_to_show: color_value -%}
-                                {%- endif -%}
-                              </div>
-                            {%- endcapture -%}
-                            {%- assign hash = variant.id | modulo: 1000 -%}
-                            {%- assign random_key = hash | prepend: '000' | slice: -3, 3 -%}
-                            {%- assign card_entry = random_key | append: '__KEY_DELIMITER__' | append: card_html -%}
-                            {%- if card_items_str == "" -%}
-                              {%- assign card_items_str = card_entry -%}
-                            {%- else -%}
-                              {%- assign card_items_str = card_items_str | append: '__CARD_DELIMITER__' | append: card_entry -%}
-                            {%- endif -%}
-                          {%- endif -%}
-                        {%- endunless -%}
-                      {%- endfor -%}
-                    {%- else -%}
-                      {%- capture card_html -%}
-                        <div class="bls__grid__item">
-                          {%- if view == 'list' -%}
-                            {%- render 'product-list-item', product: product -%}
-                          {%- else -%}
-                            {%- render 'product-item', product: product -%}
-                          {%- endif -%}
-                        </div>
-                      {%- endcapture -%}
-                      {%- assign hash = product.id | modulo: 1000 -%}
-                      {%- assign random_key = hash | prepend: '000' | slice: -3, 3 -%}
-                      {%- assign card_entry = random_key | append: '__KEY_DELIMITER__' | append: card_html -%}
-                      {%- if card_items_str == "" -%}
-                        {%- assign card_items_str = card_entry -%}
+                    <div class="bls__grid__item">
+                      {%- if view == 'list' -%}
+                        {%- render 'product-list-item', product: product -%}
                       {%- else -%}
-                        {%- assign card_items_str = card_items_str | append: '__CARD_DELIMITER__' | append: card_entry -%}
+                        {%- render 'product-item', product: product -%}
                       {%- endif -%}
-                    {%- endif -%}
+                    </div>
                   {%- endfor -%}
-
-                  {%- if card_items_str != "" -%}
-                    {%- assign card_items = card_items_str | split: '__CARD_DELIMITER__' -%}
-                    {%- assign sorted_card_items = card_items | sort -%}
-                    {%- for sorted_card in sorted_card_items -%}
-                      {%- assign card_parts = sorted_card | split: '__KEY_DELIMITER__' -%}
-                      {%- assign card_html = card_parts[1] -%}
-                      {{ card_html }}
-                    {%- endfor -%}
-                  {%- endif -%}
                 </div>
                 {%- if paginate.pages > 1 -%}
                   {% render 'pagination',
