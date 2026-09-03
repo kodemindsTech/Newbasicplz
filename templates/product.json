@@ -282,6 +282,7 @@
         },
         "custom_printing_widget_TgpWbi": {
           "type": "custom_printing_widget",
+          "disabled": true,
           "settings": {
             "toggle_label": "Add Custom Team Name, Slogan, or Personalization",
             "pricing_rate": 2,
