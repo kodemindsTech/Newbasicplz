@@ -126,6 +126,9 @@
         data-to="{{ limit_products }}"
       >
         {%- for product in collection.products -%}
+          {%- if product.handle == 'customization-surcharge' -%}
+            {%- continue -%}
+          {%- endif -%}
           <div
             class="col-lg-3 col-md-4 col-6 bls__product-load {% if enabled_animations %}scroll-trigger animate--slide-in{% endif %}"
             {% if enabled_animations %}
@@ -250,6 +253,9 @@
       data-to="{{ limit_products }}"
     >
       {%- for product in collection.products limit: limit_products -%}
+        {%- if product.handle == 'customization-surcharge' -%}
+          {%- continue -%}
+        {%- endif -%}
         <div
           class="col-lg-3 col-md-4 col-6 bls__product-load {% if enabled_animations %}scroll-trigger animate--slide-in{% endif %}"
           {% if enabled_animations %}

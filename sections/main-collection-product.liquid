@@ -354,6 +354,9 @@
                   data-view-mode="{{ products_column }}"
                 >
                   {%- for product in collection.products -%}
+                    {%- if product.handle == 'customization-surcharge' -%}
+                      {%- continue -%}
+                    {%- endif -%}
                     <div class="bls__grid__item">
                       {%- if view == 'list' -%}
                         {%- render 'product-list-item', product: product -%}

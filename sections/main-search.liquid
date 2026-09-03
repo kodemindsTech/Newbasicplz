@@ -84,6 +84,9 @@
             {%- for item in search.results limit: results_per_page -%}
               {% case item.object_type %}
                 {%- when 'product' -%}
+                  {%- if item.handle == 'customization-surcharge' -%}
+                    {%- continue -%}
+                  {%- endif -%}
                   <div class="col-lg-3 col-md-4 col-6 bls__product-load">
                     {%- render 'product-item' | product: item -%}
                   </div>
