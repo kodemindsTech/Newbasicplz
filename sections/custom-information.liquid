@@ -94,7 +94,7 @@
       {% if show_bg == true %}
         <div class="relative">
           {%- if st.image != blank -%}
-            {% render 'responsive-image', image: st.image | width: "100vw" %}
+            {% render 'responsive-image', image: st.image, width: "100vw" %}
 
           {%- else -%}
             {%- render 'responsive-image', custom_ratio: custom_ratio_placeholder, aspect_ratio: 'custom' -%}
@@ -384,3 +384,13 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{% render ''responsive-image'', image: st.image | width: "100vw" %}'
+  to: '{% render ''responsive-image'', image: st.image, width: "100vw" %}'
+  position: 2886..2950
+{% endcomment %}

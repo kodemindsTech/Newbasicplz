@@ -157,7 +157,7 @@
                       {%- endif -%}
                     {%- else -%}
                       <div class="placeholder-background absolute inset-0">
-                        {%- render 'placeholder-render' | type: 'image' -%}
+                        {%- render 'placeholder-render', type: 'image' -%}
                       </div>
                     {%- endif -%}
                   </div>
@@ -184,7 +184,7 @@
                       {%- endif -%}
                     {%- else -%}
                       <div class="placeholder-background {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0">
-                        {%- render 'placeholder-render' | type: 'image' -%}
+                        {%- render 'placeholder-render', type: 'image' -%}
                       </div>
                     {%- endif -%}
                   </{% if image_link != blank %}a{% else %}div{% endif %}>
@@ -917,3 +917,16 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'placeholder-render' | type: 'image' -%}"
+  to: "{%- render 'placeholder-render', type: 'image' -%}"
+  position: 7719..7769
+- from: "{%- render 'placeholder-render' | type: 'image' -%}"
+  to: "{%- render 'placeholder-render', type: 'image' -%}"
+  position: 11676..11726
+{% endcomment %}

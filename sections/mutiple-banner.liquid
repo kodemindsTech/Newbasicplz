@@ -239,7 +239,7 @@
                           </div>
 
                         {%- else -%}
-                          {%- render 'responsive-image' | cls: "h-full" -%}
+                          {%- render 'responsive-image', cls: "h-full" -%}
                         {%- endif -%}
                       </a>
                   {%- endcase -%}
@@ -973,3 +973,13 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{%- render ''responsive-image'' | cls: "h-full" -%}'
+  to: '{%- render ''responsive-image'', cls: "h-full" -%}'
+  position: 12378..12426
+{% endcomment %}

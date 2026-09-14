@@ -237,7 +237,7 @@
                           </div>
                         {%- endfor -%}
                       </div>
-                      {% render 'swiper-control' | carousel_pagination: 'carousel_bullets' | show_arrow: true %}
+                      {% render 'swiper-control', carousel_pagination: 'carousel_bullets', show_arrow: true %}
                     </div>
                   {%- else -%}
                     <p>{{ 'blogs.article.empty' | t }}</p>
@@ -648,3 +648,15 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'swiper-control' | carousel_pagination: 'carousel_bullets' | show_arrow:
+    true %}"
+  to: "{% render 'swiper-control', carousel_pagination: 'carousel_bullets', show_arrow:
+    true %}"
+  position: 12886..12974
+{% endcomment %}

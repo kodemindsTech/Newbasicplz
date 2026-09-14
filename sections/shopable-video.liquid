@@ -186,7 +186,7 @@
                     </a>
                   {% else %}
                     <a class="d-none" href="{{ 'placholder.svg' | asset_url }}">Placholder Image</a>
-                    {%- render 'placeholder-render' | type: 'image' -%}
+                    {%- render 'placeholder-render', type: 'image' -%}
                   {% endif %}
                   {% liquid
                     assign product = block.settings.product_item
@@ -196,9 +196,9 @@
                     <div class="bls-shopable-product d-flex">
                       <div class="bls-shopable-product_image mr-10">
                         {%- if img[0] != blank -%}
-                          {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                          {%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                         {%- else -%}
-                          {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+                          {%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh' -%}
                         {%- endif -%}
                       </div>
                       <div class="bls-shopable-product_info flex-1">
@@ -283,7 +283,7 @@
                     {% if block.settings.banner_img != blank %}
                       {%- render 'responsive-image', aspect_ratio: aspect_ratio, image: block.settings.banner_img -%}
                     {% else %}
-                      {%- render 'placeholder-render' | type: 'image' -%}
+                      {%- render 'placeholder-render', type: 'image' -%}
                     {% endif %}
                   </a>
                 {%- endif -%}
@@ -292,9 +292,9 @@
                     <div class="bls-shopable-product_image mr-10">
                       {%- if product.has_only_default_variant -%}
                         {%- if product.featured_image != blank -%}
-                          {%- render 'responsive-image' | image: product.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                          {%- render 'responsive-image', image: product.featured_image, type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                         {%- else -%}
-                          {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+                          {%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh' -%}
                         {%- endif -%}
                       {%- else -%}
                         {%- assign hasColor = false -%}
@@ -302,40 +302,40 @@
                         {%- if hasColor -%}
                           {%- for variant in product.variants limit: 1 -%}
                             {%- if variant.featured_image != blank -%}
-                              {%- render 'responsive-image' | image: variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                              {%- render 'responsive-image', image: variant.featured_image, type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                             {%- else -%}
                               {%- if img[0] != blank -%}
-                                {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                                {%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                               {%- else -%}
-                                {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+                                {%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh' -%}
                               {%- endif -%}
                             {%- endif -%}
                           {%- endfor -%}
                         {%- else -%}
                           {%- if img[0] != blank -%}
-                            {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                            {%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                           {%- else -%}
-                            {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+                            {%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh' -%}
                           {%- endif -%}
                         {%- else -%}
                           {%- assign hasColor = false -%}
                           {%- if hasColor -%}
                             {%- for variant in product.variants limit: 1 -%}
                               {%- if variant.featured_image != blank -%}
-                                {%- render 'responsive-image' | image: variant.featured_image | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                                {%- render 'responsive-image', image: variant.featured_image, type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                               {%- else -%}
                                 {%- if img[0] != blank -%}
-                                  {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                                  {%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                                 {%- else -%}
-                                  {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+                                  {%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh' -%}
                                 {%- endif -%}
                               {%- endif -%}
                             {%- endfor -%}
                           {%- else -%}
                             {%- if img[0] != blank -%}
-                              {%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid bls__product-img-sw' -%}
+                              {%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}
                             {%- else -%}
-                              {%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh' -%}
+                              {%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh' -%}
                             {%- endif -%}
                           {%- endif -%}
                         {%- endif -%}
@@ -716,3 +716,86 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'placeholder-render' | type: 'image' -%}"
+  to: "{%- render 'placeholder-render', type: 'image' -%}"
+  position: 7480..7530
+- from: "{%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  position: 7974..8085
+- from: "{%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh'
+    -%}"
+  to: "{%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh'
+    -%}"
+  position: 8149..8229
+- from: "{%- render 'placeholder-render' | type: 'image' -%}"
+  to: "{%- render 'placeholder-render', type: 'image' -%}"
+  position: 12279..12329
+- from: "{%- render 'responsive-image' | image: product.featured_image | type: 'product'
+    | cls: 'bls__product-grid bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: product.featured_image, type: 'product',
+    cls: 'bls__product-grid bls__product-img-sw' -%}"
+  position: 12743..12870
+- from: "{%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh'
+    -%}"
+  to: "{%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh'
+    -%}"
+  position: 12934..13014
+- from: "{%- render 'responsive-image' | image: variant.featured_image | type: 'product'
+    | cls: 'bls__product-grid bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: variant.featured_image, type: 'product',
+    cls: 'bls__product-grid bls__product-img-sw' -%}"
+  position: 13365..13492
+- from: "{%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  position: 13623..13734
+- from: "{%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh'
+    -%}"
+  to: "{%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh'
+    -%}"
+  position: 13810..13890
+- from: "{%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  position: 14136..14247
+- from: "{%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh'
+    -%}"
+  to: "{%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh'
+    -%}"
+  position: 14315..14395
+- from: "{%- render 'responsive-image' | image: variant.featured_image | type: 'product'
+    | cls: 'bls__product-grid bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: variant.featured_image, type: 'product',
+    cls: 'bls__product-grid bls__product-img-sw' -%}"
+  position: 14759..14886
+- from: "{%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  position: 15023..15134
+- from: "{%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh'
+    -%}"
+  to: "{%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh'
+    -%}"
+  position: 15214..15294
+- from: "{%- render 'responsive-image' | image: img[0] | type: 'product' | cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  to: "{%- render 'responsive-image', image: img[0], type: 'product', cls: 'bls__product-grid
+    bls__product-img-sw' -%}"
+  position: 15552..15663
+- from: "{%- render 'responsive-image' | type: 'product' | cls: 'bls__product-grid-plh'
+    -%}"
+  to: "{%- render 'responsive-image', type: 'product', cls: 'bls__product-grid-plh'
+    -%}"
+  position: 15735..15815
+{% endcomment %}
