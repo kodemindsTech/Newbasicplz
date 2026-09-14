@@ -35,8 +35,31 @@
             "button_type": "primary"
           }
         },
+        "slider_item_gtfWGW": {
+          "type": "slider_item",
+          "disabled": true,
+          "settings": {
+            "content_box": "content_in_container",
+            "content_custom_width": true,
+            "content_width": 50,
+            "content_background_color": "",
+            "content_opacity": 100,
+            "horizontal_position": "left_position",
+            "vertical_position": "middle_position",
+            "slider_effect": "effect_fadeindown",
+            "text_alignment": "center",
+            "text_alignment_on_mobile": "center",
+            "subheading": "Subheading",
+            "title": "Heading",
+            "description": "<p>Description</p>",
+            "image_link": "",
+            "button_text": "Shop now",
+            "button_type": "primary"
+          }
+        },
         "slider_item_DMPNta": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_8191_1.png",
             "image_mobile": "shopify://shop_images/IMG_8194_JPG.jpg",
@@ -84,6 +107,7 @@
         },
         "slider_item_LmqchK": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Website_banner.png",
             "image_mobile": "shopify://shop_images/Mobile_banner.png",
@@ -107,6 +131,7 @@
         },
         "slider_item_U3jjRx": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_9612_JPG.jpg",
             "image_mobile": "shopify://shop_images/IMG_9613.png",
@@ -131,6 +156,7 @@
       },
       "block_order": [
         "slider_item_36Vjja",
+        "slider_item_gtfWGW",
         "slider_item_DMPNta",
         "slider_item_hyiYAf",
         "slider_item_LmqchK",
