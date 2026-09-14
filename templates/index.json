@@ -511,6 +511,7 @@
     },
     "products_carousel_NyQg33": {
       "type": "products-carousel",
+      "disabled": true,
       "settings": {
         "heading": "Our Bestsellers",
         "heading_border": false,
