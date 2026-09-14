@@ -5,249 +5,619 @@
   assign parts = metafield_key | split: '.'
   assign ns = parts[0]
   assign key = parts[1]
-  assign items = product.metafields[ns][key].value
+  assign manual_items = product.metafields[ns][key].value
   assign max_items = bk_st.max_items | default: 3
   assign show_bag_icon = bk_st.show_bag_icon
   assign show_price = bk_st.show_price
+
+  # Detect the main product's current color
+  assign color_option_names = settings.option_name_color | default: 'Color,Colour,Shade'
+  assign color_names_arr = color_option_names | split: ','
+  assign main_product_color = ''
+  for opt in product.options_with_values
+    for cn in color_names_arr
+      assign cn_strip = cn | strip | downcase
+      assign opt_name_down = opt.name | downcase
+      if opt_name_down == cn_strip
+        assign main_product_color = opt.selected_value
+        break
+      endif
+    endfor
+    if main_product_color != blank
+      break
+    endif
+  endfor
+
+  # Determine current product category
+  assign current_type_down = product.type | downcase
+  assign current_title_down = product.title | downcase
+  assign current_category = 'top'
+  if current_type_down contains 'bra' or current_title_down contains 'bra'
+    assign current_category = 'bra'
+  elsif current_type_down contains 'pant' or current_type_down contains 'legging' or current_type_down contains 'short' or current_type_down contains 'skort' or current_type_down contains 'bottom' or current_title_down contains 'pant' or current_title_down contains 'legging' or current_title_down contains 'short' or current_title_down contains 'skort'
+    assign current_category = 'bottom'
+  endif
+
+  # Collections for auto-pairing
+  assign col_top = collections['womens-topwear-athleisure']
+  assign col_bottom = collections['womens-bottomwear-for-gym']
+  assign col_bra = collections['sports-bras-for-women']
 -%}
 
-{%- if items != blank or request.design_mode -%}
-  <div class="bls__complete-the-look bls__complete-the-look-{{ block.id }}" {{ block.shopify_attributes }}>
-    <style>
+<div class="bls__complete-the-look bls__complete-the-look-{{ block.id }}" {{ block.shopify_attributes }}>
+  <style>
+    .bls__complete-the-look-{{ block.id }} {
+      margin-top: {{ bk_st.margin_top_desktop | default: 15 }}px;
+      margin-bottom: {{ bk_st.margin_bottom_desktop | default: 25 }}px;
+      border-top: 1px solid #eee;
+      padding-top: 18px;
+    }
+    @media (max-width: 767px) {
       .bls__complete-the-look-{{ block.id }} {
-        margin-top: {{ bk_st.margin_top_desktop | default: 15 }}px;
-        margin-bottom: {{ bk_st.margin_bottom_desktop | default: 25 }}px;
-        border-top: 1px solid #eee;
-        padding-top: 18px;
+        margin-top: {{ bk_st.margin_top_mobile | default: 15 }}px;
+        margin-bottom: {{ bk_st.margin_bottom_mobile | default: 20 }}px;
+        padding-top: 15px;
       }
-      @media (max-width: 767px) {
-        .bls__complete-the-look-{{ block.id }} {
-          margin-top: {{ bk_st.margin_top_mobile | default: 15 }}px;
-          margin-bottom: {{ bk_st.margin_bottom_mobile | default: 20 }}px;
-          padding-top: 15px;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-heading {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-grid {
+      display: grid;
+      grid-template-columns: repeat({{ bk_st.columns_desktop | default: 3 }}, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 767px) {
+      {%- if bk_st.columns_mobile == 'scroll' -%}
+        .bls__complete-the-look-{{ block.id }} .ctl-grid {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 10px;
+          padding-bottom: 6px;
+          -webkit-overflow-scrolling: touch;
         }
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-heading {
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        color: #111;
-        margin-bottom: 14px;
-        line-height: 1.2;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-grid {
-        display: grid;
-        grid-template-columns: repeat({{ bk_st.columns_desktop | default: 3 }}, minmax(0, 1fr));
-        gap: 12px;
-      }
-      @media (max-width: 767px) {
-        {%- if bk_st.columns_mobile == 'scroll' -%}
-          .bls__complete-the-look-{{ block.id }} .ctl-grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 10px;
-            padding-bottom: 6px;
-            -webkit-overflow-scrolling: touch;
-          }
-          .bls__complete-the-look-{{ block.id }} .ctl-card {
-            flex: 0 0 42%;
-            scroll-snap-align: start;
-          }
-        {%- else -%}
-          .bls__complete-the-look-{{ block.id }} .ctl-grid {
-            grid-template-columns: repeat({{ bk_st.columns_mobile | default: 3 }}, minmax(0, 1fr));
-            gap: 8px;
-          }
-        {%- endif -%}
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-card {
-        display: flex;
-        flex-direction: column;
-        text-decoration: none;
-        color: inherit;
-        position: relative;
-        transition: transform 0.2s ease;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-card:hover {
-        opacity: 0.95;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-image-wrap {
-        position: relative;
-        width: 100%;
-        padding-top: 133.33%; /* 3:4 portrait ratio */
-        background-color: #f7f7f7;
-        overflow: hidden;
-        margin-bottom: 8px;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-image-wrap img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-card:hover .ctl-image-wrap img {
-        transform: scale(1.04);
-      }
+        .bls__complete-the-look-{{ block.id }} .ctl-card {
+          flex: 0 0 42%;
+          scroll-snap-align: start;
+        }
+      {%- else -%}
+        .bls__complete-the-look-{{ block.id }} .ctl-grid {
+          grid-template-columns: repeat({{ bk_st.columns_mobile | default: 3 }}, minmax(0, 1fr));
+          gap: 8px;
+        }
+      {%- endif -%}
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-card:hover {
+      opacity: 0.95;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-image-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 133.33%; /* 3:4 portrait ratio */
+      background-color: #f7f7f7;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-image-wrap img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease, opacity 0.25s ease;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-card:hover .ctl-image-wrap img {
+      transform: scale(1.04);
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-bag-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+      color: #111;
+      transition: background 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    @media (max-width: 767px) {
       .bls__complete-the-look-{{ block.id }} .ctl-bag-btn {
-        position: absolute;
-        bottom: 8px;
-        right: 8px;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.95);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-        color: #111;
-        transition: background 0.2s ease, transform 0.2s ease;
-        pointer-events: none;
+        width: 22px;
+        height: 22px;
+        bottom: 5px;
+        right: 5px;
       }
-      @media (max-width: 767px) {
-        .bls__complete-the-look-{{ block.id }} .ctl-bag-btn {
-          width: 22px;
-          height: 22px;
-          bottom: 5px;
-          right: 5px;
-        }
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-info {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-title {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: #222;
+      letter-spacing: 0.3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (max-width: 767px) {
       .bls__complete-the-look-{{ block.id }} .ctl-title {
-        font-size: 11px;
-        font-weight: 600;
-        line-height: 1.25;
-        text-transform: uppercase;
-        color: #222;
-        letter-spacing: 0.3px;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        font-size: 9.5px;
       }
-      @media (max-width: 767px) {
-        .bls__complete-the-look-{{ block.id }} .ctl-title {
-          font-size: 9.5px;
-        }
-      }
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-price-wrap {
+      font-size: 11px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    @media (max-width: 767px) {
       .bls__complete-the-look-{{ block.id }} .ctl-price-wrap {
-        font-size: 11px;
-        color: #555;
-        display: flex;
-        align-items: center;
-        gap: 5px;
+        font-size: 9.5px;
       }
-      @media (max-width: 767px) {
-        .bls__complete-the-look-{{ block.id }} .ctl-price-wrap {
-          font-size: 9.5px;
-        }
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-price {
-        font-weight: 600;
-        color: #111;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-compare-price {
-        text-decoration: line-through;
-        color: #999;
-        font-size: 0.9em;
-      }
-      .bls__complete-the-look-{{ block.id }} .ctl-placeholder {
-        padding: 15px;
-        border: 1px dashed #ccc;
-        border-radius: 4px;
-        text-align: center;
-        font-size: 12px;
-        color: #888;
-        background: #fafafa;
-      }
-    </style>
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-price {
+      font-weight: 600;
+      color: #111;
+    }
+    .bls__complete-the-look-{{ block.id }} .ctl-compare-price {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 0.9em;
+    }
+  </style>
 
-    {%- if heading != blank -%}
-      <div class="ctl-heading">{{ heading }}</div>
-    {%- endif -%}
+  {%- if heading != blank -%}
+    <div class="ctl-heading">{{ heading }}</div>
+  {%- endif -%}
 
-    {%- if items != blank -%}
-      <div class="ctl-grid">
-        {%- for item in items limit: max_items -%}
-          {%- liquid
-            if item.product
-              # Product Variant Reference
-              assign item_product = item.product
-              assign item_title = item_product.title
-              assign item_variant_title = item.title
-              assign item_url = item.url
-              assign item_img = item.featured_image | default: item_product.featured_image
-              assign item_price = item.price
-              assign item_compare = item.compare_at_price
-            else
-              # Product Reference
-              assign item_product = item
-              assign item_title = item.title
-              assign item_variant_title = ''
-              assign item_url = item.url
-              assign item_img = item.featured_image
-              assign item_price = item.price
-              assign item_compare = item.compare_at_price
-            endif
-          -%}
-
-          <a href="{{ item_url }}" class="ctl-card" title="{{ item_title | escape }}">
-            <div class="ctl-image-wrap">
-              {%- if item_img != blank -%}
-                <img
-                  src="{{ item_img | image_url: width: 400 }}"
-                  srcset="{{ item_img | image_url: width: 250 }} 250w, {{ item_img | image_url: width: 400 }} 400w, {{ item_img | image_url: width: 600 }} 600w"
-                  sizes="(max-width: 767px) 33vw, 150px"
-                  alt="{{ item_img.alt | default: item_title | escape }}"
-                  loading="lazy"
-                  width="{{ item_img.width }}"
-                  height="{{ item_img.height }}"
-                >
-              {%- else -%}
-                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #eee; color: #999; font-size: 10px;">
-                  No Image
-                </div>
-              {%- endif -%}
-
-              {%- if show_bag_icon -%}
-                <div class="ctl-bag-btn" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <path d="M16 10a4 4 0 0 1-8 0"></path>
-                  </svg>
-                </div>
-              {%- endif -%}
+  <div class="ctl-grid" id="ctl-grid-{{ block.id }}">
+    {%- comment -%} Placeholder cards will be populated by JavaScript on load and on color change {%- endcomment -%}
+    {%- for i in (1..max_items) -%}
+      <a href="#" class="ctl-card ctl-card-slot-{{ forloop.index0 }}" style="display: none;">
+        <div class="ctl-image-wrap">
+          <img src="" alt="" loading="lazy" width="400" height="533">
+          {%- if show_bag_icon -%}
+            <div class="ctl-bag-btn" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
             </div>
-
-            <div class="ctl-info">
-              <div class="ctl-title">{{ item_title }}</div>
-              {%- if show_price -%}
-                <div class="ctl-price-wrap">
-                  <span class="ctl-price">{{ item_price | money }}</span>
-                  {%- if item_compare > item_price -%}
-                    <span class="ctl-compare-price">{{ item_compare | money }}</span>
-                  {%- endif -%}
-                </div>
-              {%- endif -%}
+          {%- endif -%}
+        </div>
+        <div class="ctl-info">
+          <div class="ctl-title"></div>
+          {%- if show_price -%}
+            <div class="ctl-price-wrap">
+              <span class="ctl-price"></span>
+              <span class="ctl-compare-price" style="display:none;"></span>
             </div>
-          </a>
-        {%- endfor -%}
-      </div>
-    {%- elsif request.design_mode -%}
-      <div class="ctl-placeholder">
-        <strong>Complete The Look (Preview)</strong><br>
-        Assign variants or products to the <code>{{ metafield_key }}</code> metafield in Shopify Admin to display them here.
-      </div>
-    {%- endif -%}
+          {%- endif -%}
+        </div>
+      </a>
+    {%- endfor -%}
   </div>
-{%- endif -%}
+
+  {%- comment -%} Build Candidate Catalog Pool {%- endcomment -%}
+  <script type="application/json" id="ctl-catalog-{{ block.id }}">
+    {
+      "currentId": {{ product.id }},
+      "currentCategory": {{ current_category | json }},
+      "hasManual": {% if manual_items != blank %}true{% else %}false{% endif %},
+      "manual": [
+        {%- if manual_items != blank -%}
+          {%- for item in manual_items limit: max_items -%}
+            {%- liquid
+              if item.product
+                assign p_obj = item.product
+              else
+                assign p_obj = item
+              endif
+            -%}
+            {
+              "id": {{ p_obj.id }},
+              "title": {{ p_obj.title | json }},
+              "variants": [
+                {%- for v in p_obj.variants -%}
+                  {%- liquid
+                    assign v_img = v.featured_image | default: p_obj.featured_image
+                    if v_img == blank
+                      assign v_img = p_obj.media[0]
+                    endif
+                  -%}
+                  {
+                    "color": {{ v.option1 | default: v.title | json }},
+                    "url": {{ v.url | json }},
+                    "img": {{ v_img | image_url: width: 500 | json }},
+                    "priceFormatted": {{ v.price | money | json }},
+                    "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                  }{%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+              ]
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+      ],
+      "pool": [
+        {%- liquid
+          # Collect products from bottomwear, sports bras, and topwear
+          assign pooled_ids = ''
+        -%}
+        {%- for p in col_bottom.products limit: 12 -%}
+          {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- assign p_id_str = p.id | append: ',' -%}
+          {%- if pooled_ids contains p_id_str -%}{%- continue -%}{%- endif -%}
+          {%- assign pooled_ids = pooled_ids | append: p_id_str -%}
+          {
+            "id": {{ p.id }},
+            "title": {{ p.title | json }},
+            "category": "bottom",
+            "variants": [
+              {%- for v in p.variants -%}
+                {%- liquid
+                  assign v_img = v.featured_image | default: p.featured_image
+                  if v_img == blank
+                    assign v_img = p.media[0]
+                  endif
+                -%}
+                {
+                  "color": {{ v.option1 | default: v.title | json }},
+                  "url": {{ v.url | json }},
+                  "img": {{ v_img | image_url: width: 500 | json }},
+                  "priceFormatted": {{ v.price | money | json }},
+                  "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            ]
+          },
+        {%- endfor -%}
+
+        {%- for p in col_bra.products limit: 10 -%}
+          {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- assign p_id_str = p.id | append: ',' -%}
+          {%- if pooled_ids contains p_id_str -%}{%- continue -%}{%- endif -%}
+          {%- assign pooled_ids = pooled_ids | append: p_id_str -%}
+          {
+            "id": {{ p.id }},
+            "title": {{ p.title | json }},
+            "category": "bra",
+            "variants": [
+              {%- for v in p.variants -%}
+                {%- liquid
+                  assign v_img = v.featured_image | default: p.featured_image
+                  if v_img == blank
+                    assign v_img = p.media[0]
+                  endif
+                -%}
+                {
+                  "color": {{ v.option1 | default: v.title | json }},
+                  "url": {{ v.url | json }},
+                  "img": {{ v_img | image_url: width: 500 | json }},
+                  "priceFormatted": {{ v.price | money | json }},
+                  "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            ]
+          },
+        {%- endfor -%}
+
+        {%- for p in col_top.products limit: 12 -%}
+          {%- if p.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- assign p_id_str = p.id | append: ',' -%}
+          {%- if pooled_ids contains p_id_str -%}{%- continue -%}{%- endif -%}
+          {%- assign pooled_ids = pooled_ids | append: p_id_str -%}
+          {
+            "id": {{ p.id }},
+            "title": {{ p.title | json }},
+            "category": "top",
+            "variants": [
+              {%- for v in p.variants -%}
+                {%- liquid
+                  assign v_img = v.featured_image | default: p.featured_image
+                  if v_img == blank
+                    assign v_img = p.media[0]
+                  endif
+                -%}
+                {
+                  "color": {{ v.option1 | default: v.title | json }},
+                  "url": {{ v.url | json }},
+                  "img": {{ v_img | image_url: width: 500 | json }},
+                  "priceFormatted": {{ v.price | money | json }},
+                  "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            ]
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+
+  <script>
+    (function() {
+      function initAutoCompleteTheLook() {
+        var ctl = document.querySelector('.bls__complete-the-look-{{ block.id }}');
+        if (!ctl) return;
+
+        var catalogScript = document.getElementById('ctl-catalog-{{ block.id }}');
+        if (!catalogScript) return;
+
+        var data;
+        try {
+          data = JSON.parse(catalogScript.textContent);
+        } catch (e) {
+          console.error("Error parsing Complete The Look catalog JSON:", e);
+          return;
+        }
+
+        var grid = document.getElementById('ctl-grid-{{ block.id }}');
+        if (!grid) return;
+        var cardEls = grid.querySelectorAll('.ctl-card');
+
+        function normalizeColor(c) {
+          if (!c) return '';
+          return c.toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        // Color group aliases (e.g. "sky-blue" matches "blue", "ash-green" matches "green")
+        var colorGroups = {
+          'skyblue': ['skyblue', 'blue', 'pitchblue', 'airforce', 'black'],
+          'pitchblue': ['pitchblue', 'airforce', 'blue', 'skyblue', 'black'],
+          'airforce': ['airforce', 'pitchblue', 'blue', 'black'],
+          'blue': ['blue', 'pitchblue', 'airforce', 'skyblue', 'black'],
+          'darkgreen': ['darkgreen', 'forestgreen', 'ashgreen', 'green', 'black'],
+          'forestgreen': ['forestgreen', 'darkgreen', 'ashgreen', 'green', 'black'],
+          'ashgreen': ['ashgreen', 'forestgreen', 'darkgreen', 'green', 'black'],
+          'green': ['green', 'darkgreen', 'forestgreen', 'ashgreen', 'black'],
+          'rose': ['rose', 'pink', 'ivory', 'black'],
+          'pink': ['pink', 'rose', 'ivory', 'black'],
+          'ivory': ['ivory', 'rose', 'pink', 'black'],
+          'peach': ['peach', 'rose', 'pink', 'black'],
+          'yellow': ['yellow', 'ivory', 'black'],
+          'maroon': ['maroon', 'mulledwine', 'black'],
+          'mulledwine': ['mulledwine', 'maroon', 'black'],
+          'black': ['black'],
+          'sandgrey': ['sandgrey', 'grey', 'black']
+        };
+
+        function findMatchingVariant(productVariants, targetColor) {
+          var targetNorm = normalizeColor(targetColor);
+          if (!targetNorm) return productVariants[0];
+
+          // 1. Exact match
+          for (var i = 0; i < productVariants.length; i++) {
+            if (normalizeColor(productVariants[i].color) === targetNorm) {
+              return productVariants[i];
+            }
+          }
+
+          // 2. Substring match
+          for (var j = 0; j < productVariants.length; j++) {
+            var cNorm = normalizeColor(productVariants[j].color);
+            if (cNorm.indexOf(targetNorm) !== -1 || targetNorm.indexOf(cNorm) !== -1) {
+              return productVariants[j];
+            }
+          }
+
+          // 3. Color group alias match
+          var aliases = colorGroups[targetNorm] || [];
+          for (var a = 0; a < aliases.length; a++) {
+            var alias = aliases[a];
+            for (var k = 0; k < productVariants.length; k++) {
+              if (normalizeColor(productVariants[k].color) === alias) {
+                return productVariants[k];
+              }
+            }
+          }
+
+          // 4. Fallback to Black (neutral) or first variant
+          for (var b = 0; b < productVariants.length; b++) {
+            if (normalizeColor(productVariants[b].color) === 'black') {
+              return productVariants[b];
+            }
+          }
+          return productVariants[0];
+        }
+
+        function renderOutfitForColor(colorName) {
+          var targetColor = colorName || '';
+          var itemsToDisplay = [];
+
+          if (data.hasManual && data.manual && data.manual.length > 0) {
+            // Mode A: Manual products specified in metafield
+            for (var m = 0; m < data.manual.length && m < cardEls.length; m++) {
+              var pMan = data.manual[m];
+              var vMan = findMatchingVariant(pMan.variants, targetColor);
+              if (vMan) {
+                itemsToDisplay.push({
+                  title: pMan.title,
+                  url: vMan.url,
+                  img: vMan.img,
+                  price: vMan.priceFormatted,
+                  comparePrice: vMan.comparePriceFormatted
+                });
+              }
+            }
+          } else {
+            // Mode B: AUTOMATIC Intelligent Outfit Generator
+            // Define desired slot categories based on current product type
+            var desiredCategories = [];
+            if (data.currentCategory === 'top') {
+              desiredCategories = ['bottom', 'bra', 'bottom'];
+            } else if (data.currentCategory === 'bottom') {
+              desiredCategories = ['top', 'bra', 'top'];
+            } else { // bra
+              desiredCategories = ['bottom', 'top', 'bottom'];
+            }
+
+            var usedProductIds = {};
+            usedProductIds[data.currentId] = true;
+
+            var targetNorm = normalizeColor(targetColor);
+            var aliases = colorGroups[targetNorm] || [];
+
+            desiredCategories.forEach(function(cat) {
+              var poolForCat = data.pool.filter(function(p) {
+                return p.category === cat && !usedProductIds[p.id];
+              });
+
+              // Score candidate products based on color closeness
+              var bestProd = null;
+              var bestVariant = null;
+              var bestScore = -1;
+
+              poolForCat.forEach(function(p) {
+                var v = findMatchingVariant(p.variants, targetColor);
+                if (!v) return;
+                var vNorm = normalizeColor(v.color);
+                var score = 0;
+                if (vNorm === targetNorm) {
+                  score = 100; // Perfect exact color match
+                } else if (vNorm.indexOf(targetNorm) !== -1 || targetNorm.indexOf(vNorm) !== -1) {
+                  score = 80; // Close partial match
+                } else {
+                  var aliasIndex = aliases.indexOf(vNorm);
+                  if (aliasIndex !== -1) {
+                    score = 60 - aliasIndex; // Coordinated color in group
+                  } else if (vNorm === 'black') {
+                    score = 20; // Universal black neutral
+                  } else {
+                    score = 5;
+                  }
+                }
+                if (score > bestScore) {
+                  bestScore = score;
+                  bestProd = p;
+                  bestVariant = v;
+                }
+              });
+
+              if (bestProd && bestVariant) {
+                usedProductIds[bestProd.id] = true;
+                itemsToDisplay.push({
+                  title: bestProd.title,
+                  url: bestVariant.url,
+                  img: bestVariant.img,
+                  price: bestVariant.priceFormatted,
+                  comparePrice: bestVariant.comparePriceFormatted
+                });
+              }
+            });
+          }
+
+          // Populate the cards in the DOM
+          cardEls.forEach(function(card, idx) {
+            var item = itemsToDisplay[idx];
+            if (item) {
+              card.style.display = 'flex';
+              card.setAttribute('href', item.url);
+              card.setAttribute('title', item.title);
+
+              var titleEl = card.querySelector('.ctl-title');
+              if (titleEl) titleEl.textContent = item.title;
+
+              var priceEl = card.querySelector('.ctl-price');
+              if (priceEl && item.price) priceEl.innerHTML = item.price;
+
+              var compareEl = card.querySelector('.ctl-compare-price');
+              if (compareEl) {
+                if (item.comparePrice) {
+                  compareEl.innerHTML = item.comparePrice;
+                  compareEl.style.display = '';
+                } else {
+                  compareEl.style.display = 'none';
+                }
+              }
+
+              var img = card.querySelector('.ctl-image-wrap img');
+              if (img && item.img) {
+                if (img.src !== item.img) {
+                  img.style.opacity = '0.35';
+                  setTimeout(function() {
+                    img.src = item.img;
+                    img.removeAttribute('srcset');
+                    img.alt = item.title;
+                    img.style.opacity = '1';
+                  }, 120);
+                } else {
+                  img.style.opacity = '1';
+                }
+              }
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        }
+
+        // Swatch click listener
+        var colorSwatches = document.querySelectorAll(
+          'fieldset.color .bls__option-swatch, .bls__product-color-swatches, .bls__color-dropdown-content [data-value]'
+        );
+        colorSwatches.forEach(function(swatch) {
+          swatch.addEventListener('click', function() {
+            var colorVal = this.getAttribute('data-value') || this.getAttribute('data-filter-color') || this.getAttribute('data-color');
+            if (colorVal) {
+              renderOutfitForColor(colorVal);
+            }
+          });
+        });
+
+        // MutationObserver for color text change
+        var colorLabel = document.querySelector('fieldset.color .swatch-selected-value, .bls__color-dropdown-value');
+        if (colorLabel) {
+          var observer = new MutationObserver(function() {
+            var newColor = colorLabel.textContent.trim();
+            if (newColor) renderOutfitForColor(newColor);
+          });
+          observer.observe(colorLabel, { childList: true, characterData: true, subtree: true });
+        }
+
+        // Initial render on load
+        var initialColor = '';
+        var activeSwatch = document.querySelector('fieldset.color .bls__option-swatch.active');
+        if (activeSwatch) {
+          initialColor = activeSwatch.getAttribute('data-value') || activeSwatch.getAttribute('data-filter-color') || activeSwatch.getAttribute('data-color');
+        }
+        if (!initialColor && colorLabel) {
+          initialColor = colorLabel.textContent.trim();
+        }
+        renderOutfitForColor(initialColor);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAutoCompleteTheLook);
+      } else {
+        initAutoCompleteTheLook();
+      }
+      document.addEventListener('shopify:section:load', initAutoCompleteTheLook);
+    })();
+  </script>
+</div>
