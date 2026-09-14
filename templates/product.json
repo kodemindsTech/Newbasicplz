@@ -320,6 +320,22 @@
             "margin_bottom_mobile": 20
           }
         },
+        "complete_the_look_block": {
+          "type": "complete_the_look",
+          "settings": {
+            "heading": "COMPLETE THE LOOK",
+            "metafield_key": "custom.complete_the_look",
+            "max_items": 3,
+            "columns_desktop": "3",
+            "columns_mobile": "3",
+            "show_bag_icon": true,
+            "show_price": true,
+            "margin_top_desktop": 15,
+            "margin_bottom_desktop": 25,
+            "margin_top_mobile": 15,
+            "margin_bottom_mobile": 20
+          }
+        },
         "shoppable_reels_wKdwDd": {
           "type": "shoppable_reels",
           "disabled": true,
@@ -433,6 +449,7 @@
         "prepaid_offer_NX8PNX",
         "icon_row_XBfNJV",
         "estimate_delivery_NwBjzN",
+        "complete_the_look_block",
         "shoppable_reels_wKdwDd",
         "062f7cd6-1265-4c29-a22c-e2bbebc5f2b6",
         "product_group_DebTpa",

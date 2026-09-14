@@ -1,0 +1,253 @@
+{%- liquid
+  assign bk_st = block.settings
+  assign heading = bk_st.heading | default: 'COMPLETE THE LOOK'
+  assign metafield_key = bk_st.metafield_key | default: 'custom.complete_the_look'
+  assign parts = metafield_key | split: '.'
+  assign ns = parts[0]
+  assign key = parts[1]
+  assign items = product.metafields[ns][key].value
+  assign max_items = bk_st.max_items | default: 3
+  assign show_bag_icon = bk_st.show_bag_icon
+  assign show_price = bk_st.show_price
+-%}
+
+{%- if items != blank or request.design_mode -%}
+  <div class="bls__complete-the-look bls__complete-the-look-{{ block.id }}" {{ block.shopify_attributes }}>
+    <style>
+      .bls__complete-the-look-{{ block.id }} {
+        margin-top: {{ bk_st.margin_top_desktop | default: 15 }}px;
+        margin-bottom: {{ bk_st.margin_bottom_desktop | default: 25 }}px;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+      }
+      @media (max-width: 767px) {
+        .bls__complete-the-look-{{ block.id }} {
+          margin-top: {{ bk_st.margin_top_mobile | default: 15 }}px;
+          margin-bottom: {{ bk_st.margin_bottom_mobile | default: 20 }}px;
+          padding-top: 15px;
+        }
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-heading {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #111;
+        margin-bottom: 14px;
+        line-height: 1.2;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-grid {
+        display: grid;
+        grid-template-columns: repeat({{ bk_st.columns_desktop | default: 3 }}, minmax(0, 1fr));
+        gap: 12px;
+      }
+      @media (max-width: 767px) {
+        {%- if bk_st.columns_mobile == 'scroll' -%}
+          .bls__complete-the-look-{{ block.id }} .ctl-grid {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 10px;
+            padding-bottom: 6px;
+            -webkit-overflow-scrolling: touch;
+          }
+          .bls__complete-the-look-{{ block.id }} .ctl-card {
+            flex: 0 0 42%;
+            scroll-snap-align: start;
+          }
+        {%- else -%}
+          .bls__complete-the-look-{{ block.id }} .ctl-grid {
+            grid-template-columns: repeat({{ bk_st.columns_mobile | default: 3 }}, minmax(0, 1fr));
+            gap: 8px;
+          }
+        {%- endif -%}
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-card {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        position: relative;
+        transition: transform 0.2s ease;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-card:hover {
+        opacity: 0.95;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-image-wrap {
+        position: relative;
+        width: 100%;
+        padding-top: 133.33%; /* 3:4 portrait ratio */
+        background-color: #f7f7f7;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-image-wrap img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-card:hover .ctl-image-wrap img {
+        transform: scale(1.04);
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-bag-btn {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+        color: #111;
+        transition: background 0.2s ease, transform 0.2s ease;
+        pointer-events: none;
+      }
+      @media (max-width: 767px) {
+        .bls__complete-the-look-{{ block.id }} .ctl-bag-btn {
+          width: 22px;
+          height: 22px;
+          bottom: 5px;
+          right: 5px;
+        }
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-title {
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.25;
+        text-transform: uppercase;
+        color: #222;
+        letter-spacing: 0.3px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      @media (max-width: 767px) {
+        .bls__complete-the-look-{{ block.id }} .ctl-title {
+          font-size: 9.5px;
+        }
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-price-wrap {
+        font-size: 11px;
+        color: #555;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      @media (max-width: 767px) {
+        .bls__complete-the-look-{{ block.id }} .ctl-price-wrap {
+          font-size: 9.5px;
+        }
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-price {
+        font-weight: 600;
+        color: #111;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-compare-price {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 0.9em;
+      }
+      .bls__complete-the-look-{{ block.id }} .ctl-placeholder {
+        padding: 15px;
+        border: 1px dashed #ccc;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+        background: #fafafa;
+      }
+    </style>
+
+    {%- if heading != blank -%}
+      <div class="ctl-heading">{{ heading }}</div>
+    {%- endif -%}
+
+    {%- if items != blank -%}
+      <div class="ctl-grid">
+        {%- for item in items limit: max_items -%}
+          {%- liquid
+            if item.product
+              # Product Variant Reference
+              assign item_product = item.product
+              assign item_title = item_product.title
+              assign item_variant_title = item.title
+              assign item_url = item.url
+              assign item_img = item.featured_image | default: item_product.featured_image
+              assign item_price = item.price
+              assign item_compare = item.compare_at_price
+            else
+              # Product Reference
+              assign item_product = item
+              assign item_title = item.title
+              assign item_variant_title = ''
+              assign item_url = item.url
+              assign item_img = item.featured_image
+              assign item_price = item.price
+              assign item_compare = item.compare_at_price
+            endif
+          -%}
+
+          <a href="{{ item_url }}" class="ctl-card" title="{{ item_title | escape }}">
+            <div class="ctl-image-wrap">
+              {%- if item_img != blank -%}
+                <img
+                  src="{{ item_img | image_url: width: 400 }}"
+                  srcset="{{ item_img | image_url: width: 250 }} 250w, {{ item_img | image_url: width: 400 }} 400w, {{ item_img | image_url: width: 600 }} 600w"
+                  sizes="(max-width: 767px) 33vw, 150px"
+                  alt="{{ item_img.alt | default: item_title | escape }}"
+                  loading="lazy"
+                  width="{{ item_img.width }}"
+                  height="{{ item_img.height }}"
+                >
+              {%- else -%}
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #eee; color: #999; font-size: 10px;">
+                  No Image
+                </div>
+              {%- endif -%}
+
+              {%- if show_bag_icon -%}
+                <div class="ctl-bag-btn" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="ctl-info">
+              <div class="ctl-title">{{ item_title }}</div>
+              {%- if show_price -%}
+                <div class="ctl-price-wrap">
+                  <span class="ctl-price">{{ item_price | money }}</span>
+                  {%- if item_compare > item_price -%}
+                    <span class="ctl-compare-price">{{ item_compare | money }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <div class="ctl-placeholder">
+        <strong>Complete The Look (Preview)</strong><br>
+        Assign variants or products to the <code>{{ metafield_key }}</code> metafield in Shopify Admin to display them here.
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
