@@ -241,25 +241,60 @@
               else
                 assign p_obj = item
               endif
+
+              # Detect which option is color for this product
+              assign p_color_pos = 0
+              for opt in p_obj.options_with_values
+                assign opt_down = opt.name | downcase
+                for cn in color_names_arr
+                  assign cn_down = cn | strip | downcase
+                  if opt_down == cn_down
+                    assign p_color_pos = opt.position
+                    break
+                  endif
+                endfor
+                if p_color_pos > 0
+                  break
+                endif
+              endfor
             -%}
             {
               "id": {{ p_obj.id }},
               "title": {{ p_obj.title | json }},
               "variants": [
+                {%- assign seen_colors = '' -%}
                 {%- for v in p_obj.variants -%}
                   {%- liquid
-                    assign v_img = v.featured_image | default: p_obj.featured_image
-                    if v_img == blank
-                      assign v_img = p_obj.media[0]
-                    endif
+                    case p_color_pos
+                      when 1
+                        assign v_color = v.option1
+                      when 2
+                        assign v_color = v.option2
+                      when 3
+                        assign v_color = v.option3
+                      else
+                        assign v_color = v.option1
+                    endcase
+                    assign v_color = v_color | default: v.title
+                    assign v_color_key = v_color | downcase | strip | append: '|'
                   -%}
-                  {
-                    "color": {{ v.option1 | default: v.title | json }},
-                    "url": {{ v.url | json }},
-                    "img": {{ v_img | image_url: width: 500 | json }},
-                    "priceFormatted": {{ v.price | money | json }},
-                    "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
-                  }{%- unless forloop.last -%},{%- endunless -%}
+                  {%- unless seen_colors contains v_color_key -%}
+                    {%- assign seen_colors = seen_colors | append: v_color_key -%}
+                    {%- liquid
+                      assign v_img = v.featured_image | default: p_obj.featured_image
+                      if v_img == blank
+                        assign v_img = p_obj.media[0]
+                      endif
+                    -%}
+                    {%- if seen_colors != v_color_key -%},{%- endif -%}
+                    {
+                      "color": {{ v_color | json }},
+                      "url": {{ v.url | json }},
+                      "img": {{ v_img | image_url: width: 500 | json }},
+                      "priceFormatted": {{ v.price | money | json }},
+                      "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                    }
+                  {%- endunless -%}
                 {%- endfor -%}
               ]
             }{%- unless forloop.last -%},{%- endunless -%}
@@ -268,7 +303,6 @@
       ],
       "pool": [
         {%- liquid
-          # Collect products from bottomwear, sports bras, and topwear
           assign pooled_ids = ''
           assign pool_comma = false
         -%}
@@ -277,6 +311,22 @@
           {%- assign p_id_str = p.id | append: ',' -%}
           {%- if pooled_ids contains p_id_str -%}{%- continue -%}{%- endif -%}
           {%- assign pooled_ids = pooled_ids | append: p_id_str -%}
+          {%- liquid
+            assign p_color_pos = 0
+            for opt in p.options_with_values
+              assign opt_down = opt.name | downcase
+              for cn in color_names_arr
+                assign cn_down = cn | strip | downcase
+                if opt_down == cn_down
+                  assign p_color_pos = opt.position
+                  break
+                endif
+              endfor
+              if p_color_pos > 0
+                break
+              endif
+            endfor
+          -%}
           {%- if pool_comma -%},{%- endif -%}
           {%- assign pool_comma = true -%}
           {
@@ -284,20 +334,39 @@
             "title": {{ p.title | json }},
             "category": "bottom",
             "variants": [
+              {%- assign seen_colors = '' -%}
               {%- for v in p.variants -%}
                 {%- liquid
-                  assign v_img = v.featured_image | default: p.featured_image
-                  if v_img == blank
-                    assign v_img = p.media[0]
-                  endif
+                  case p_color_pos
+                    when 1
+                      assign v_color = v.option1
+                    when 2
+                      assign v_color = v.option2
+                    when 3
+                      assign v_color = v.option3
+                    else
+                      assign v_color = v.option1
+                  endcase
+                  assign v_color = v_color | default: v.title
+                  assign v_color_key = v_color | downcase | strip | append: '|'
                 -%}
-                {
-                  "color": {{ v.option1 | default: v.title | json }},
-                  "url": {{ v.url | json }},
-                  "img": {{ v_img | image_url: width: 500 | json }},
-                  "priceFormatted": {{ v.price | money | json }},
-                  "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
-                }{%- unless forloop.last -%},{%- endunless -%}
+                {%- unless seen_colors contains v_color_key -%}
+                  {%- assign seen_colors = seen_colors | append: v_color_key -%}
+                  {%- liquid
+                    assign v_img = v.featured_image | default: p.featured_image
+                    if v_img == blank
+                      assign v_img = p.media[0]
+                    endif
+                  -%}
+                  {%- if seen_colors != v_color_key -%},{%- endif -%}
+                  {
+                    "color": {{ v_color | json }},
+                    "url": {{ v.url | json }},
+                    "img": {{ v_img | image_url: width: 500 | json }},
+                    "priceFormatted": {{ v.price | money | json }},
+                    "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                  }
+                {%- endunless -%}
               {%- endfor -%}
             ]
           }
@@ -308,6 +377,22 @@
           {%- assign p_id_str = p.id | append: ',' -%}
           {%- if pooled_ids contains p_id_str -%}{%- continue -%}{%- endif -%}
           {%- assign pooled_ids = pooled_ids | append: p_id_str -%}
+          {%- liquid
+            assign p_color_pos = 0
+            for opt in p.options_with_values
+              assign opt_down = opt.name | downcase
+              for cn in color_names_arr
+                assign cn_down = cn | strip | downcase
+                if opt_down == cn_down
+                  assign p_color_pos = opt.position
+                  break
+                endif
+              endfor
+              if p_color_pos > 0
+                break
+              endif
+            endfor
+          -%}
           {%- if pool_comma -%},{%- endif -%}
           {%- assign pool_comma = true -%}
           {
@@ -315,20 +400,39 @@
             "title": {{ p.title | json }},
             "category": "bra",
             "variants": [
+              {%- assign seen_colors = '' -%}
               {%- for v in p.variants -%}
                 {%- liquid
-                  assign v_img = v.featured_image | default: p.featured_image
-                  if v_img == blank
-                    assign v_img = p.media[0]
-                  endif
+                  case p_color_pos
+                    when 1
+                      assign v_color = v.option1
+                    when 2
+                      assign v_color = v.option2
+                    when 3
+                      assign v_color = v.option3
+                    else
+                      assign v_color = v.option1
+                  endcase
+                  assign v_color = v_color | default: v.title
+                  assign v_color_key = v_color | downcase | strip | append: '|'
                 -%}
-                {
-                  "color": {{ v.option1 | default: v.title | json }},
-                  "url": {{ v.url | json }},
-                  "img": {{ v_img | image_url: width: 500 | json }},
-                  "priceFormatted": {{ v.price | money | json }},
-                  "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
-                }{%- unless forloop.last -%},{%- endunless -%}
+                {%- unless seen_colors contains v_color_key -%}
+                  {%- assign seen_colors = seen_colors | append: v_color_key -%}
+                  {%- liquid
+                    assign v_img = v.featured_image | default: p.featured_image
+                    if v_img == blank
+                      assign v_img = p.media[0]
+                    endif
+                  -%}
+                  {%- if seen_colors != v_color_key -%},{%- endif -%}
+                  {
+                    "color": {{ v_color | json }},
+                    "url": {{ v.url | json }},
+                    "img": {{ v_img | image_url: width: 500 | json }},
+                    "priceFormatted": {{ v.price | money | json }},
+                    "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                  }
+                {%- endunless -%}
               {%- endfor -%}
             ]
           }
@@ -339,6 +443,22 @@
           {%- assign p_id_str = p.id | append: ',' -%}
           {%- if pooled_ids contains p_id_str -%}{%- continue -%}{%- endif -%}
           {%- assign pooled_ids = pooled_ids | append: p_id_str -%}
+          {%- liquid
+            assign p_color_pos = 0
+            for opt in p.options_with_values
+              assign opt_down = opt.name | downcase
+              for cn in color_names_arr
+                assign cn_down = cn | strip | downcase
+                if opt_down == cn_down
+                  assign p_color_pos = opt.position
+                  break
+                endif
+              endfor
+              if p_color_pos > 0
+                break
+              endif
+            endfor
+          -%}
           {%- if pool_comma -%},{%- endif -%}
           {%- assign pool_comma = true -%}
           {
@@ -346,20 +466,39 @@
             "title": {{ p.title | json }},
             "category": "top",
             "variants": [
+              {%- assign seen_colors = '' -%}
               {%- for v in p.variants -%}
                 {%- liquid
-                  assign v_img = v.featured_image | default: p.featured_image
-                  if v_img == blank
-                    assign v_img = p.media[0]
-                  endif
+                  case p_color_pos
+                    when 1
+                      assign v_color = v.option1
+                    when 2
+                      assign v_color = v.option2
+                    when 3
+                      assign v_color = v.option3
+                    else
+                      assign v_color = v.option1
+                  endcase
+                  assign v_color = v_color | default: v.title
+                  assign v_color_key = v_color | downcase | strip | append: '|'
                 -%}
-                {
-                  "color": {{ v.option1 | default: v.title | json }},
-                  "url": {{ v.url | json }},
-                  "img": {{ v_img | image_url: width: 500 | json }},
-                  "priceFormatted": {{ v.price | money | json }},
-                  "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
-                }{%- unless forloop.last -%},{%- endunless -%}
+                {%- unless seen_colors contains v_color_key -%}
+                  {%- assign seen_colors = seen_colors | append: v_color_key -%}
+                  {%- liquid
+                    assign v_img = v.featured_image | default: p.featured_image
+                    if v_img == blank
+                      assign v_img = p.media[0]
+                    endif
+                  -%}
+                  {%- if seen_colors != v_color_key -%},{%- endif -%}
+                  {
+                    "color": {{ v_color | json }},
+                    "url": {{ v.url | json }},
+                    "img": {{ v_img | image_url: width: 500 | json }},
+                    "priceFormatted": {{ v.price | money | json }},
+                    "comparePriceFormatted": {%- if v.compare_at_price > v.price -%}{{ v.compare_at_price | money | json }}{%- else -%}null{%- endif -%}
+                  }
+                {%- endunless -%}
               {%- endfor -%}
             ]
           }
@@ -404,7 +543,7 @@
           'forestgreen': ['forestgreen', 'darkgreen', 'ashgreen', 'green', 'black'],
           'ashgreen': ['ashgreen', 'forestgreen', 'darkgreen', 'green', 'black'],
           'green': ['green', 'darkgreen', 'forestgreen', 'ashgreen', 'black'],
-          'rose': ['rose', 'pink', 'ivory', 'black'],
+          'rose': ['rose', 'peach', 'pink', 'ivory', 'black'],
           'pink': ['pink', 'rose', 'ivory', 'black'],
           'ivory': ['ivory', 'rose', 'pink', 'black'],
           'peach': ['peach', 'rose', 'pink', 'black'],
@@ -426,11 +565,13 @@
             }
           }
 
-          // 2. Substring match
+          // 2. Substring match (only if both are at least 3 chars to avoid false positives like "s" matching "rose")
           for (var j = 0; j < productVariants.length; j++) {
             var cNorm = normalizeColor(productVariants[j].color);
-            if (cNorm.indexOf(targetNorm) !== -1 || targetNorm.indexOf(cNorm) !== -1) {
-              return productVariants[j];
+            if (cNorm.length >= 3 && targetNorm.length >= 3) {
+              if (cNorm.indexOf(targetNorm) !== -1 || targetNorm.indexOf(cNorm) !== -1) {
+                return productVariants[j];
+              }
             }
           }
 
