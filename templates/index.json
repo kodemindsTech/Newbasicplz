@@ -477,8 +477,8 @@
         "slider_item_CjPeJq": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/Desktop_banner_size.png",
-            "image_mobile": "shopify://shop_images/Mobile_size.png",
+            "image": "shopify://shop_images/Banner_desktop.png",
+            "image_mobile": "shopify://shop_images/Banner_MOB.png",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
             "content_width": 55,
