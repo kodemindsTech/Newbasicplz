@@ -14,6 +14,7 @@
       "blocks": {
         "slider_item_36Vjja": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_desktop.png",
             "image_mobile": "shopify://shop_images/Banner_MOB.png",
@@ -59,7 +60,6 @@
         },
         "slider_item_DMPNta": {
           "type": "slider_item",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_8191_1.png",
             "image_mobile": "shopify://shop_images/IMG_8194_JPG.jpg",
@@ -83,7 +83,6 @@
         },
         "slider_item_hyiYAf": {
           "type": "slider_item",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Denim_Jacket-8.png",
             "image_mobile": "shopify://shop_images/New-8.png",
@@ -97,17 +96,16 @@
             "slider_effect": "effect_fadeinup",
             "text_alignment": "center",
             "text_alignment_on_mobile": "center",
-            "subheading": "EXCLUSIVE DESIGNS",
-            "title": "Limited Edition",
+            "subheading": "",
+            "title": "",
             "description": "",
-            "image_link": "shopify://collections/dresses",
+            "image_link": "",
             "button_text": "Shop Now",
             "button_type": "primary"
           }
         },
         "slider_item_LmqchK": {
           "type": "slider_item",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Website_banner.png",
             "image_mobile": "shopify://shop_images/Mobile_banner.png",
@@ -131,7 +129,6 @@
         },
         "slider_item_U3jjRx": {
           "type": "slider_item",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_9612_JPG.jpg",
             "image_mobile": "shopify://shop_images/IMG_9613.png",
