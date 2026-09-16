@@ -37,58 +37,13 @@
         },
         "slider_item_DMPNta": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/IMG_8191_1.png",
             "image_mobile": "shopify://shop_images/IMG_8194_JPG.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": false,
             "content_width": 30,
-            "content_background_color": "",
-            "content_opacity": 100,
-            "horizontal_position": "center_position",
-            "vertical_position": "bottom_position",
-            "slider_effect": "effect_fadeinleft",
-            "text_alignment": "center",
-            "text_alignment_on_mobile": "center",
-            "subheading": "",
-            "title": "",
-            "description": "",
-            "image_link": "shopify://collections/all",
-            "button_text": "",
-            "button_type": "primary"
-          }
-        },
-        "slider_item_hyiYAf": {
-          "type": "slider_item",
-          "settings": {
-            "image": "shopify://shop_images/Denim_Jacket-8.png",
-            "image_mobile": "shopify://shop_images/New-8.png",
-            "content_box": "content_in_container_fullwidth",
-            "content_custom_width": true,
-            "content_width": 50,
-            "content_background_color": "",
-            "content_opacity": 100,
-            "horizontal_position": "center_position",
-            "vertical_position": "bottom_position",
-            "slider_effect": "effect_fadeinup",
-            "text_alignment": "center",
-            "text_alignment_on_mobile": "center",
-            "subheading": "",
-            "title": "",
-            "description": "",
-            "image_link": "",
-            "button_text": "Shop Now",
-            "button_type": "primary"
-          }
-        },
-        "slider_item_LmqchK": {
-          "type": "slider_item",
-          "settings": {
-            "image": "shopify://shop_images/Website_banner.png",
-            "image_mobile": "shopify://shop_images/Mobile_banner.png",
-            "content_box": "content_in_container_fullwidth",
-            "content_custom_width": true,
-            "content_width": 55,
             "content_background_color": "",
             "content_opacity": 100,
             "horizontal_position": "center_position",
@@ -131,8 +86,6 @@
       "block_order": [
         "slider_item_36Vjja",
         "slider_item_DMPNta",
-        "slider_item_hyiYAf",
-        "slider_item_LmqchK",
         "slider_item_U3jjRx"
       ],
       "settings": {
