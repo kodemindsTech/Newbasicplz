@@ -37,10 +37,9 @@
         },
         "slider_item_DMPNta": {
           "type": "slider_item",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/IMG_8191_1.png",
-            "image_mobile": "shopify://shop_images/IMG_8194_JPG.jpg",
+            "image": "shopify://shop_images/IMG_8190.png",
+            "image_mobile": "shopify://shop_images/IMG_8193_JPG.jpg",
             "content_box": "content_in_container_fullwidth",
             "content_custom_width": false,
             "content_width": 30,
