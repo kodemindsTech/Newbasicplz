@@ -15,7 +15,7 @@
         "slider_item_36Vjja": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/Desktop.png",
+            "image": "shopify://shop_images/website_banner_1440_x_720_px.svg",
             "image_mobile": "shopify://shop_images/MOB.png",
             "content_box": "content_in_container",
             "content_custom_width": true,
