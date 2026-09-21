@@ -35,6 +35,29 @@
             "button_type": "primary"
           }
         },
+        "slider_item_NT9kqz": {
+          "type": "slider_item",
+          "settings": {
+            "image": "shopify://shop_images/website_banner_1440_x_720_px_-2.svg",
+            "image_mobile": "shopify://shop_images/website_banner_1440_x_720_px_390_x_600_px_780_x_1200_px.svg",
+            "content_box": "content_in_container",
+            "content_custom_width": true,
+            "content_width": 50,
+            "content_background_color": "",
+            "content_opacity": 100,
+            "horizontal_position": "left_position",
+            "vertical_position": "middle_position",
+            "slider_effect": "effect_fadeindown",
+            "text_alignment": "center",
+            "text_alignment_on_mobile": "center",
+            "subheading": "",
+            "title": "",
+            "description": "",
+            "image_link": "shopify://collections/all",
+            "button_text": "",
+            "button_type": "primary"
+          }
+        },
         "slider_item_DMPNta": {
           "type": "slider_item",
           "settings": {
@@ -84,6 +107,7 @@
       },
       "block_order": [
         "slider_item_36Vjja",
+        "slider_item_NT9kqz",
         "slider_item_DMPNta",
         "slider_item_U3jjRx"
       ],
