@@ -38,8 +38,8 @@
         "slider_item_NT9kqz": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/website_banner_1440_x_720_px_-2.svg",
-            "image_mobile": "shopify://shop_images/website_banner_1440_x_720_px_390_x_600_px_780_x_1200_px.svg",
+            "image": "shopify://shop_images/Banner.png",
+            "image_mobile": "shopify://shop_images/Banner_MOB_1.png",
             "content_box": "content_in_container",
             "content_custom_width": true,
             "content_width": 50,
