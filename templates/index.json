@@ -1333,15 +1333,15 @@
         "column_gap": 30,
         "original_image_size": false,
         "remove_circle_background": false,
-        "icon_box_size": 80,
-        "icon_img_size": 40,
+        "icon_box_size": 140,
+        "icon_img_size": 26,
         "item_alignment": "text-center",
         "mobile_item_alignment": "text-center",
         "bg_color": "#ffffff",
         "text_color": "#111111",
         "padding_top": 0,
-        "padding_bottom": 60,
-        "reset_spacing": true
+        "padding_bottom": 0,
+        "reset_spacing": false
       }
     },
     "counter_ENzqVc": {
