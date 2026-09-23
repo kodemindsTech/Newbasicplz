@@ -371,8 +371,8 @@
     "products_carousel_eaXTT8": {
       "type": "products-carousel",
       "custom_css": [
-        "h2.bls__section-heading.mb-5 {font-size: 20px;}",
-        "p {font-size: 15px;}"
+        ".bls__product-name, h2.bls__section-heading.mb-5 {font-size: 20px;}",
+        "p{font-size: 15px;}"
       ],
       "settings": {
         "heading": "New Arrivals",
