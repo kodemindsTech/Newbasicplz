@@ -6261,3 +6261,7 @@ html.js .animate--ambient>.bls-loaded-image,
     line-height: 14px !important;
     font-size: 14px !important;
 }
+.label-depend-on-button .bls__product-label>div, .label-depend-on-button .bls__product-label {
+    overflow: hidden;
+    display: none;
+}
