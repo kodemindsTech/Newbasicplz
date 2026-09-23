@@ -372,7 +372,7 @@
       "type": "products-carousel",
       "custom_css": [
         "h2.bls__section-heading.mb-5 {font-size: 20px;}",
-        "p {font-size: 18px;}"
+        "p {font-size: 15px;}"
       ],
       "settings": {
         "heading": "New Arrivals",
