@@ -204,6 +204,91 @@
         "reset_spacing": true
       }
     },
+    "0c521c75-5d82-4dd6-aecc-f519d8907411": {
+      "type": "slideshow",
+      "blocks": {
+        "4d89f9ff-8153-4b4a-a089-ccb19f702450": {
+          "type": "slider_item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Denim_Jacket-8.png",
+            "image_mobile": "shopify://shop_images/New-8.png",
+            "content_box": "content_in_container_fullwidth",
+            "content_custom_width": true,
+            "content_width": 50,
+            "content_background_color": "",
+            "content_opacity": 100,
+            "horizontal_position": "center_position",
+            "vertical_position": "bottom_position",
+            "slider_effect": "effect_fadeinup",
+            "text_alignment": "center",
+            "text_alignment_on_mobile": "center",
+            "subheading": "EXCLUSIVE DESIGNS",
+            "title": "Limited Edition",
+            "description": "",
+            "image_link": "shopify://collections/dresses",
+            "button_text": "Shop Now",
+            "button_type": "primary"
+          }
+        },
+        "slider_item_CjPeJq": {
+          "type": "slider_item",
+          "settings": {
+            "image": "shopify://shop_images/Banner_desktop.png",
+            "image_mobile": "shopify://shop_images/Banner_MOB.png",
+            "content_box": "content_in_container_fullwidth",
+            "content_custom_width": true,
+            "content_width": 55,
+            "content_background_color": "",
+            "content_opacity": 100,
+            "horizontal_position": "center_position",
+            "vertical_position": "bottom_position",
+            "slider_effect": "effect_fadeinleft",
+            "text_alignment": "center",
+            "text_alignment_on_mobile": "center",
+            "subheading": "",
+            "title": "",
+            "description": "",
+            "image_link": "shopify://collections/all",
+            "button_text": "",
+            "button_type": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "4d89f9ff-8153-4b4a-a089-ccb19f702450",
+        "slider_item_CjPeJq"
+      ],
+      "settings": {
+        "container": "full-width",
+        "slide_height": "adapt",
+        "color_scheme": "default-color-scheme",
+        "image_behavior": "none",
+        "height_dk": 630,
+        "height_tb": 500,
+        "height_mb": 500,
+        "heading_font_size": 60,
+        "heading_font_weight": "500",
+        "heading_spacing": 25,
+        "subheading_font_size": 16,
+        "subheading_font_weight": "500",
+        "subheading_spacing": 5,
+        "description_font_size": 20,
+        "description_font_weight": "default",
+        "description_spacing": 30,
+        "design": "s-text-overlay-image",
+        "reset_color_mb": false,
+        "show_arrow_desktop": false,
+        "show_arrow_mobile": false,
+        "show_bullet_desktop": false,
+        "show_bullet_mobile": false,
+        "autoplay": false,
+        "autorotate_speed": 5,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": true
+      }
+    },
     "icon_box_NLUkmA": {
       "type": "icon-box",
       "blocks": {
@@ -365,91 +450,6 @@
         "reveal_on_scroll": true,
         "padding_top": 36,
         "padding_bottom": 39,
-        "reset_spacing": true
-      }
-    },
-    "0c521c75-5d82-4dd6-aecc-f519d8907411": {
-      "type": "slideshow",
-      "blocks": {
-        "4d89f9ff-8153-4b4a-a089-ccb19f702450": {
-          "type": "slider_item",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Denim_Jacket-8.png",
-            "image_mobile": "shopify://shop_images/New-8.png",
-            "content_box": "content_in_container_fullwidth",
-            "content_custom_width": true,
-            "content_width": 50,
-            "content_background_color": "",
-            "content_opacity": 100,
-            "horizontal_position": "center_position",
-            "vertical_position": "bottom_position",
-            "slider_effect": "effect_fadeinup",
-            "text_alignment": "center",
-            "text_alignment_on_mobile": "center",
-            "subheading": "EXCLUSIVE DESIGNS",
-            "title": "Limited Edition",
-            "description": "",
-            "image_link": "shopify://collections/dresses",
-            "button_text": "Shop Now",
-            "button_type": "primary"
-          }
-        },
-        "slider_item_CjPeJq": {
-          "type": "slider_item",
-          "settings": {
-            "image": "shopify://shop_images/Banner_desktop.png",
-            "image_mobile": "shopify://shop_images/Banner_MOB.png",
-            "content_box": "content_in_container_fullwidth",
-            "content_custom_width": true,
-            "content_width": 55,
-            "content_background_color": "",
-            "content_opacity": 100,
-            "horizontal_position": "center_position",
-            "vertical_position": "bottom_position",
-            "slider_effect": "effect_fadeinleft",
-            "text_alignment": "center",
-            "text_alignment_on_mobile": "center",
-            "subheading": "",
-            "title": "",
-            "description": "",
-            "image_link": "shopify://collections/all",
-            "button_text": "",
-            "button_type": "primary"
-          }
-        }
-      },
-      "block_order": [
-        "4d89f9ff-8153-4b4a-a089-ccb19f702450",
-        "slider_item_CjPeJq"
-      ],
-      "settings": {
-        "container": "full-width",
-        "slide_height": "adapt",
-        "color_scheme": "default-color-scheme",
-        "image_behavior": "none",
-        "height_dk": 630,
-        "height_tb": 500,
-        "height_mb": 500,
-        "heading_font_size": 60,
-        "heading_font_weight": "500",
-        "heading_spacing": 25,
-        "subheading_font_size": 16,
-        "subheading_font_weight": "500",
-        "subheading_spacing": 5,
-        "description_font_size": 20,
-        "description_font_weight": "default",
-        "description_spacing": 30,
-        "design": "s-text-overlay-image",
-        "reset_color_mb": false,
-        "show_arrow_desktop": false,
-        "show_arrow_mobile": false,
-        "show_bullet_desktop": false,
-        "show_bullet_mobile": false,
-        "autoplay": false,
-        "autorotate_speed": 5,
-        "padding_top": 0,
-        "padding_bottom": 0,
         "reset_spacing": true
       }
     },
@@ -1720,9 +1720,9 @@
     "slideshow_XYYdkn",
     "spacing_7G3TUN",
     "bpz_trust_badges_NQMJNA",
+    "0c521c75-5d82-4dd6-aecc-f519d8907411",
     "icon_box_NLUkmA",
     "collection_list_qrTzwR",
-    "0c521c75-5d82-4dd6-aecc-f519d8907411",
     "products_carousel_eaXTT8",
     "products_carousel_NyQg33",
     "cava_centered_slider_MXkNrx",
