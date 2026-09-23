@@ -1333,7 +1333,9 @@
         "scenario_6pnzK4",
         "scenario_zQPHKX"
       ],
-      "custom_css": [],
+      "custom_css": [
+        ".su-heading {font-size: 20px;}"
+      ],
       "name": "Sport Usage Scenarios",
       "settings": {
         "container": "container-fluid",
