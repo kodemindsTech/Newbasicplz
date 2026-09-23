@@ -942,7 +942,7 @@
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 24,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "bpz_brand_values_MMjx4f": {
