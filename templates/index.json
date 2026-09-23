@@ -335,8 +335,8 @@
         "custom_column": 3,
         "column_mobile": "3",
         "column_gap": 25,
-        "column_margin_bottom": 30,
-        "column_margin_bottom_mb": 25,
+        "column_margin_bottom": 0,
+        "column_margin_bottom_mb": 0,
         "icon_width": 20,
         "icon_width_mb": 15,
         "icon_spacing": 6,
@@ -448,8 +448,8 @@
         "show_arrow": false,
         "carousel_pagination": "show_bullet_mobile",
         "reveal_on_scroll": true,
-        "padding_top": 36,
-        "padding_bottom": 39,
+        "padding_top": 4,
+        "padding_bottom": 2,
         "reset_spacing": true
       }
     },
