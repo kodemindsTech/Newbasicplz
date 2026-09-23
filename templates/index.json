@@ -368,41 +368,6 @@
         "reset_spacing": true
       }
     },
-    "products_carousel_eaXTT8": {
-      "type": "products-carousel",
-      "custom_css": [
-        ".bls__product-name, h2.bls__section-heading.mb-5 {font-size: 20px;}",
-        "p{font-size: 15px;}"
-      ],
-      "settings": {
-        "heading": "New Arrivals",
-        "heading_border": false,
-        "description": "<p>Discover the must-have fashion pieces loved for their timeless style and effortless elegance</p>",
-        "text_alignment": "text-center",
-        "container": "strecth-width",
-        "color_scheme": "",
-        "collection": "new-drop",
-        "limit_products": 13,
-        "item_desktop": 6,
-        "column_gap": 5,
-        "item_mobile": false,
-        "carousel_autoplay": false,
-        "carousel_loop": false,
-        "carousel_arrows": true,
-        "carousel_pagination": "carousel_none",
-        "reveal_on_scroll": false,
-        "view_all_enable": true,
-        "text_view_all": "View All",
-        "enable_banner": false,
-        "banner_type": "image",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "banner_position": "position-left",
-        "banner_width": 30,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "reset_spacing": false
-      }
-    },
     "0c521c75-5d82-4dd6-aecc-f519d8907411": {
       "type": "slideshow",
       "blocks": {
@@ -486,6 +451,41 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": true
+      }
+    },
+    "products_carousel_eaXTT8": {
+      "type": "products-carousel",
+      "custom_css": [
+        ".bls__product-name,h2.bls__section-heading.mb-5 {font-size: 20px;}",
+        "p {font-size: 15px;}"
+      ],
+      "settings": {
+        "heading": "New Arrivals",
+        "heading_border": false,
+        "description": "<p>Discover the must-have fashion pieces loved for their timeless style and effortless elegance</p>",
+        "text_alignment": "text-center",
+        "container": "strecth-width",
+        "color_scheme": "",
+        "collection": "new-drop",
+        "limit_products": 13,
+        "item_desktop": 6,
+        "column_gap": 5,
+        "item_mobile": false,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": true,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "view_all_enable": true,
+        "text_view_all": "View All",
+        "enable_banner": false,
+        "banner_type": "image",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "banner_position": "position-left",
+        "banner_width": 30,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
       }
     },
     "products_carousel_NyQg33": {
@@ -1722,8 +1722,8 @@
     "bpz_trust_badges_NQMJNA",
     "icon_box_NLUkmA",
     "collection_list_qrTzwR",
-    "products_carousel_eaXTT8",
     "0c521c75-5d82-4dd6-aecc-f519d8907411",
+    "products_carousel_eaXTT8",
     "products_carousel_NyQg33",
     "cava_centered_slider_MXkNrx",
     "shop_by_shade_RkW8jQ",
