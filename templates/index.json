@@ -983,7 +983,8 @@
         "value_item_RM3Jzh"
       ],
       "custom_css": [
-        ".bpz-values-template--21918379376882__bpz_brand_values_MMjx4f .bpz-header-col .bpz-heading {font-size: 40px; font-weight: 500; margin: 0 0 18px 0; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.1; color: #000; font-family: poppins;}"
+        ".bpz-values-template--21918379376882__bpz_brand_values_MMjx4f .bpz-header-col .bpz-heading {font-size: 40px; font-weight: 500; margin: 0 0 18px 0; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.1; color: #000; font-family: poppins;}",
+        " .bpz-values-container {text-align: center; }"
       ],
       "name": "BPZ Brand Values",
       "settings": {
