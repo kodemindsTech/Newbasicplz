@@ -370,11 +370,15 @@
     },
     "products_carousel_eaXTT8": {
       "type": "products-carousel",
+      "custom_css": [
+        "h2.bls__section-heading.mb-5 {font-size: 20px;}",
+        "p {font-size: 18px;}"
+      ],
       "settings": {
         "heading": "New Arrivals",
         "heading_border": false,
         "description": "<p>Discover the must-have fashion pieces loved for their timeless style and effortless elegance</p>",
-        "text_alignment": "text-left",
+        "text_alignment": "text-center",
         "container": "strecth-width",
         "color_scheme": "",
         "collection": "new-drop",
