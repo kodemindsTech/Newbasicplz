@@ -1125,7 +1125,3 @@ a.btn-filter.actived::before {
   -webkit-line-clamp: 2;
   margin-bottom: 1rem;
 }
-.label-depend-on-button .bls__product-label>div, .label-depend-on-button .bls__product-label {
-    overflow: hidden;
-    display: none;
-}
