@@ -779,8 +779,8 @@
         "carousel_arrows": true,
         "carousel_pagination": "carousel_none",
         "padding_top": 16,
-        "padding_bottom": 0,
-        "reset_spacing": false
+        "padding_bottom": 26,
+        "reset_spacing": true
       }
     },
     "collection_tab_Uxi4jp": {
@@ -907,6 +907,9 @@
         "testimonials_dijxg6",
         "testimonials_XyR4ih"
       ],
+      "custom_css": [
+        "h2.bls__section-heading.mb-5 {font-size: 20px;}"
+      ],
       "name": "t:sections.testimonials_product.name",
       "settings": {
         "heading": "What People Are Saying",
@@ -939,7 +942,7 @@
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 24,
-        "reset_spacing": true
+        "reset_spacing": false
       }
     },
     "bpz_brand_values_MMjx4f": {
