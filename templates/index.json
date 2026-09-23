@@ -674,6 +674,9 @@
         "shade_dXxxCx",
         "shade_gqAWEy"
       ],
+      "custom_css": [
+        "h2.bls__section-heading.mb-5 {font-size: 20px;}"
+      ],
       "name": "Shop by Shade Carousel",
       "settings": {
         "heading": "Shop Your Shade",
