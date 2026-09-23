@@ -699,7 +699,7 @@
         "padding_bottom": 0,
         "padding_top_mb": 0,
         "padding_bottom_mb": 0,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "shopable_video_4yVjtz": {
@@ -756,12 +756,15 @@
         "video_m6qGkC",
         "video_cgyznp"
       ],
+      "custom_css": [
+        "h2.bls__section-heading.mb-5 {font-size: 20px;}"
+      ],
       "name": "t:sections.shopable-video.name",
       "settings": {
         "heading": "Shop By Reel",
         "heading_border": false,
         "description": "",
-        "text_alignment": "text-left",
+        "text_alignment": "text-center",
         "container": "strecth-width",
         "color_scheme": "",
         "section_type": "carousel",
@@ -777,7 +780,7 @@
         "carousel_pagination": "carousel_none",
         "padding_top": 0,
         "padding_bottom": 0,
-        "reset_spacing": true
+        "reset_spacing": false
       }
     },
     "collection_tab_Uxi4jp": {
