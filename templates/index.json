@@ -1652,6 +1652,29 @@
     },
     "1775503173641a051d": {
       "type": "apps",
+      "blocks": {
+        "instafeed_app_block_6Q8knR": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_6Q8knR"
+      ],
       "settings": {
         "container": "strecth-width"
       }
@@ -1745,6 +1768,7 @@
     "product_testimonials_64i6j9",
     "bpz_brand_values_MMjx4f",
     "custom_text_e4BjE3",
+    "1775503173641a051d",
     "basicplz_values_t96pNT",
     "lookbook_REhNwB",
     "banner_image_mXzjML",
@@ -1753,7 +1777,6 @@
     "sport_usage_scenarios_fbCF6D",
     "counter_ENzqVc",
     "instagram_shop_jygw9E",
-    "1775503173641a051d",
     "gallery_RJywBH"
   ]
 }
