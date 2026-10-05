@@ -1014,10 +1014,22 @@
             "heading_mt": 40,
             "heading_mb": 40
           }
+        },
+        "buttons_8U7acB": {
+          "type": "buttons",
+          "settings": {
+            "btn_content": "Follow us on Instagram",
+            "button_type": "primary",
+            "button_link": "https://www.instagram.com/basicplz.official/",
+            "button_target": false,
+            "b_mt": 0,
+            "b_mb": 15
+          }
         }
       },
       "block_order": [
-        "heading_6k88TC"
+        "heading_6k88TC",
+        "buttons_8U7acB"
       ],
       "name": "t:sections.custom-content.name",
       "settings": {
