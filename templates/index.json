@@ -1011,8 +1011,8 @@
             "heading_fs": 40,
             "heading_fw": "default",
             "heading_tf": "unset",
-            "heading_mt": 0,
-            "heading_mb": 0
+            "heading_mt": 40,
+            "heading_mb": 40
           }
         }
       },
