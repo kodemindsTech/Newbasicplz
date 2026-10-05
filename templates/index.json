@@ -1001,6 +1001,35 @@
         "padding_bottom": 16
       }
     },
+    "custom_text_e4BjE3": {
+      "type": "custom-text",
+      "blocks": {
+        "heading_6k88TC": {
+          "type": "heading",
+          "settings": {
+            "heading": "FOLLOW US @BASICPLZ",
+            "heading_fs": 40,
+            "heading_fw": "default",
+            "heading_tf": "unset",
+            "heading_mt": 0,
+            "heading_mb": 0
+          }
+        }
+      },
+      "block_order": [
+        "heading_6k88TC"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "container",
+        "text_align": "text-center",
+        "color_scheme": "",
+        "custom_class": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
     "basicplz_values_t96pNT": {
       "type": "basicplz-values",
       "blocks": {
@@ -1611,41 +1640,6 @@
     },
     "1775503173641a051d": {
       "type": "apps",
-      "blocks": {
-        "vibe_grid_PYzPND": {
-          "type": "shopify://apps/vibe/blocks/grid/a89f8a1d-e2e4-49c3-8d2c-363211f74779",
-          "settings": {
-            "instagram_feed_id": "683e9889f5c239b470b4d2b3",
-            "post_click_action": "none",
-            "items_per_loading": 6,
-            "items_per_row_lg": "6",
-            "items_per_row_xs": "2",
-            "item_spacing_lg": 10,
-            "item_spacing_xs": 5,
-            "loading_mode": false,
-            "item_cta": "SEE MORE",
-            "item_product_cta": "SHOP THIS LOOK",
-            "item_ratio": "4/5",
-            "blocktitle": "Follow Us @basicplz.offical",
-            "heading_lg": 21,
-            "heading_xs": 13,
-            "description": "",
-            "description_lg": 12,
-            "description_xs": 12,
-            "text_alignment": "center",
-            "spacing_text_vs_posts_lg": 24,
-            "spacing_text_vs_posts_xs": 24,
-            "top_padding_lg": 12,
-            "bottom_padding_lg": 0,
-            "top_padding_xs": 13,
-            "bottom_padding_xs": 0,
-            "custom_css": ""
-          }
-        }
-      },
-      "block_order": [
-        "vibe_grid_PYzPND"
-      ],
       "settings": {
         "container": "strecth-width"
       }
@@ -1738,6 +1732,7 @@
     "collection_tab_Uxi4jp",
     "product_testimonials_64i6j9",
     "bpz_brand_values_MMjx4f",
+    "custom_text_e4BjE3",
     "basicplz_values_t96pNT",
     "lookbook_REhNwB",
     "banner_image_mXzjML",
