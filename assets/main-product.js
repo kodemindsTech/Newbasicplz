@@ -823,33 +823,54 @@ class VariantSelects extends HTMLElement {
           ? this.currentVariant.sku
           : "N/A";
     }
-    const price_format = Shopify.formatMoney(
-      this.currentVariant.price,
-      cartStrings.money_format
-    );
-    if (product.querySelector(".price__regular .price")) {
-      product.querySelector(".price__regular .price").innerHTML = price_format;
+    const cleanMoney = (v) =>
+      "₹" +
+      Shopify.formatMoney(v, cartStrings.money_format)
+        .replace(/Rs\.?|INR|₹/g, "")
+        .replace(/\.00(?!\d)/, "")
+        .trim();
+    const price_format = cleanMoney(this.currentVariant.price);
+    const regularPriceEl =
+      product.querySelector(".price__regular.price") ||
+      product.querySelector(".price__regular") ||
+      product.querySelector(".price__regular .price");
+    if (regularPriceEl) {
+      regularPriceEl.innerHTML = price_format;
     }
     const bls__price = product.querySelector(".bls__price");
     if (bls__price) {
       bls__price.classList.remove("price--sold-out", "price--on-sale");
-      bls__price
-        .querySelector(".price__regular .price")
-        ?.classList.remove("special-price");
+      if (regularPriceEl) {
+        regularPriceEl.classList.remove("special-price");
+      }
+      const priceSale = product.querySelector(".price__sale");
       if (compare_at_price && compare_at_price > price) {
-        const compare_format = Shopify.formatMoney(
-          compare_at_price,
-          cartStrings.money_format
-        );
-        if (product.querySelector(".compare-price")) {
-          product.querySelector(".compare-price").innerHTML = compare_format;
+        const compare_format = cleanMoney(compare_at_price);
+        const comparePriceElem = product.querySelector(".compare-price");
+        if (comparePriceElem) {
+          comparePriceElem.innerHTML = "MRP. " + compare_format;
+        }
+        const saveBadge = product.querySelector(".price-save-badge");
+        if (saveBadge) {
+          const savings = Math.round(
+            ((compare_at_price - price) * 100) / compare_at_price
+          );
+          saveBadge.textContent = "Save " + savings + "%";
+        }
+        if (priceSale) {
+          priceSale.style.display = "flex";
         }
         bls__price.classList.add("price--on-sale");
-        product
-          .querySelector(".price__regular .price")
-          .classList.add("special-price");
-      } else if (!this.currentVariant.available) {
-        bls__price.classList.add("price--sold-out");
+        if (regularPriceEl) {
+          regularPriceEl.classList.add("special-price");
+        }
+      } else {
+        if (priceSale) {
+          priceSale.style.display = "none";
+        }
+        if (!this.currentVariant.available) {
+          bls__price.classList.add("price--sold-out");
+        }
       }
     }
     this.toggleAddButton(!this.currentVariant.available, variantStrings);

@@ -24,24 +24,24 @@
     bls__price
     {%- if available == false %} price--sold-out {% endif -%}
     {%- if compare_at_price > price %} price--on-sale {% endif -%}
-    {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
   "
 >
   <div class="bls__product-price flex flex-wrap align-items-center mt-3">
       <span class="price__regular price{%- if compare_at_price > price %} special-price {% endif -%}">
         &#8377;{{ money_price | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
       </span>
-    {%- if compare_at_price > price %}
-      {%- unless product.price_varies == false and product.compare_at_price_varies %}
-        <div class="price__sale grey-color" style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-              <s class="price-item compare-price" style="color: #777;">
-                MRP. &#8377;{{ compare_at_price | money_without_trailing_zeros | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
-              </s>
-              {%- assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
-              <span class="price-save-badge" style="background-color: #C49A6C; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase;">Save {{ savings }}%</span>
-        </div>
-      {%- endunless -%}
-    {%- endif -%}
+      <div class="price__sale grey-color" style="display: {% if compare_at_price > price %}flex{% else %}none{% endif %}; align-items: center; flex-wrap: wrap; gap: 6px;">
+        <s class="price-item compare-price" style="color: #777;">
+          {%- if compare_at_price > price -%}
+            MRP. &#8377;{{ compare_at_price | money_without_trailing_zeros | replace: 'Rs.', '' | replace: ' INR', '' | strip }}
+          {%- endif -%}
+        </s>
+        {%- assign savings = 0 -%}
+        {%- if compare_at_price > price -%}
+          {%- assign savings = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
+        {%- endif -%}
+        <span class="price-save-badge" style="background-color: #C49A6C; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase;">Save {{ savings }}%</span>
+      </div>
     {% if product.selected_or_first_available_variant.unit_price_measurement != null %}
       <small class="unit-price caption">
         <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>

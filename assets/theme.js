@@ -974,10 +974,13 @@ var BlsColorSwatchesShopify = (function () {
       const price = currentVariant.price;
       const unit_price = currentVariant.unit_price;
       const unit_price_measurement = currentVariant.unit_price_measurement;
-      const price_format = Shopify.formatMoney(
-        currentVariant.price,
-        cartStrings?.money_format
-      );
+      const cleanMoney = (v) =>
+        "₹" +
+        Shopify.formatMoney(v, cartStrings?.money_format)
+          .replace(/Rs\.?|INR|₹/g, "")
+          .replace(/\.00(?!\d)/, "")
+          .trim();
+      const price_format = cleanMoney(currentVariant.price);
       if (unit_price && unit_price_measurement) {
         const price_num = Shopify.formatMoney(
           unit_price,
@@ -996,37 +999,54 @@ var BlsColorSwatchesShopify = (function () {
           upu.innerHTML = price_unit;
         }
       }
-      const prp = productTarget.querySelector(".price__regular.price");
+      const prp =
+        productTarget.querySelector(".price__regular.price") ||
+        productTarget.querySelector(".price__regular") ||
+        productTarget.querySelector(".price__regular .price");
       if (prp) {
         prp.innerHTML = price_format;
       }
       const bls__price = productTarget.querySelector(".bls__price");
-      bls__price.classList.remove("price--sold-out", "price--on-sale");
-      bls__price
-        .querySelector(".price__regular.price")
-        .classList.remove("special-price");
-      if (compare_at_price && compare_at_price > price) {
-        const compare_format = Shopify.formatMoney(
-          compare_at_price,
-          cartStrings?.money_format
-        );
-        if (!bls__price.querySelector(".compare-price")) {
-          var ps = bls__price.querySelector(".price__sale");
-          var cp = document.createElement("s");
-          cp.classList.add("price-item", "compare-price");
+      if (bls__price) {
+        bls__price.classList.remove("price--sold-out", "price--on-sale");
+        if (prp) {
+          prp.classList.remove("special-price");
+        }
+        const ps = bls__price.querySelector(".price__sale");
+        if (compare_at_price && compare_at_price > price) {
+          const compare_format = cleanMoney(compare_at_price);
+          if (!bls__price.querySelector(".compare-price")) {
+            var cp = document.createElement("s");
+            cp.classList.add("price-item", "compare-price");
+            if (ps) {
+              ps.appendChild(cp);
+            }
+          }
+          if (bls__price.querySelector(".compare-price")) {
+            bls__price.querySelector(".compare-price").innerHTML = "MRP. " + compare_format;
+          }
+          const saveBadge = bls__price.querySelector(".price-save-badge");
+          if (saveBadge) {
+            const savings = Math.round(
+              ((compare_at_price - price) * 100) / compare_at_price
+            );
+            saveBadge.textContent = "Save " + savings + "%";
+          }
           if (ps) {
-            ps.appendChild(cp);
+            ps.style.display = "flex";
+          }
+          bls__price.classList.add("price--on-sale");
+          if (prp) {
+            prp.classList.add("special-price");
+          }
+        } else {
+          if (ps) {
+            ps.style.display = "none";
+          }
+          if (!currentVariant.available) {
+            bls__price.classList.add("price--sold-out");
           }
         }
-        if (bls__price.querySelector(".compare-price")) {
-          bls__price.querySelector(".compare-price").innerHTML = compare_format;
-        }
-        bls__price.classList.add("price--on-sale");
-        bls__price
-          .querySelector(".price__regular.price")
-          .classList.add("special-price");
-      } else if (!currentVariant.available) {
-        bls__price.classList.add("price--sold-out");
       }
     },
 
