@@ -132,12 +132,12 @@
         "7d760b32-e8e4-42d9-8998-91d6fb23aaef": {
           "type": "product_price",
           "settings": {
-            "sale_price_size_desktop": 24,
-            "sale_price_size_mobile": 17,
+            "sale_price_size_desktop": 20,
+            "sale_price_size_mobile": 16,
             "compare_price_size_desktop": 16,
             "compare_price_size_mobile": 14,
-            "discount_size_desktop": 10,
-            "discount_size_mobile": 10,
+            "discount_size_desktop": 9,
+            "discount_size_mobile": 8,
             "margin_top_desktop": 20,
             "margin_bottom_desktop": 0,
             "margin_top_mobile": 15,
@@ -160,7 +160,7 @@
           "type": "offer_list",
           "settings": {
             "heading": "OFFERS:",
-            "offers": "<ul><li>Extra ₹50 off on prepaid orders — use at checkout</li><li>Flat ₹100 off on First orders — use at checkout</li><li>Enjoy 5% off on order above ₹2499 — use at checkout</li></ul>",
+            "offers": "<ul><li>Extra ₹50 off on prepaid orders — use at checkout</li><li>Flat 5% off on every order- No code required</li><li>Enjoy 5% off on order above ₹2999 — use at checkout</li></ul>",
             "heading_color": "#111111",
             "font_size_desktop": 14,
             "font_size_mobile": 11,
