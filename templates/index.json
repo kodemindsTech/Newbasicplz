@@ -14,6 +14,7 @@
       "blocks": {
         "slider_item_36Vjja": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/website_banner_1440_x_720_px_-2.svg",
             "image_mobile": "shopify://shop_images/website_banner_1440_x_720_px_390_x_600_px_780_x_1200_px.svg",
@@ -35,19 +36,19 @@
             "button_type": "primary"
           }
         },
-        "slider_item_NT9kqz": {
+        "slider_item_U3jjRx": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/Banner.png",
-            "image_mobile": "shopify://shop_images/Banner_MOB_1.png",
-            "content_box": "content_in_container",
+            "image": "shopify://shop_images/IMG_9612_JPG.jpg",
+            "image_mobile": "shopify://shop_images/IMG_9613.png",
+            "content_box": "content_in_container_fullwidth",
             "content_custom_width": true,
-            "content_width": 50,
+            "content_width": 55,
             "content_background_color": "",
             "content_opacity": 100,
-            "horizontal_position": "left_position",
-            "vertical_position": "middle_position",
-            "slider_effect": "effect_fadeindown",
+            "horizontal_position": "center_position",
+            "vertical_position": "bottom_position",
+            "slider_effect": "effect_fadeinleft",
             "text_alignment": "center",
             "text_alignment_on_mobile": "center",
             "subheading": "",
@@ -81,19 +82,19 @@
             "button_type": "primary"
           }
         },
-        "slider_item_U3jjRx": {
+        "slider_item_NT9kqz": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/IMG_9612_JPG.jpg",
-            "image_mobile": "shopify://shop_images/IMG_9613.png",
-            "content_box": "content_in_container_fullwidth",
+            "image": "shopify://shop_images/Banner.png",
+            "image_mobile": "shopify://shop_images/Banner_MOB_1.png",
+            "content_box": "content_in_container",
             "content_custom_width": true,
-            "content_width": 55,
+            "content_width": 50,
             "content_background_color": "",
             "content_opacity": 100,
-            "horizontal_position": "center_position",
-            "vertical_position": "bottom_position",
-            "slider_effect": "effect_fadeinleft",
+            "horizontal_position": "left_position",
+            "vertical_position": "middle_position",
+            "slider_effect": "effect_fadeindown",
             "text_alignment": "center",
             "text_alignment_on_mobile": "center",
             "subheading": "",
@@ -107,9 +108,9 @@
       },
       "block_order": [
         "slider_item_36Vjja",
-        "slider_item_NT9kqz",
+        "slider_item_U3jjRx",
         "slider_item_DMPNta",
-        "slider_item_U3jjRx"
+        "slider_item_NT9kqz"
       ],
       "settings": {
         "container": "full-width",
@@ -1042,6 +1043,35 @@
         "reset_spacing": false
       }
     },
+    "1775503173641a051d": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_6Q8knR": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_6Q8knR"
+      ],
+      "settings": {
+        "container": "strecth-width"
+      }
+    },
     "basicplz_values_t96pNT": {
       "type": "basicplz-values",
       "blocks": {
@@ -1648,35 +1678,6 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
-      }
-    },
-    "1775503173641a051d": {
-      "type": "apps",
-      "blocks": {
-        "instafeed_app_block_6Q8knR": {
-          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
-          "settings": {
-            "title": "",
-            "title_color": "",
-            "title_size_v2": 0,
-            "alignment": "center",
-            "instafeed_margin_top": 0,
-            "instafeed_margin_bottom": 0,
-            "instafeed_margin_sides": 0,
-            "show_instagram_link": false,
-            "link_alignment": "left",
-            "link_color": "#000000",
-            "background_color": "",
-            "feed_id": "",
-            "html_area": ""
-          }
-        }
-      },
-      "block_order": [
-        "instafeed_app_block_6Q8knR"
-      ],
-      "settings": {
-        "container": "strecth-width"
       }
     },
     "gallery_RJywBH": {
