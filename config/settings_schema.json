@@ -2034,7 +2034,7 @@
         "type": "richtext",
         "id": "content_terms_conditions",
         "label": "t:settings_schema.global.settings.text.label",
-        "default": "<p> I agree with <a href='javascript:void(0)'> Terms &amp; Conditions </a></p>"
+        "default": "<p> I agree with <a href='/pages/term-condition'> Terms &amp; Conditions </a></p>"
       },
       {
         "type": "page",
