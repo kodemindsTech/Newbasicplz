@@ -5,7 +5,7 @@
     "theme_version": "1.0.3",
     "theme_author": "Bersky Theme",
     "theme_documentation_url": "https://blueskytechco.gitbook.io/rokan-shopify",
-    "theme_support_url": "https:\/\/mageblueskytech.com\/osTicket\/"
+    "theme_support_url": "https://mageblueskytech.com/osTicket/"
   },
   {
     "name": "t:settings_schema.purchase-code.name",
@@ -42,6 +42,39 @@
           }
         ],
         "default": "active"
+      }
+    ]
+  },
+  {
+    "name": "Site lock",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "When on, visitors see an error page instead of the store. The theme editor still works, so you can turn it off here at any time."
+      },
+      {
+        "type": "checkbox",
+        "id": "site_lock_enabled",
+        "label": "Block website (show error page)",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "site_lock_code",
+        "label": "Error code",
+        "default": "503"
+      },
+      {
+        "type": "text",
+        "id": "site_lock_heading",
+        "label": "Heading",
+        "default": "Service Unavailable"
+      },
+      {
+        "type": "richtext",
+        "id": "site_lock_message",
+        "label": "Message",
+        "default": "<p>This website is temporarily unavailable. Please try again later.</p>"
       }
     ]
   },
@@ -1370,22 +1403,22 @@
         "type": "select",
         "id": "product_aspect_ratio",
         "label": "t:settings_schema.product.settings.product_aspect_ratio.label",
-        "default": "3\/4",
+        "default": "3/4",
         "options": [
           {
-            "value": "1\/1",
+            "value": "1/1",
             "label": "1:1"
           },
           {
-            "value": "3\/4",
+            "value": "3/4",
             "label": "3:4"
           },
           {
-            "value": "4\/3",
+            "value": "4/3",
             "label": "4:3"
           },
           {
-            "value": "16\/9",
+            "value": "16/9",
             "label": "16:9"
           },
           {
@@ -2001,7 +2034,7 @@
         "type": "richtext",
         "id": "content_terms_conditions",
         "label": "t:settings_schema.global.settings.text.label",
-        "default": "<p> I agree with <a href='javascript:void(0)'> Terms &amp; Conditions <\/a><\/p>"
+        "default": "<p> I agree with <a href='javascript:void(0)'> Terms &amp; Conditions </a></p>"
       },
       {
         "type": "page",
@@ -2022,7 +2055,7 @@
         "type": "richtext",
         "id": "message_cookie",
         "label": "t:settings_schema.gdpr.settings.message_cookie.label",
-        "default": "<p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking 'Allow cookies', you consent to our use of cookies.<\/p>"
+        "default": "<p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking 'Allow cookies', you consent to our use of cookies.</p>"
       },
       {
         "type": "text",

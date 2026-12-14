@@ -1,3 +1,14 @@
+{%- liquid
+  assign site_locked = false
+  if settings.site_lock_enabled
+    unless request.design_mode
+      assign site_locked = true
+    endunless
+  endif
+-%}
+{%- if site_locked -%}
+  {%- render 'site-lock' -%}
+{%- else -%}
 {% liquid
   assign enable_rtl = settings.rtl
   assign iso_code = request.locale.iso_code
@@ -135,3 +146,4 @@
 
 </body>
 </html>
+{%- endif -%}

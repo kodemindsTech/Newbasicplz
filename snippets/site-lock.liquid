@@ -1,0 +1,39 @@
+{%- comment -%}
+  Site lock error page.
+  Rendered by layout/theme.liquid and layout/ecom.liquid instead of the
+  normal page when Theme settings > Site lock > "Block website" is on.
+  The theme editor (request.design_mode) is never blocked, so the switch
+  can always be turned off again.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ settings.site_lock_heading | strip_html | escape }}</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; align-items: center; justify-content: center;
+        background: #f6f6f6; color: #222;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        text-align: center; padding: 24px; box-sizing: border-box;
+      }
+      .site-lock__code { font-size: 72px; font-weight: 700; margin: 0; color: #c0392b; }
+      .site-lock__heading { font-size: 24px; margin: 8px 0 12px; }
+      .site-lock__text { font-size: 16px; color: #555; max-width: 480px; margin: 0 auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      {%- if settings.site_lock_code != blank -%}
+        <p class="site-lock__code">{{ settings.site_lock_code | escape }}</p>
+      {%- endif -%}
+      <h1 class="site-lock__heading">{{ settings.site_lock_heading | escape }}</h1>
+      {%- if settings.site_lock_message != blank -%}
+        <div class="site-lock__text">{{ settings.site_lock_message }}</div>
+      {%- endif -%}
+    </main>
+  </body>
+</html>

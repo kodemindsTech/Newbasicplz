@@ -1,3 +1,14 @@
+{%- liquid
+  assign site_locked = false
+  if settings.site_lock_enabled
+    unless request.design_mode
+      assign site_locked = true
+    endunless
+  endif
+-%}
+{%- if site_locked -%}
+  {%- render 'site-lock' -%}
+{%- else -%}
 {%comment%}EComposer_v_1_0{%endcomment%}
 {%- comment -%}
   Default EComposer theme
@@ -102,3 +113,4 @@
  {%- capture ecom_footer_content -%}{%- render 'ecom_footer', ECOM_THEME: true -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}
 </body>
 </html>
+{%- endif -%}
